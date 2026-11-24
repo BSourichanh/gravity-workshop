@@ -1,0 +1,136 @@
+{
+  "schema_version": 5,
+  "workspace_name": "Écosystème Gravity",
+  "default_preset": "antigravity-plugin",
+  "post_commit_install_cmd": "python ../gravity/scripts/ecosystem_install.py --update --modules {modules} --strict",
+  "privacy": {
+    "public_mode": false
+  },
+  "hot_budgets": {
+    "AGENTS.md": 2500,
+    "ECOSYSTEM.md": 6000,
+    "tracking/antigravity/IMPACT.md": 6000,
+    "project_card_max_bytes": 3500
+  },
+  "watches": [
+    {
+      "id": "antigravity",
+      "name": "Google Antigravity",
+      "type": "antigravity-changelog",
+      "url": "https://antigravity.google/docs/changelog.md",
+      "out_dir": "tracking/antigravity",
+      "impact_file": "tracking/antigravity/IMPACT.md",
+      "releases_per_surface": 5,
+      "local_cli_check": {
+        "cmd": "agy",
+        "surface_slug": "cli"
+      },
+      "relevance_keywords": [
+        "mcp",
+        "hook",
+        "plugin",
+        "skill",
+        "workflow",
+        "run_workflow",
+        "swarm",
+        "subagent",
+        "model",
+        "gemini",
+        "orchestrator",
+        "sandbox",
+        "windows",
+        "bom",
+        "sidecar",
+        "validate",
+        "agy",
+        "effort",
+        "thinking",
+        "rule"
+      ],
+      "surfaces": [
+        {"heading": "Antigravity App", "slug": "app"},
+        {"heading": "Antigravity CLI", "slug": "cli"},
+        {"heading": "IDE Extensions", "slug": "ide-extensions"},
+        {"heading": "Antigravity SDK", "slug": "sdk"},
+        {"heading": "Antigravity IDE", "slug": "ide"}
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "gravity",
+      "name": "Gravity Core",
+      "path": "../gravity",
+      "preset": "antigravity-plugin",
+      "plugin_manifest": "plugin/plugin.json",
+      "validator_script": "plugin/scripts/validate.py",
+      "changelog": "CHANGELOG.md",
+      "agents_file": "AGENTS.md",
+      "main_branch": "main",
+      "default_dev_branch": "dev",
+      "runtime_ignore_paths": [".agents/", ".agents"],
+      "verify_commands": ["python plugin/scripts/validate.py --strict", "agy plugin validate ./plugin --strict", "python -m unittest discover -s tests -p \"test_*.py\""],
+      "role": "Plugin Core : initialisation d'environnement ($GRAVITY_HOME), registre/contrat modules et future UI/UX unifiée"
+    },
+    {
+      "id": "gravity-architect",
+      "name": "Gravity Architect",
+      "path": "../gravity-architect",
+      "preset": "antigravity-plugin",
+      "plugin_manifest": "plugin/plugin.json",
+      "validator_script": "plugin/scripts/validate.py",
+      "changelog": "CHANGELOG.md",
+      "agents_file": "AGENTS.md",
+      "main_branch": "main",
+      "default_dev_branch": "dev",
+      "runtime_ignore_paths": [".agents/", ".agents"],
+      "verify_commands": ["python plugin/scripts/validate.py --strict", "agy plugin validate ./plugin --strict", "python -m unittest discover -s tests -p \"test_*.py\""],
+      "role": "Conception, intégrité écosystème, stockage Hot/Cold, veille plateforme et contrôle de mise à niveau"
+    },
+    {
+      "id": "gravity-workflow",
+      "name": "Gravity Workflow",
+      "path": "../gravity-workflow",
+      "preset": "antigravity-plugin",
+      "plugin_manifest": "plugin/plugin.json",
+      "validator_script": "plugin/scripts/validate.py",
+      "changelog": "CHANGELOG.md",
+      "agents_file": "AGENTS.md",
+      "main_branch": "main",
+      "default_dev_branch": "dev",
+      "runtime_ignore_paths": [".agents/", ".agents"],
+      "verify_commands": ["python plugin/scripts/validate.py --strict", "agy plugin validate ./plugin --strict", "python -m unittest discover -s tests -p \"test_*.py\""],
+      "role": "Harnais multi-agents, workflows orchestrateurs, garde-fous fail-closed, evals et /caveman"
+    },
+    {
+      "id": "gravity-bridge",
+      "name": "Gravity Bridge",
+      "path": "../gravity-bridge",
+      "preset": "antigravity-plugin",
+      "plugin_manifest": "plugin/plugin.json",
+      "validator_script": "plugin/scripts/validate.py",
+      "changelog": "CHANGELOG.md",
+      "agents_file": "AGENTS.md",
+      "main_branch": "main",
+      "default_dev_branch": "dev",
+      "runtime_ignore_paths": [".agents/", ".agents"],
+      "verify_commands": ["python plugin/scripts/validate.py --strict", "agy plugin validate ./plugin --strict", "python -m unittest discover -s tests -p \"test_*.py\""],
+      "role": "Communication inter-projets (boîte SQLite WAL) et conversations natives App via micro-sidecars agentapi"
+    },
+    {
+      "id": "gravity-metrics",
+      "name": "Gravity Metrics",
+      "path": "../gravity-metrics",
+      "preset": "antigravity-plugin",
+      "plugin_manifest": "plugin/plugin.json",
+      "validator_script": "plugin/scripts/validate.py",
+      "changelog": "CHANGELOG.md",
+      "agents_file": "AGENTS.md",
+      "main_branch": "main",
+      "default_dev_branch": "dev",
+      "runtime_ignore_paths": [".agents/", ".agents"],
+      "verify_commands": ["python plugin/scripts/validate.py --strict", "agy plugin validate ./plugin --strict", "python -m unittest discover -s tests -p \"test_*.py\""],
+      "role": "Collecte de métriques Antigravity, coûts/tokens et futurs signaux d'optimisation pour le mode auto"
+    }
+  ]
+}

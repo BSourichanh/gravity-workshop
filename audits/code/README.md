@@ -1,0 +1,17 @@
+# Audits Code & Architecture Gravity — Index
+
+Ce dossier appartient à la **couche Cold** de [`gravity-studio`](../../AGENTS.md). Il conserve les **audits techniques du code, de l'architecture et de la conformité des dépôts**, gérés par **`gravity-architect`** (`/gravity-architect audit`).
+
+> **Séparation stricte :**
+> - Ce dossier (`audits/code/`) concerne exclusivement le **code source, les contrats et l'architecture**. Il n'est **jamais** lu par `gravity-metrics`.
+> - Les diagnostics comportementaux des sessions agents vivent dans [`../agents/README.md`](../agents/README.md) (`audits/agents/`).
+
+- **Modèle réutilisable :** [`_TEMPLATE.md`](_TEMPLATE.md)
+
+---
+
+## Journal des audits Code & Architecture
+
+| # | Date | Périmètre (Dépôt / Branches / Commits) | Constats (`P0` / `P1` / `P2`) | Verdict | Rapport |
+|---|---|---|---|---|---|
+| **01** | `2026-11-24` | Écosystème (`gravity`, `architect`, `bridge`, `metrics`, `workflow`, `gravity-studio`) — branches `dev` | `5` P0 / `3` P1 / `1` P2 | `FAIL` | [`2026-11-24-audit-code-ecosystem.md`](2026-11-24-audit-code-ecosystem.md) |

@@ -1,0 +1,17 @@
+# Snapshots locaux avec chemins absolus et plugins locaux (hygiène dépôt public)
+tracking/snapshots/
+
+# Dossiers runtime et outillage local
+.agents/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Fichiers temporaires et éditeurs
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

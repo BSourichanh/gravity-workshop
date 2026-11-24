@@ -1,0 +1,294 @@
+{
+  "id": "antigravity",
+  "name": "Google Antigravity",
+  "type": "antigravity-changelog",
+  "source_url": "https://antigravity.google/docs/changelog.md",
+  "out_dir": "tracking/antigravity",
+  "impact_file": "tracking/antigravity/IMPACT.md",
+  "releases_per_surface": 5,
+  "fetch_status": "skipped",
+  "fetch_error": null,
+  "synced_at": "2026-11-24T17:45:14+01:00",
+  "surfaces": {
+    "app": {
+      "heading": "Antigravity App",
+      "latest_version": "v2.35.0",
+      "versions": [
+        "v2.35.0",
+        "v2.34.0",
+        "v2.33.0",
+        "v2.32.2",
+        "v2.32.1"
+      ],
+      "release_titles": {
+        "v2.35.0": "Unlimited conversation history, Conversation Management API, and HTML artifact search",
+        "v2.34.0": "Gemini 4 Neon, MCP Apps, and more",
+        "v2.33.0": "Connect over SSH and GitHub pull request integration",
+        "v2.32.2": "Multi-turn /btw side-question tabs and diagnostic logging fix",
+        "v2.32.1": "Gemini 4 Hydrogen when you sign in with Google Cloud credentials"
+      },
+      "release_digests": {
+        "v2.35.0": [
+          "Agents, scripts, plugins, and automations can now use the built-in Conversation Management API and conversations skill to create, list, inspect, rename, pin, star, archive, tag, g…",
+          "You can now search inside full-page HTML artifacts with Cmd+F (Ctrl+F on Windows and Linux), complete with match highlighting and navigation.",
+          "Opening large swarms in the Swarm board is now much faster with on-demand message paging, incremental board updates, and reduced background polling while hidden.",
+          "ClickUp, Midpage Legal Research, and Descrybe Legal Engine partner plugins are now available in the Marketplace.",
+          "Updated the official Gemini API Marketplace plugin to v2.8.0 with Gemini 4 Neon usage and migration guidance.",
+          "The queued messages card now names any active background tasks or subagents holding delivery after a turn ends, so you can see why a message is waiting or choose Send Now.",
+          "Consecutive parallel subagent launches now collapse into a single expandable row, and adjacent Worked for sections with no intervening output merge automatically.",
+          "The model and permissions selectors in the message box now lock with explanatory tooltips while a turn is running so changes are not mistaken as taking effect mid-turn."
+        ],
+        "v2.34.0": [
+          "Gemini 4 Neon and Orchestrator (Neon) are now available for eligible paid consumer plans, and Gemini 4 Neon is available with Gemini API keys and Application Default Credentials.…",
+          "You can now start a side question directly from selected output in the integrated terminal using Cmd+E (Ctrl+E on Windows and Linux) or the selection popup.",
+          "Selecting a skill pill in a conversation now opens its skill definition file in the side panel.",
+          "Added Clerk, Docusign, and TestMu AI partner plugins to the Marketplace.",
+          "The Installed tab in Customizations now shows the first two bundles above a See more toggle so your plugins stay near the top.",
+          "Sign out buttons for plugin accounts and plugin MCP servers now show a loading indicator while sign-out finishes.",
+          "The model selector effort submenu now includes a Thinking effort header with a tooltip explaining latency and quota tradeoffs.",
+          "Fixed an issue where closing Antigravity on Windows while an update was staged could corrupt the installation, and ensured background processes shut down before installing updates."
+        ],
+        "v2.33.0": [
+          "Finished /btw side-question answers now include an Insert into main conversation action, and you can start a side question from selected subagent text or promote a subagent tab to…",
+          "Business and enterprise accounts can now use /swarm and open UI plugin panels from the side panel, Overview, New Tab, and title bar when allowed by organization admin settings.",
+          "Added Cloudflare, Grafana Cloud, SonarQube, incident.io, Better Stack, Tavily, and Levels.fyi to the partner plugin marketplace, and updated the Gemini API plugin and 15 partner p…",
+          "You can now open and play audio and video files up to 200 MB in the side panel instead of hitting a 20 MB limit, and attach .amr voice recordings in Gemini conversations.",
+          "Messages sent immediately while the agent is working now appear as sent without pulsing and keep the turn above them steady on delivery. Agent response actions are now left-aligne…",
+          "Device management policies in admin\\_settings.json can now lock sign-in and project settings, enforce permission ceilings, disable remote control, and restrict plugins or marketpl…",
+          "If you use remote agents, editing env-setup.sh now shows Saved setup routine with an Open in settings link, project setup scripts are labeled Environment, and multiple open window…",
+          "Fixed an issue where the Continue button on the Terms of Service dialog could be pushed off screen in shorter windows and where the Creating a Project tip overlapped the welcome d…"
+        ],
+        "v2.32.2": [],
+        "v2.32.1": [
+          "When you sign in with Google Cloud application default credentials, you can now choose Gemini 4 Hydrogen at low, medium, or high thinking levels in the model selector."
+        ]
+      },
+      "release_count": 5
+    },
+    "cli": {
+      "heading": "Antigravity CLI",
+      "latest_version": "v1.5.15",
+      "versions": [
+        "v1.5.15",
+        "v1.5.14",
+        "v1.5.13",
+        "v1.5.12",
+        "v1.5.11"
+      ],
+      "release_titles": {
+        "v1.5.15": "Auto-compaction threshold controls, Remote Control UI refinements, and ACP session fixes.",
+        "v1.5.14": "Live thinking stream, swarm board overview, remote plan mode, and Orchestrator model controls",
+        "v1.5.13": "Gemini 4 Neon support, column-aware table selection, faster multi-step tasks, and ACP fixes.",
+        "v1.5.12": "Remote Control split view, Gemini 4 Neon API key support, and faster conversation forking.",
+        "v1.5.11": "Drag-to-mention subagents, native Vim undo behavior, and remote plugin validation"
+      },
+      "release_digests": {
+        "v1.5.15": [
+          "Added an auto-compaction threshold row under the capacity header in `/context`, and updated `AGY_CLI_AUTO_COMPACT_OVERRIDE` to support all eligible models: pass a token count (`70…",
+          "Improved the queued-messages card in the Remote Control browser view when the agent's main turn has finished but background work is still holding the queue: instead of `Sends afte…",
+          "Improved permission prompts in the Remote Control browser view by bolding the target folder path, command pattern, or domain in \"always allow\" option labels, updating live when yo…",
+          "Changed the default thinking `Effort` for the `Orchestrator` row's `Planner` and `Executor` roles in `/model` to `high` when available (falling back to the model family's highest…",
+          "Changed local conversation storage to keep all saved conversations in `~/.gemini/antigravity-cli/conversations` by default; previously the CLI pruned older saved conversations bey…",
+          "Fixed `/btw` side questions in conversations using `Orchestrator` dropping plan-and-execute instead of inheriting your configured `Planner` and `Executor` models and thinking `Eff…",
+          "Fixed `/config` showing a false `⚠ terminal does not support alt screen` warning under `Rendering Mode` in Windows PowerShell and Command Prompt consoles when `TERM` is unset.",
+          "Fixed `agy acp` replying to `session/load` before finishing history replay (or cutting off replay after 2 seconds on long conversations), dropping active permission or question pr…"
+        ],
+        "v1.5.14": [
+          "Added `/thinking` (`/thinking [on|off]`, saved as `\"showThinking\"` in `settings.json` and off by default) to stream the model's full thinking live in the transcript while it think…",
+          "Added a live `Overview` section to `/swarm board` on terminals at least 28 rows tall, showing the swarm's goal, overall task progress (`Overview · N of M tasks done` and any block…",
+          "Improved the `Orchestrator` row in `/model` on consumer plans in local sessions so you can pick both its `Planner` and `Executor` models and each one's thinking `Effort` (saved un…",
+          "Improved turns that launch several subagents in a row in the Remote Control browser view: consecutive subagent launches now collapse into a single `Started N subagents` row (`Star…",
+          "Changed Auto mode (the default `Agent Mode`) to allow reading files outside the workspace without asking for approval; previously Auto mode prompted before reading outside the wor…",
+          "Fixed a security issue on Windows where network (UNC), device, and NT object paths in workspace permission rules, `@` file mentions, plugins, `sidecars.json`, and custom agents co…",
+          "Fixed model responses that error out, are canceled, or are cut off partway through running partial tool calls from the incomplete response or resending that broken attempt on retr…",
+          "Fixed `/plugin`, `agy plugin list`, `agy plugin enable`, and `agy plugin install` listing the wrong skills, subagents, MCP servers, and hooks for plugins whose `plugin.json` decla…"
+        ],
+        "v1.5.13": [
+          "Added Gemini 4 Neon (Low, Medium, High, and XHigh) to `/model` and `--model` when you sign in with Application Default Credentials (`AGY_ADC_AUTH`), and added support for Gemini 4…",
+          "Fixed custom models in `settings.json` ignoring `modelFeatures` flags set to `false`, such as `supportsThinking` and `supportsToolCalls`, so the CLI no longer requests thinking or…",
+          "Fixed agents starting a swarm on their own when you hadn't typed `/swarm`, which can use far more of your quota than a single agent; the swarm skill is no longer offered to the ag…",
+          "Fixed `agy update` on Android (Termux) failing with a `directory /apex/com.android.runtime/bin is not fully accessible` error.",
+          "Fixed the `status` of `--output-format json` and `stream-json` results reading `ERROR`, with the error of a failed attempt, for runs that succeeded after the CLI retried a model r…",
+          "Fixed `agy acp` running the agent's shell commands in the directory the editor launched it from, such as your home directory, instead of the session's project folder.",
+          "Fixed `agy acp` ignoring the file contents an editor attaches to a prompt, such as a file with unsaved changes in Zed; the agent now sees the editor's copy instead of the last sav…",
+          "Fixed model pickers in editors connected through `agy acp`, such as Zed and JetBrains AI Chat, showing internal `MODEL_PLACEHOLDER_...` IDs and several rows with the same name whe…"
+        ],
+        "v1.5.12": [
+          "Added Gemini 4 Neon (Low, Medium, High, and XHigh) to `/model` and `--model` when you connect with a `GEMINI_API_KEY`.",
+          "Improved Auto mode's review of commands that would leave the terminal sandbox so it decides faster, times out less often, and asks you to approve safe commands less often: when th…",
+          "Fixed agent turns stopping with an error after a brief connection problem, such as a connection the server reset, a model response that broke off partway through, or the network n…",
+          "Fixed Remote Control, `--remote-agent`, and voice dictation being offered when you connect with a `GEMINI_API_KEY`, where they could only fail, for example with a Remote Control l…",
+          "Fixed the status line showing a red `AI: Out of credits` when you connect with a `GEMINI_API_KEY` and AI credits are turned on in your settings; API keys don't use AI credits, so…"
+        ],
+        "v1.5.11": [
+          "Added dragging a subagent's tab from the side panel into the message box in the Remote Control browser view, which adds an `@` mention of that subagent's conversation to your mess…",
+          "Improved `agy plugin validate` so you can check a plugin before you install it: besides a local folder, it now accepts a plugin `.zip` file, an `https://` link to one, or a GitHub…",
+          "Fixed `/usage`, `/quota`, and `/credits` loading forever or showing an empty quota when you connect with a `GEMINI_API_KEY`, which has no account quota to show; they are now left…",
+          "Fixed plugins whose `plugin.json` starts with a UTF-8 byte order mark (BOM), as some Windows editors save it, not loading even though `agy plugin install` reported success, and `a…"
+        ]
+      },
+      "release_count": 5
+    },
+    "ide-extensions": {
+      "heading": "IDE Extensions",
+      "latest_version": "v1.13.0",
+      "versions": [
+        "v1.13.0",
+        "v1.12.0",
+        "v1.11.0",
+        "v1.10.0",
+        "v1.9.0"
+      ],
+      "release_titles": {
+        "v1.13.0": "Keybinding scheme selector, standardized shortcuts, voice dictation, file attachments, and inline diff fixes",
+        "v1.12.0": "Background update checks, instant startup, remote sign-in port forwarding, and Windows recovery fixes",
+        "v1.11.0": "Clickable terminal context pills, status bar and editor menus, scoped diff review commands, and multi-window sign-in sync",
+        "v1.10.0": "Agent editor comments, status bar sign-in indicator and Sign Out command, automatic backend recovery, and sidecar startup caching",
+        "v1.9.0": "Inline diff hunk keyboard shortcuts, unified telemetry settings, Cloud Workstations ambient authentication, and server auto-recovery"
+      },
+      "release_digests": {
+        "v1.13.0": [
+          "Keybinding Scheme Selector: Added a **Shortcuts** settings page with **VS Code Default** and **Antigravity (AGY) Style** schemes and a native shortcuts link.",
+          "Standardized Commands & Shortcuts: Added keyboard shortcuts for conversation search, settings, model selection, history navigation, and canceling generation under consistent comma…",
+          "Skill Pill Navigation: Updated skill pills so clicking a pill opens its definition file directly.",
+          "Integration Sign-In Links: Fixed authentication links for extensions and MCP servers failing to open in the system browser.",
+          "Subscription Selection Recovery: Fixed an issue where refreshing models could get stuck instead of reopening subscription selection."
+        ],
+        "v1.12.0": [
+          "Startup Readiness Budget: Increased the default backend startup readiness timeout from 30 to 60 seconds to improve startup reliability on Windows.",
+          "Windows Recovery Handling: Fixed background recovery loops attempting doomed restarts during Windows desktop logoff or system shutdown.",
+          "Backend Binary Management: Fixed an issue where opening multiple editor windows on shared release channels could cause unintended backend binary downgrades.",
+          "Notification Window Routing: Fixed task completion notifications on Windows focusing the incorrect window across multi-window workspaces."
+        ],
+        "v1.11.0": [
+          "Improved **Antigravity: Add Terminal Selection or Output to Chat** (`antigravity.insertTerminalSnippet`, `Ctrl+L` or `Ctrl+Alt+L` on Windows and Linux when text is selected, `Ctrl…",
+          "Updated diff review commands in the Command Palette and **Antigravity** editor context submenu to clearly distinguish target scope across **Accept Focused Change** / **Reject Focu…",
+          "Improved startup in Cloud Shell and Cloud Workstations by using the pre-installed `/usr/bin/agy` binary directly when present, avoiding redundant binary downloads into `$HOME` and…",
+          "Updated onboarding billing and license selection copy to present **Subscription** (\"Use Antigravity through your Gemini subscription.\") and **Choose a Subscription** alongside upd…",
+          "Fixed signing in, signing out, or switching Google Accounts in one VS Code window leaving other open VS Code windows showing stale account state in the sidebar chat, **Account** s…",
+          "Fixed startup failures on Windows when an OS-allocated ephemeral port collides with a Hyper-V, WSL2, or system reserved port range (`WSAEACCES`) by automatically retrying once on…",
+          "Fixed **Provide Feedback** and **Give Feedback** entry points appearing in the Command Palette, view title bar, status menu, and Settings for Gemini Enterprise accounts where cons…"
+        ],
+        "v1.10.0": [
+          "Added inline editor and diff commenting for the agent (`antigravity.enableComments`, enabled by default), providing `+` commenting gutters on local, remote, Git, and diff document…",
+          "Improved warm startup speed and multi-window binary management by caching verified backend binary and release-channel metadata in `~/.gemini/bin/agy.version.json`, coordinating co…",
+          "Fixed multi-window startup failures when a fixed `antigravity.serverPort` is configured by detecting when the port is already bound on `127.0.0.1`, automatically falling back to a…",
+          "Fixed the Antigravity panel rendering blank in VS Code Web (`code serve-web`) and custom-domain Cloud Developer Environments by validating `*.vscode-cdn.net` webview origins again…"
+        ],
+        "v1.9.0": [
+          "Added keyboard shortcuts (`Alt+Enter` on Windows and Linux or `Option+Enter` on macOS to accept, and `Alt+Shift+Enter` or `Option+Shift+Enter` to reject) for the focused inline di…"
+        ]
+      },
+      "release_count": 5
+    },
+    "sdk": {
+      "heading": "Antigravity SDK",
+      "latest_version": "v0.1.24",
+      "versions": [
+        "v0.1.24",
+        "v0.1.23",
+        "v0.1.22",
+        "v0.1.21",
+        "v0.1.18"
+      ],
+      "release_titles": {
+        "v0.1.24": "Default model gemini-4-hydrogen, LiteRT vision and prefix caching, and cancellation cleanup.",
+        "v0.1.23": "Programmatic workflow tool calls, multi-turn workflow agents, LiteRT conversation caching, and custom system instruction titles",
+        "v0.1.22": "Dynamic workflow orchestration, in-memory skill definitions, and configurable per-step output token limits",
+        "v0.1.21": "Experimental API isolation with @beta namespaces, declarative subagent skills configuration, and bulk hook registration",
+        "v0.1.18": "Local model support with LiteRT and LocalOpenAI, standardized evaluation presets, and custom subagent models"
+      },
+      "release_digests": {
+        "v0.1.24": [
+          "**Default Model (`gemini-4-hydrogen`) & `ThinkingLevel.EXTRA_HIGH` Mapping**: Updated the SDK default model (`DEFAULT_MODEL`) from `\"gemini-3.8-flash\"` to `\"gemini-4-hydrogen\"` an…",
+          "**On-Device Vision Support (`LiteRTAgentConfig`)**: Added automatic vision capability and hardware backend detection (`\"gpu\"` / `\"cpu\"`) via `litert_lm.ModelInfo` (with optional `…",
+          "**Tool Media Return Values (`struct_converter`)**: Added support for returning SDK media primitives (`Image`, `Audio`, `Video`, `Document`) and Pydantic models directly from custo…",
+          "**LiteRT Thought Channel Streaming**: Resolved an issue where model thought tokens were omitted from LiteRT responses by emitting the thought channel as `reasoning` and `reasoning…",
+          "**`LocalOpenAIConnection` Error Classification**: Non-200 HTTP responses now surface as `AntigravityConnectionError` (consistent with Gemini local connections) rather than generic…",
+          "**`ToolCall.canonical_path` Path Traversal Normalization**: Wire path normalization now resolves `.` and `..` segments for `file://` URIs and plain paths so traversal paths cannot…",
+          "**Conversation Compaction Tracking**: `Conversation.compaction_indices` now records only root-level (`depth == 0`) `StepType.COMPACTION` steps once they reach `StepStatus.DONE`, i…",
+          "**Documentation & Examples**: Fixed the `types.AntigravityCancelledError` import in the cancellation guide, updated prioritized inference documentation to pass `GeminiAPIEndpoint`…"
+        ],
+        "v0.1.23": [
+          "**Programmatic Tool Execution, Multi-Turn Agents & Workflow Args (`beta.workflows`)**: Execute built-in and custom tools programmatically via `beta.workflows.call_tool`, run state…",
+          "**Multi-Turn Conversation Caching (`LiteRTAgentConfig`)**: Enable multi-turn conversation caching and KV cache reuse in `LiteRTAgentConfig`'s local loopback server to reduce laten…",
+          "**Tool Responses**: Serialized custom tool JSON responses without ASCII escaping (`ensure_ascii=False`) so non-ASCII UTF-8 text is delivered to the model unescaped.",
+          "**Workflow Execution & Validation**: Prevented `stderr` output from corrupting workflow JSON-RPC streams, rejected `print()` calls during `@beta.workflows.define` AST validation w…"
+        ],
+        "v0.1.22": [
+          "**Dynamic Workflow Orchestration (`beta.workflows`)**: Author and execute multi-step agent workflows with typed workflow primitives (`phase`, `log`, `agent`, `parallel`, `pipeline…",
+          "**In-Memory Skills (`InlineSkill`)**: Define and register in-memory skills directly on agent configurations using `InlineSkill`, eliminating the requirement for disk-based skill f…",
+          "**Configurable Output Token Limits (`GeminiModelOptions`)**: Configure per-step output generation limits via `max_output_tokens` in `GeminiModelOptions` to support long decodes ex…",
+          "**Canonical Subagent Tool Naming (`BuiltinTools.INVOKE_SUBAGENT`)**: Standardize subagent invocation around `BuiltinTools.INVOKE_SUBAGENT`, deprecating `BuiltinTools.START_SUBAGEN…",
+          "**Configurable MCP Output Byte Limits (`CapabilitiesConfig`)**: Configure byte thresholds for Model Context Protocol (MCP) tool responses via `mcp_max_output_bytes` on `Capabiliti…",
+          "**Eager MCP Tool Loading (`force_all_tools_eager`)**: Opt out of lazy tool-search loading to force all tools from an MCP server into the model's eager tool list.",
+          "**Dynamic Workflows**: Added the `google.antigravity.beta.workflows` module with orchestration primitives (`phase`, `log`, `agent`, `parallel`, `pipeline`), `@beta.workflows.defin…",
+          "**In-Memory Skills**: Exposed `InlineSkill` at the root package level and added the `inline_skills` parameter across `AgentConfig`, `LocalAgentConfig`, `LiteRTAgentConfig`, and `L…"
+        ],
+        "v0.1.21": [
+          "**Declarative subagent skills configuration**: Adds `skills_config` support to `SubagentConfig`, allowing developers to explicitly configure subagent skill inheritance, override s…",
+          "**Bulk hook registration**: Enables registering sequences of hooks at once during `Agent` session initialization and within `HookRunner`.",
+          "**Subagent skills management**: Added `SubagentSkillsConfig`, `SubagentInheritSkillsConfig`, `SubagentNoneSkillsConfig`, and `SubagentOverrideSkillsConfig` to `SubagentConfig` for…",
+          "**Session hook collections**: Updated `HookRunner` and `Agent` session initialization to accept collections of hooks in addition to individual registrations."
+        ],
+        "v0.1.18": [
+          "**Antigravity SDK and local models support**: Official local model support is now ready to use with first-class `LiteRTAgentConfig` and `LocalOpenAIAgentConfig` configurations. De…",
+          "**Standardized Evaluation Preset (`AgentConfig.eval()`)**: Adds a standardized, benchmark-ready preset that configures autonomous permissions, benchmark retry behavior, daemon exe…",
+          "**Custom subagent models**: Allows developers to assign specific model targets to subagents independently of the root agent configuration.",
+          "**Built-in schedule tool**: Enables the `schedule` tool by default across standard tool groups, permitting agents and subagents to set timers and cron-based background jobs alongs…",
+          "**LiteRT and local model examples**: Added getting-started guides and end-to-end examples demonstrating on-device execution with `LiteRTAgentConfig` (Gemma 4 26B) and OpenAI-compa…",
+          "**Sandbox availability warning**: Added a session startup warning when `enable_sandbox=True` is requested on an environment or OS backend where sandbox isolation cannot be enforce…",
+          "**Excluded `ASK_QUESTION` from Default Tools**: Excluded `BuiltinTools.ASK_QUESTION` from `BuiltinTools.default()`. Default configurations run autonomously; agents in headless wor…",
+          "**Removed Deprecated `modified_arguments_json`**: Removed the legacy JSON string fallback in tool hook interception in favor of `modified_args`."
+        ]
+      },
+      "release_count": 5
+    },
+    "ide": {
+      "heading": "Antigravity IDE",
+      "latest_version": "v2.8.0",
+      "versions": [
+        "v2.8.0",
+        "v2.7.0",
+        "v2.6.0",
+        "v2.5.5",
+        "v2.5.2"
+      ],
+      "release_titles": {
+        "v2.8.0": "Background update checks, instant startup, remote sign-in port forwarding, and Windows recovery fixes",
+        "v2.7.0": "Clickable terminal context pills, quick-access menus, clearer diff review commands, and multi-window sign-in sync",
+        "v2.6.0": "Gemini 4 Argon, Refreshed Agent Interface, and Inline Diff Shortcuts",
+        "v2.5.5": "Windows Media Attachments and Chat Responsiveness Improvements",
+        "v2.5.2": "Queued Messages, File Attachments, and Performance Improvements"
+      },
+      "release_digests": {
+        "v2.8.0": [
+          "Increased the default backend startup readiness timeout from 30 to 60 seconds to improve startup reliability on Windows.",
+          "Fixed background recovery loops attempting doomed restarts during Windows desktop logoff or system shutdown.",
+          "Fixed an issue where opening multiple editor windows on shared release channels could cause unintended backend binary downgrades.",
+          "Fixed task completion notifications on Windows focusing the incorrect window across multi-window workspaces."
+        ],
+        "v2.7.0": [
+          "Added clickable terminal context pills: send a terminal selection or output to the chat (`Ctrl+L` on Windows and Linux, `Cmd+L` on macOS), see a snippet preview in the composer, a…",
+          "Fixed signing in, signing out, or switching accounts in one window leaving other windows showing the old account until reload.",
+          "Fixed startup failures on Windows when the chosen port fell in a Hyper-V, WSL2, or system-reserved port range."
+        ],
+        "v2.6.0": [
+          "Enabled Gemini 4 Argon in Antigravity IDE for eligible tiers, bringing Google's next-generation reasoning model directly into your development workflow."
+        ],
+        "v2.5.5": [
+          "Fixed an issue where the agent failed when attaching images or media files on Windows machines."
+        ],
+        "v2.5.2": [
+          "Added a new built-in Antigravity Guide skill to provide helpful guidance when users ask about Antigravity.",
+          "Improved the model selector dropdown to choose thinking levels per-model (Low, Medium, High)."
+        ]
+      },
+      "release_count": 5
+    }
+  },
+  "local_cli_check": {
+    "cmd": "agy",
+    "surface_slug": "cli"
+  }
+}

@@ -1,0 +1,55 @@
+# Standard des dépôts Gravity & Modèle Hot / Cold
+
+Ce document définit le standard structurel uniforme applicable aux 4 plugins de l'écosystème Gravity (`gravity-workflow`, `gravity-metrics`, `gravity-architect`, `gravity-bridge`) pilotés depuis le dépôt hub **`BSourichanh/gravity`**, ainsi que les budgets de taille du modèle **Hot / Cold**.
+
+---
+
+## 1. Socle obligatoire universel d'un dépôt plugin Gravity
+
+Tout dépôt produit suivi doit respecter ces invariants structurels et de format :
+
+1. **Manifeste `<id>-plugin/plugin.json` (9 champs officiels Antigravity) :**
+   - Champs requis : `name`, `displayName`, `version`, `description` (`<= 160` caractères), `logo` (SVG carré `1:1`), `suggestedPrompts` (exactement `3` chaînes non vides), `author`, `homepage`, `repository` *(champ `disabled` optionnel)*.
+   - *Note compatibilité :* ne pas exiger de clés hors liste officielle (`$schema`, `license`, `keywords`) dans les validateurs stricts des plugins compagnons.
+2. **`AGENTS.md` canonique (`<= 2 500` octets, 3 sections) :**
+   - `## Périmètre & Architecture` — rôle du plugin, composants clés et frontières strictes (zéro duplication d'un autre dépôt).
+   - `## Invariants` — branche `dev`, Git & versioning réservés au chef d'orchestre uniquement (jamais aux sous-agents/`swarm`), 100 % Python 3 stdlib, portabilité `"python3"`, règles de stockage/sécurité propres au plugin.
+   - `## Vérifications obligatoires` — commandes exactes (`validate.py --strict`, `agy plugin validate`, `unittest`).
+3. **Séparation hub / dépôts produits & hygiène publique :**
+   - Aucun document de pilotage multi-projets, aucune feuille de route écosystème ni spécification interne ne doit résider dans un dépôt produit ; toute conception transversale vit dans **`BSourichanh/gravity`** (`specs/`, `handoffs/`).
+   - Dans le hub `gravity/`, les chemins inter-projets sont **100 % relatifs** (`../<projet>`) et `tracking/snapshots/` reste strictement gitignoré (aucun chemin absolu machine, aucun plugin tiers personnel ni secret versionné).
+4. **Cycle Git, versions & documentation :**
+   - Branche de développement **`dev`** obligatoire ; lors de chaque release, **`dev` est fusionnée vers `main` et tout tag annoté `vX.Y.Z` doit être posé sur `main`** (aucun tag release orphelin sur `dev`).
+   - `CHANGELOG.md` au format *Keep a Changelog* (`## [X.Y.Z] - YYYY-MM-DD`).
+   - `README.md` racine à jour et aligné avec `<id>-plugin/README.md`.
+5. **Outillage & portabilité :**
+   - **100 % bibliothèque standard Python 3** dans `<id>-plugin/`, `install.py` et `tests/`.
+   - `"python3"` conservé dans les manifests source (`hooks.json`, `mcp_config.json`, `sidecar.json`) ; adaptation Windows uniquement sur copie installée via `install.py`.
+   - `install.py` cross-platform (avec `--uninstall` intégré ou `uninstall.py`).
+   - `<id>-plugin/scripts/validate.py` supportant `--strict`, plus suite `tests/` (`unittest`).
+   - `.gitattributes` (fins de ligne `eol=lf`) et `.gitignore`.
+
+---
+
+## 2. Modules optionnels (selon taille et rôle du plugin)
+
+| Module | Quand l'activer | Exemple |
+|---|---|---|
+| `docs/` | Projet > 15 fichiers source ou 3+ sous-systèmes | `gravity-workflow` (fiches modulaires) |
+| `uninstall.py` | Nettoyage d'artefacts hors dossier plugin (registres, workspaces) | `gravity-workflow` |
+| `workspace-template/` | Plugin déployant un socle dans les projets cibles | `gravity-workflow` |
+
+---
+
+## 3. Architecture Hot / Cold & Budgets tokens
+
+Pour limiter le coût en tokens à chaque session, les fichiers du hub **Gravity** sont strictement partitionnés :
+
+| Couche | Fichiers | Budget maximal | Rôle |
+|---|---|---|---|
+| **Hot** | `AGENTS.md` | **≤ 2 500 octets** | Charte et règles de conception (sans dupliquer les invariants par projet) |
+| **Hot** | `ECOSYSTEM.md` | **≤ 6 000 octets** | Tableau de bord synthétique + alertes + pistes actives |
+| **Hot** | `tracking/projects/<id>.md` | **≤ 3 500 octets** | État actuel + dernière release uniquement + invariants source unique |
+| **Hot** | `tracking/antigravity/IMPACT.md` | **≤ 6 000 octets** | Synthèse des nouveautés Antigravity impactant Gravity |
+| **Hot** | `specs/*.md`, `handoffs/*.md` | Concis | Sujets et briefs en cours |
+| **Cold** | `archives/BLUEPRINT-v0.1.md`, `archives/changelogs/`, `specs/archive/`, `handoffs/archive/`, `tracking/antigravity/releases/` | Non borné | Historique complet et archives brutes (jamais chargés sans besoin explicite) |
