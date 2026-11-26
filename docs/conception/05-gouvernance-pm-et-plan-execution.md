@@ -94,6 +94,15 @@ M4 (gravity +          M5 (gravity-workflow +
 
 Chaque brique refondue en M2–M6 est rattachée 1:1 à un `SPEC-*`, un ou plusieurs `TASK-*`, des fichiers cibles, un plafond LOC, une vague et des critères de vérification (`AC-1..AC-6`).
 
+> **Note d'alignement M2 (`tasks/` DAG `W1..W16` & plafond `<= 5` fichiers code, `Portes 1–2`) :**
+> Afin de satisfaire simultanément la règle `max 1 task/dépôt/vague`, `wave(dep) < wave(task)` et le plafond strict `<= 5` fichiers code par lot dans `waves.py --check-waves`, les vagues locales de conception ci-dessous se déploient dans `tasks/` en **16 vagues globales séquentielles (`W1..W16`)** et les 7+ lots touchant `> 5` fichiers code sont scindés en sous-tâches bornées (`a`/`b`/`c`) :
+> - **M2 (`done` en `tasks/archive/`):** `TASK-WS-01` (`45a5ee3`), `TASK-WS-02` (`4d5a18b`) ; **`TASK-ARCH-01`** actif en **`W6`** (`gravity-architect`).
+> - **M3 (`gravity`, `W1..W5`):** `TASK-SHARED-01` (`W1`) -> `02` (`W2`), `03` (`W3`), `04` (`W4`) -> `05` (`W5`).
+> - **M4 (`gravity` `W6..W13`, `gravity-architect` `W6..W9`, `gravity-workshop` `W14`):** `TASK-CORE-01a` (`W6`) -> `01b` (`W7`) -> `02a` (`W8`) -> `02b` (`W9`) -> `03a` (`W10`) -> `03b` (`W11`) -> `04` (`W12`) -> `05` (`W13`) ; `TASK-ARCH-01` (`W6`) -> `02` (`W7`) -> `03a` (`W8`) -> `03b` (`W9`) ; `TASK-WS-03` (`W14`).
+> - **M5 (`gravity-workflow` `W6..W12`, `gravity-metrics` `W6..W11`):** `TASK-WF-01a` (`W6`) -> `01b` (`W7`) -> `02` (`W8`) -> `03` (`W9`) -> `04a` (`W10`) -> `04b` (`W11`) -> `04c` (`W12`) ; `TASK-MET-01a` (`W6`) -> `01b` (`W7`) -> `02` (`W8`) -> `03a` (`W9`) -> `03b` (`W10`) -> `03c` (`W11`).
+> - **M6 (`gravity` / écosystème, `W15..W16`):** `TASK-E2E-01` (`W15`) -> `TASK-E2E-02` (`W16`).
+> - Voir la table complète 1:1 dans [`tracking/TRACEABILITY.md`](../../tracking/TRACEABILITY.md).
+
 | Jalon | Vague | Spec ID | Task ID | Dépôt cible | Fichiers / Modules cibles & Portée exacte | Plafond LOC cible | Dépendances | Couverture (`#`, `EC`, `C`/`SPI`, `AC`) |
 |---|---|---|---|---|---|---|---|---|
 | **M2** | `W1` | `SPEC-GOV-01` | `TASK-WS-01` | `gravity-workshop` | Compacter `ECOSYSTEM.md` (`<= 6 000` B) et `tracking/projects/gravity-workflow.md` (`<= 3 500` B) ; archiver `specs/2026-11-23-backlog-idees-v0.3.md` ; réconcilier les `9` tâches `ready` antérieures ; mettre à jour `projects.json` v6 (`sync_shared.py --check`) ; réintégrer `docs/INDEX.md` + 9 fiches Warm (`<= 4 000` B) depuis `archive/pre-refonte-wip` ; fixer `AGENTS.md` mono-workspace ; créer le registre `specs/`/`tasks/` M2–M6. | Budgets Hot stricts | `M1` | `#28`, `C10`, `AC-1`, `AC-2` |

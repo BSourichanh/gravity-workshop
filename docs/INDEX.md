@@ -34,9 +34,12 @@ Point d'entrée sémantique IA de l'atelier `gravity-workshop` (architecture tra
 | `$GRAVITY_HOME`, `gravity_shared` & signaux `SPI-3` | `storage-and-signals` | `contracts` | `true` | [storage-and-signals.md](contracts/storage-and-signals.md) |
 | Hooks `SessionStart`/`PreInvocation`/`PreToolUse`/`Stop` | `hooks-and-safety` | `contracts` | `false` | [hooks-and-safety.md](contracts/hooks-and-safety.md) |
 | Pipeline `specs/` → `tasks/` → `wave_plan_v1` → Swarm | `wave-execution-contract` | `contracts` | `true` | [wave-execution-contract.md](contracts/wave-execution-contract.md) |
-| Cycle 4 phases, RO strict & 6 portes anti-dérive | `lifecycle-4-phases` | `workflows` | `true` | [lifecycle-4-phases.md](workflows/lifecycle-4-phases.md) |
+| Cycle 4 phases, RO strict & séquencement validation | `lifecycle-4-phases` | `workflows` | `true` | [lifecycle-4-phases.md](workflows/lifecycle-4-phases.md) |
+| Les 6 portes fail-closed anti-dérive IA (`R2`) | `anti-drift-gates` | `workflows` | `true` | [anti-drift-gates.md](workflows/anti-drift-gates.md) |
 | Standard 3 couches, budgets & frontmatter YAML | `documentation-standard` | `workflows` | `true` | [documentation-standard.md](workflows/documentation-standard.md) |
 | Carte dense des points d'entrée & symboles | `symbol-map` | `reference` | `false` | [symbol-map.md](reference/symbol-map.md) |
+
+**Traçabilité 1:1 (`M2–M6`) :** [`tracking/TRACEABILITY.md`](../tracking/TRACEABILITY.md).
 
 ## Graphe de dépendances
 
