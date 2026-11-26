@@ -27,12 +27,13 @@
 
 ## 4. Tasks & Pistes actives
 <!-- AUTO:START:project-tasks:gravity-architect -->
-- **Tasks en attente (`tasks/`) :** aucune.
+- **Tasks en attente (`tasks/`) :**
+  - [`2026-11-25-w1-gravity-architect-wave-names.md`](../../tasks/2026-11-25-w1-gravity-architect-wave-names.md) (`ready`) — *Task — `gravity-architect` : Support optionnel `Nom de vague` (`wave_name`)*
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-24-w2-architect-ux-0token.md`](../../tasks/archive/2026-11-24-w2-architect-ux-0token.md) (`done`)
-  - [`2026-11-25-w1-architect-install-source-link.md`](../../tasks/archive/2026-11-25-w1-architect-install-source-link.md) (`done`)
   - [`2026-11-25-w1-architect-swarm-default.md`](../../tasks/archive/2026-11-25-w1-architect-swarm-default.md) (`done`)
-  - *(+11 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-25-w1-gravity-architect-dip-wave-plan.md`](../../tasks/archive/2026-11-25-w1-gravity-architect-dip-wave-plan.md) (`done`)
+  - [`2026-11-25-w1-gravity-architect-phase4-ro-and-swarm-briefs.md`](../../tasks/archive/2026-11-25-w1-gravity-architect-phase4-ro-and-swarm-briefs.md) (`done`)
+  - *(+13 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-architect -->
 
 ### Pistes actives

@@ -8,26 +8,32 @@
   "releases_per_surface": 5,
   "fetch_status": "skipped",
   "fetch_error": null,
-  "synced_at": "2026-11-24T17:45:14+01:00",
+  "synced_at": "2026-11-26T09:11:51+01:00",
   "surfaces": {
     "app": {
       "heading": "Antigravity App",
-      "latest_version": "v2.35.0",
+      "latest_version": "v2.35.2",
       "versions": [
+        "v2.35.2",
+        "v2.35.1",
         "v2.35.0",
         "v2.34.0",
-        "v2.33.0",
-        "v2.32.2",
-        "v2.32.1"
+        "v2.33.0"
       ],
       "release_titles": {
+        "v2.35.2": "Switch models while a turn is running",
+        "v2.35.1": "Resume conversations after restart, auto-opening plugin panels, and compressed diagnostic uploads",
         "v2.35.0": "Unlimited conversation history, Conversation Management API, and HTML artifact search",
         "v2.34.0": "Gemini 4 Neon, MCP Apps, and more",
-        "v2.33.0": "Connect over SSH and GitHub pull request integration",
-        "v2.32.2": "Multi-turn /btw side-question tabs and diagnostic logging fix",
-        "v2.32.1": "Gemini 4 Hydrogen when you sign in with Google Cloud credentials"
+        "v2.33.0": "Connect over SSH and GitHub pull request integration"
       },
       "release_digests": {
+        "v2.35.2": [
+          "Fixed an issue where the model selector was locked while a turn was running, preventing you from switching models before sending a /btw side question or follow-up message. The sel…"
+        ],
+        "v2.35.1": [
+          "Updated plugin panel links in live agent replies to open their view automatically in the side panel."
+        ],
         "v2.35.0": [
           "Agents, scripts, plugins, and automations can now use the built-in Conversation Management API and conversations skill to create, list, inspect, rename, pin, star, archive, tag, g…",
           "You can now search inside full-page HTML artifacts with Cmd+F (Ctrl+F on Windows and Linux), complete with match highlighting and navigation.",
@@ -57,32 +63,38 @@
           "Device management policies in admin\\_settings.json can now lock sign-in and project settings, enforce permission ceilings, disable remote control, and restrict plugins or marketpl…",
           "If you use remote agents, editing env-setup.sh now shows Saved setup routine with an Open in settings link, project setup scripts are labeled Environment, and multiple open window…",
           "Fixed an issue where the Continue button on the Terms of Service dialog could be pushed off screen in shorter windows and where the Creating a Project tip overlapped the welcome d…"
-        ],
-        "v2.32.2": [],
-        "v2.32.1": [
-          "When you sign in with Google Cloud application default credentials, you can now choose Gemini 4 Hydrogen at low, medium, or high thinking levels in the model selector."
         ]
       },
       "release_count": 5
     },
     "cli": {
       "heading": "Antigravity CLI",
-      "latest_version": "v1.5.15",
+      "latest_version": "v1.5.16",
       "versions": [
+        "v1.5.16",
         "v1.5.15",
         "v1.5.14",
         "v1.5.13",
-        "v1.5.12",
-        "v1.5.11"
+        "v1.5.12"
       ],
       "release_titles": {
+        "v1.5.16": "Live step checklist, `-r` resume alias, `~/.agents/skills` discovery, and Auto mode updates.",
         "v1.5.15": "Auto-compaction threshold controls, Remote Control UI refinements, and ACP session fixes.",
         "v1.5.14": "Live thinking stream, swarm board overview, remote plan mode, and Orchestrator model controls",
         "v1.5.13": "Gemini 4 Neon support, column-aware table selection, faster multi-step tasks, and ACP fixes.",
-        "v1.5.12": "Remote Control split view, Gemini 4 Neon API key support, and faster conversation forking.",
-        "v1.5.11": "Drag-to-mention subagents, native Vim undo behavior, and remote plugin validation"
+        "v1.5.12": "Remote Control split view, Gemini 4 Neon API key support, and faster conversation forking."
       },
       "release_digests": {
+        "v1.5.16": [
+          "Added `-r` and `--resume` command-line flag aliases for `--conversation` so you can resume a specific conversation by ID with `agy -r <id>` or `agy --resume <id>`.",
+          "Added discovery of user-global skills in `~/.agents/skills`, so cross-tool Agent Skills appear in `/skills`, `/` autocomplete, and agent turns, with skills in `~/.gemini` taking p…",
+          "Improved elapsed timers while the agent is working: the status line above the prompt now times thinking (`Thinking... 12s`) and each running tool (`Running command... 18s`) separa…",
+          "Improved model quota tracking during turns lasting a minute or longer by refreshing your quota periodically while the agent streams, so `/usage`, `/quota`, and custom `statusLine`…",
+          "Changed Auto mode (the default `Agent Mode`) to allow creating or editing files outside the workspace without asking when the file is inside a version-controlled repository (such…",
+          "Changed `pluginControls.pluginsDisabled` in managed admin settings and Gemini Enterprise plugin controls to keep built-in plugins enabled while still blocking installed, workspace…",
+          "Fixed failed and timed-out shell commands showing a green status dot instead of a red one in `low` and `high` verbosity, `/thinking`, and expanded (`Ctrl+O`) transcript views, whi…",
+          "Fixed typing a custom write-in answer to an agent or subagent question hiding the terminal cursor at the bottom of the screen and misplacing IME composition text (such as Korean,…"
+        ],
         "v1.5.15": [
           "Added an auto-compaction threshold row under the capacity header in `/context`, and updated `AGY_CLI_AUTO_COMPACT_OVERRIDE` to support all eligible models: pass a token count (`70…",
           "Improved the queued-messages card in the Remote Control browser view when the agent's main turn has finished but background work is still holding the queue: instead of `Sends afte…",
@@ -119,12 +131,6 @@
           "Fixed agent turns stopping with an error after a brief connection problem, such as a connection the server reset, a model response that broke off partway through, or the network n…",
           "Fixed Remote Control, `--remote-agent`, and voice dictation being offered when you connect with a `GEMINI_API_KEY`, where they could only fail, for example with a Remote Control l…",
           "Fixed the status line showing a red `AI: Out of credits` when you connect with a `GEMINI_API_KEY` and AI credits are turned on in your settings; API keys don't use AI credits, so…"
-        ],
-        "v1.5.11": [
-          "Added dragging a subagent's tab from the side panel into the message box in the Remote Control browser view, which adds an `@` mention of that subagent's conversation to your mess…",
-          "Improved `agy plugin validate` so you can check a plugin before you install it: besides a local folder, it now accepts a plugin `.zip` file, an `https://` link to one, or a GitHub…",
-          "Fixed `/usage`, `/quota`, and `/credits` loading forever or showing an empty quota when you connect with a `GEMINI_API_KEY`, which has no account quota to show; they are now left…",
-          "Fixed plugins whose `plugin.json` starts with a UTF-8 byte order mark (BOM), as some Windows editors save it, not loading even though `agy plugin install` reported success, and `a…"
         ]
       },
       "release_count": 5

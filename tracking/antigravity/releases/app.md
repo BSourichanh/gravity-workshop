@@ -1,15 +1,48 @@
 # Antigravity App — Extrait officiel des dernières releases
 
 - **Source officielle :** https://antigravity.google/docs/changelog.md
-- **Synchronisé le :** `2026-11-24T17:43:49+01:00`
-- **Dernière version :** `v2.35.0`
-- **Versions archivées (5) :** v2.35.0, v2.34.0, v2.33.0, v2.32.2, v2.32.1
+- **Synchronisé le :** `2026-11-26T09:11:47+01:00`
+- **Dernière version :** `v2.35.2`
+- **Versions archivées (5) :** v2.35.2, v2.35.1, v2.35.0, v2.34.0, v2.33.0
+
+---
+
+### [v2.35.2](/releases?tab=hub&version=2.35.2 "View release 2.35.2")
+
+Latest
+
+November 25, 2026
+
+### Switch models while a turn is running
+
+This release lets you change the selected model while a conversation turn is running, with a tooltip clarifying when the change takes effect. It includes 1 fix.
+
+**Fixes:**
+
+*   Fixed an issue where the model selector was locked while a turn was running, preventing you from switching models before sending a /btw side question or follow-up message. The selector now stays interactive with a tooltip noting when the change takes effect.
+
+---
+
+### [v2.35.1](/releases?tab=hub&version=2.35.1 "View release 2.35.1")
+
+November 24, 2026
+
+### Resume conversations after restart, auto-opening plugin panels, and compressed diagnostic uploads
+
+This release automatically resumes active conversations after an app restart or update, opens plugin panel links directly in the side panel, and compresses background diagnostic uploads to reduce upload bandwidth while capping upload batch sizes. It includes 2 improvements and 1 fix.
+
+**Improvements:**
+
+*   Added automatic resumption on startup for active conversations interrupted by an app restart or update.
+*   Updated plugin panel links in live agent replies to open their view automatically in the side panel.
+
+**Fixes:**
+
+*   Fixed an issue where background diagnostic uploads were sent uncompressed and without a batch size limit, using more upload bandwidth than necessary and causing oversized batches to fail.
 
 ---
 
 ### [v2.35.0](/releases?tab=hub&version=2.35.0 "View release 2.35.0")
-
-Latest
 
 November 23, 2026
 
@@ -179,35 +212,3 @@ This release adds SSH host connections for running projects and agents on remote
 *   Fixed an issue where unanswered microphone permission prompts in Voice mode waited indefinitely instead of timing out with a retryable error.
 *   Fixed an issue where organization file-access policies reset Always Proceed terminal settings on admin-managed accounts, and where hooks or wildcard rules could bypass enforced command or outside-project file review.
 *   Fixed an issue where, in remote conversations, post-clone setup scripts left the status stuck on Cloning repositories or Copying files instead of showing Setting up environment.
-
----
-
-### [v2.32.2](/releases?tab=hub&version=2.32.2 "View release 2.32.2")
-
-November 16, 2026
-
-### Multi-turn /btw side-question tabs and diagnostic logging fix
-
-This release brings multi-turn /btw side-question tabs with read-only tool access to the Antigravity App and fixes an issue that could truncate diagnostic logs. It includes 1 improvement and 1 fix.
-
-**Improvements:**
-
-*   Side questions (/btw) now open in a dedicated Side Question tab in the side panel where you can ask multi-turn follow-up questions and let the agent read files, search your workspace, and run read-only commands without interrupting the main conversation.
-
-**Fixes:**
-
-*   Fixed an issue that could truncate diagnostic logs.
-
----
-
-### [v2.32.1](/releases?tab=hub&version=2.32.1 "View release 2.32.1")
-
-November 13, 2026
-
-### Gemini 4 Hydrogen when you sign in with Google Cloud credentials
-
-This release adds Gemini 4 Hydrogen to the model selector when you sign in with Google Cloud application default credentials.
-
-**Improvements:**
-
-*   When you sign in with Google Cloud application default credentials, you can now choose Gemini 4 Hydrogen at low, medium, or high thinking levels in the model selector.

@@ -13,9 +13,8 @@
 ---
 
 ## 1. Architecture actuelle
-- **Plugin (`plugin/`) :** 9 champs (`0.5.1`), `module.json` v1 (`metrics`, `transition-mcp`), hooks `PreInvocation` (`/gravity-metrics` RO, `start`/`stop`/`archive`/`pending`) + `SessionStart` (exclut worktrees), `rules/AGENTS.md` (`<= 545 B`), `SKILL.md`.
-- **MCP App (`mcp/`, `mcp/ui/`) :** stdio JSON-RPC, détection hôte (`[WARN UI]` `< 2.34`), 3 espaces (`Synthèse` | `Sessions` | `Audits Agents`), rendu RO préservé des anciens rapports archivés (`#01–#04`, badge `bridge:N`).
-- **Moteur (`metrics/`) :** `pricing`, `collector` (`AUD-04-09a` auto-archivage racine propre + `AUD-04-09b` exclusion 2e passe `Reviewer` post-`FAIL`, `0` lecture live `bridge.db`), `store` (sans `PendingBridgeJobsError`), `audits_reader`, `~/.gemini/gravity/metrics/`.
+- **Plugin (`plugin/`) :** 9 champs (`0.5.1`), `module.json` v1 (`metrics`, `ui.mode: "none"`, `target: "gravity"`), hooks `PreInvocation` (`/gravity-metrics` -> handoff `open_gravity_dashboard` `view="metrics"`) + `SessionStart` (exclut worktrees), `rules/AGENTS.md` (`<= 560 B`), `SKILL.md`. Serveur MCP/UI autonome retiré.
+- **Hooks & Moteur (`metrics/`, `hooks/`, `scripts/`) :** `workspace_resolver` (normalisation `/swarm`, `atelier` vs `code`), `technical_signals`, `pricing`, `lifecycle`, `collector` (`AUD-04-09a/b`, `0` lecture `bridge.db`), `history`, `store`, `audits_reader`, `cli.py` (`--json`, `--from-step`, `update-meta`/`ignore`).
 
 ## 2. Dernière release (`v0.5.1` — `2026-11-24`)
 - **`v0.5.1` (`main`, `773f4c6`) :** UX, `--strict` (`install.py` `11/11`), `68/68` tests ([CHANGELOG](../../archives/changelogs/gravity-metrics-CHANGELOG.md)).
@@ -29,10 +28,10 @@
 <!-- AUTO:START:project-tasks:gravity-metrics -->
 - **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-24-w2-metrics-wave-analytics.md`](../../tasks/archive/2026-11-24-w2-metrics-wave-analytics.md) (`done`)
-  - [`2026-11-25-w1-metrics-fix-capture-truncation.md`](../../tasks/archive/2026-11-25-w1-metrics-fix-capture-truncation.md) (`done`)
-  - [`2026-11-25-w1-metrics-install-source-link.md`](../../tasks/archive/2026-11-25-w1-metrics-install-source-link.md) (`done`)
-  - *(+16 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-25-w2-gravity-metrics-cli-and-reports-wording.md`](../../tasks/archive/2026-11-25-w2-gravity-metrics-cli-and-reports-wording.md) (`done`)
+  - [`2026-11-25-w2-gravity-metrics-retire-mcp.md`](../../tasks/archive/2026-11-25-w2-gravity-metrics-retire-mcp.md) (`done`)
+  - [`2026-11-25-w3-gravity-metrics-mcp-update-and-ui.md`](../../tasks/archive/2026-11-25-w3-gravity-metrics-mcp-update-and-ui.md) (`done`)
+  - *(+23 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-metrics -->
 
 ### Pistes actives
