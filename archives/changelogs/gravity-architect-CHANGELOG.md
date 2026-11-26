@@ -7,7 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Orchestration Swarm optimisée par défaut en Phase 3 Production (`SKILL.md`, `workflows-and-hygiene.md`, `templates/AGENTS.md`, `README.md`, `plugin/README.md`, `tests/test_init_and_install.py`) :**
+  - Bascule du mode par défaut de Phase 3 Production sur l'outil natif `swarm` (`/swarm` optimisé depuis `wave_plan_v1` en `git worktree` isolés) tout en reléguant `run_workflow` au statut d'opt-in explicite.
+  - Documentation de la topologie Swarm optimisée dans `workflows-and-hygiene.md` (builders modèle rapide `Hydrogen`/`3.8 Flash` en worktree détaché, cache chaud `waiting` + `kill` post-apply, reviewer à froid sans `fork` adaptatif `quick` vs `standard`/`deep`, zéro `@monitor` par défaut).
+  - Retrait des dernières mentions `wave_runner.py` dans `README.md` et ajout d'assertions de non-régression dans `tests/test_init_and_install.py`.
+- **Libellés explicites `update_steps` (`SKILL.md`, `workflows-and-hygiene.md`) :**
+  - Exigé des titres orientés objectif métier en 3–6 mots pour `update_steps` (prohibant les libellés génériques numérotés du type `Vague N`).
+- **Vagues multi-dépôts (`core/waves.py`), RO Phase 4 (`CHANGELOG.md` worktree) & briefs `/swarm` :**
+  - Scopé `wave_file_owner` dans `validate_waves()` par `(raw_wave, target_proj, nf)` pour autoriser `CHANGELOG.md` (ou tout fichier homologue non-code) sur plusieurs dépôts d'une même vague tout en conservant la détection de collision intra-dépôt.
+  - Mis à jour `plugin/templates/task-template.md` (`CHANGELOG.md` non-code en `## Périmètre`, commandes multi-OS `python3`) et `plugin/skills/gravity-architect/references/workflows-and-hygiene.md` (RO strict Phase 4 sans édition directe `CHANGELOG.md` racine, directive Caveman 1 ligne `/swarm`, chemins exacts `tasks/*.md` au `reviewer`, `grep -rn` Linux).
+  - Adapté `tests/test_waves.py` (`test_target_files_collision_normalizes_anchors_and_prefixes` en collision intra-dépôt + test multi-dépôts Vague 1 `CHANGELOG.md` avec 5 fichiers code).
+- **Contrat DIP `wave_plan_v1` & autonomie Phase 3 (`core/io_utils.py`, `core/waves.py`, templates, skills, README) :**
+  - Extraction de `expected_branch` (`Branche attendue`) dans `parse_artifact_file()`, résolution `id -> (repo_root, default_dev_branch)` depuis `projects.json` et validation de `workflow_profile` (`quick|standard|deep`) dans `core/waves.py`.
+  - Ajout de `export_wave()` et des flags `--export-wave <N>` / `--out <PATH>` (*fail-closed* : rejette vague vide, erreur `validate_waves`, `repo_root` absent ou statut `draft`/`done`/`archived`/`cancelled`).
+  - Retrait des références internes `gravity-workflow` (`wave_runner.py`, `caveman ultra`, `last_verified.patch`, `skip_separate_planner`, `apply_on_pass`, watchdogs) dans `templates/`, `skills/` et `plugin/README.md`, en documentant le contrat neutre `wave_plan_v1` et le repli autonome natif.
+- **100 % Native 4-Phase Workflow Alignment (Zero Active Bridge):**
+  - Updated `plugin/templates/AGENTS.md` (`<= 2 500 B`), `plugin/skills/gravity-architect/SKILL.md` (`<= 6 000 B`), `plugin/skills/gravity-architect/references/workflows-and-hygiene.md`, `plugin/README.md`, and `README.md` to formalize the 100 % native Production workflow (`run_workflow` `wave_runner.py` in isolated temporary `git worktree`s with `Planner` skipped on `plan_file` and `15m`/`6m` watchdogs, or native `/swarm` for coupled tasks), risk-based `quick` (`Reviewer flash`) / `standard` (`Reviewer pro`) routing, the `<= 5` code files per task ceiling, the root `/compact` rule at `> 250k` context tokens, the 9-field `plugin/plugin.json` manifest + `plugin/config/module.json` (`schema_version: 1`) contract, and zero active `gravity-bridge` references or private leaks.
+  - Updated `tests/test_hooks_and_status.py` and `tests/test_init_and_install.py` to verify Bridge-free status payloads/Markdown, native workflow tokens, and zero active Bridge references across templates, skills, and READMEs.
+
+### Removed
+- **Bridge Probing in `plugin/scripts/atelier_status.py`:**
+  - Removed `ACTIVE_JOB_STATUSES`, `resolve_bridge_db_path()`, `_has_symlink_component()`, `probe_bridge_ro()`, the `bridge_db` parameter and `"bridge"` output block from `collect_atelier_status()`, and Bridge actions/sections from `_build_suggested_actions()` and `format_status_markdown()`.
+
 ### Added
+- **Source Provenance (`install.py`):**
+  - Recorded local repository provenance (`plugin_name`, `repo_dir`, `repository`, `install_method`, `target_dir`, `git_branch`, `git_sha`, `installed_version`, `installed_at`) atomically (`NamedTemporaryFile` + `os.replace`, UTF-8 without BOM, LF) into `$GRAVITY_HOME/core/sources.json` on successful real global installs (`not dry_run`, `scope == "global"`, `target is None`), preserving existing module entries and tolerating missing `git`/`.git`.
+  - Added isolated unit tests in `tests/test_init_and_install.py` covering global installs, `--method agy`, `--dry-run`/`--check`/`--scope workspace`/`--target`/`--uninstall` exclusions, and missing `git`/`.git` tolerance.
 - **Wave 2 (`atelier_status.py`, `PreInvocation` 0-token hook, `INT-07` & `INT-01/03/06`):**
   - Added `plugin/scripts/atelier_status.py` (100 % stdlib Python 3.10+, UTF-8 no-BOM, LF, zero disk writes, zero `gravity-metrics` capture) exposing `collect_atelier_status()`, `format_status_markdown()`, and CLI (`--workspace`, `--json`) with workspace resolution, active specs/tasks grouped by wave/status, strict SQLite `?mode=ro` + `PRAGMA query_only = ON` Bridge probe (symlink rejection, never creates missing `bridge.db`), `INT-07` hygiene alerts, and suggested actions.
   - Added `plugin/hooks.json` (`"python3 hooks/pre_invocation_architect.py"`) and `plugin/hooks/pre_invocation_architect.py` (100 % stdlib, 1s stdin timeout, active only on bare `/gravity-architect` or `/gravity-architect:gravity-architect` at `invocationNum` `0`/`None`, emitting ASCII-safe `injectSteps` + `terminationBehavior: "terminate"`).

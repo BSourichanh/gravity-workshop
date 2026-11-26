@@ -4,18 +4,18 @@
 - **Dépôt :** `../gravity-architect`
 - **Rôle :** Conception, intégrité écosystème, stockage Hot/Cold, veille plateforme et contrôle de mise à niveau
 - **Release (`main`) :** `v0.5.1` (`d1dc3c9`) — [`gravity-architect-CHANGELOG.md`](../../archives/changelogs/gravity-architect-CHANGELOG.md)
-- **Branche `dev` :** `f2f9fb2` (`+7` vs `main`, +7 post-`v0.5.1`), manifeste `0.5.1`
+- **Branche `dev` :** `673a582` (`+14` vs `main`, +14 post-`v0.5.1`), manifeste `0.5.1`
 - **Installé local :** `0.5.1` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
-- **Dernière synchro :** `2026-11-24`
+- **Dernière synchro :** `2026-11-26`
 <!-- AUTO:END:project-meta:gravity-architect -->
 
 ---
 
 ## 1. Architecture actuelle
-- **Plugin (`plugin/`) :** 100 % stdlib Python 3, 9 champs sans BOM, `module.json` v1 (`architect`), `rules/AGENTS.md`, `SKILL.md` + `references/workflows-and-hygiene.md` (cycle 4 phases, `tasks/`, clôture `dev` & pont `metrics`).
+- **Plugin (`plugin/`) :** 100 % stdlib Python 3, 9 champs sans BOM, `module.json` v1 (`architect`), `rules/AGENTS.md`, `SKILL.md` + `workflows-and-hygiene.md` (cycle 4 phases 100 % natif `wave_runner.py`/`/swarm`, routage `quick`/`standard`, `0` Bridge actif, `/compact > 250k`).
 - **Moteur (`sync_tracking.py`, `core/waves.py`) :** registre `ateliers.json` (MRU max 20), planification par vagues disjointes (`<= 5` fichiers code/task, ancres `::`/`~L`), `privacy.public_mode`, `editorial_state.json`.
-- **Bootstrap & validation (`scripts/`) :** `init_workspace.py` (onboarding greenfield, `audits/{agents,code}`, `--discover`/`--add`), `atelier_status.py` (`PreInvocation` RO) & `validate.py --strict`.
+- **Bootstrap & validation (`scripts/`) :** `init_workspace.py` (`--discover`/`--add`), `atelier_status.py` (`PreInvocation` RO sans sonde `bridge.db`) & `validate.py --strict`.
 
 ## 2. Dernière release (`v0.5.1` — `2026-11-24`)
 - **`v0.5.1` (`main`, `d1dc3c9`) :** découpage SRP `plugin/core/` (`6` modules `<= 610 L`), alignement UX, `install --strict` (`11/11`), `audit_ecosystem PASS`, `35/35` tests ([CHANGELOG](../../archives/changelogs/gravity-architect-CHANGELOG.md)).
@@ -29,11 +29,11 @@
 <!-- AUTO:START:project-tasks:gravity-architect -->
 - **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-24-gravity-architect-install-cli-flags.md`](../../tasks/archive/2026-11-24-gravity-architect-install-cli-flags.md) (`done`)
-  - [`2026-11-24-w1-architect-tasks-waves.md`](../../tasks/archive/2026-11-24-w1-architect-tasks-waves.md) (`done`)
   - [`2026-11-24-w2-architect-ux-0token.md`](../../tasks/archive/2026-11-24-w2-architect-ux-0token.md) (`done`)
-  - *(+8 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-25-w1-architect-install-source-link.md`](../../tasks/archive/2026-11-25-w1-architect-install-source-link.md) (`done`)
+  - [`2026-11-25-w1-architect-swarm-default.md`](../../tasks/archive/2026-11-25-w1-architect-swarm-default.md) (`done`)
+  - *(+11 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-architect -->
 
 ### Pistes actives
-- `dev` (`f2f9fb2`) livre `PreInvocation` RO + auto-start `metrics`, cutover `tasks/` & `core/waves.py` ; prochain jalon : release `main` sur accord humain.
+- `dev` (`673a582`, `+14`) livre provenance `$GRAVITY_HOME/core/sources.json` dans `install.py`, cycle 4 phases Swarm défaut (`wave_runner.py` opt-in), retrait sonde Bridge d'`atelier_status.py` & `core/waves.py` ; release `main` sur accord humain.

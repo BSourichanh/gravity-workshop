@@ -1,7 +1,7 @@
 # Veille Google Antigravity — Impacts sur l'écosystème Gravity
 
 <!-- AUTO:START:antigravity-meta -->
-- **Dernière synchro :** `2026-11-24`
+- **Dernière synchro :** `2026-11-26`
 - **Source officielle :** `https://antigravity.google/docs/changelog.md`
 
 | Surface | Dernière version officielle | Versions suivies | Écart local |

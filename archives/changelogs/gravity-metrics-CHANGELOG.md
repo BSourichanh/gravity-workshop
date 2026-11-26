@@ -8,6 +8,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Targeted Re-Archiving (`plugin/scripts/cli.py`, tests):**
+  - Added `--from-step <N>` (`>= 0`, mutually exclusive with `--full`) to `cli.py record` / `archive` and forwarded `from_step` to `archive_conversation()`.
+- **Install Source Provenance (`install.py`, `tests/test_install.py`):**
+  - Added atomic provenance recording (`_record_install_source`, `_atomic_write_json`, `_probe_git_metadata`, `resolve_gravity_home`) in `$GRAVITY_HOME/core/sources.json` (UTF-8 without BOM, LF, schema v1) upon successful real global installs (`rc == 0`, `not dry_run`, `scope == "global"`, `target is None`) while preserving existing module entries, tolerating missing `git`/`.git`, and keeping the installed plugin directory untouched.
+
+### Fixed
+- **Capture Start-Step Anchoring on Reactive Wakeup (`plugin/metrics/lifecycle.py`, `plugin/hooks/pre_invocation_metrics.py`, tests):**
+  - Added keyword-only `expected_prompt` and `_normalize_user_prompt()` to `current_turn_start_step_in_transcript()` so `/gravity-architect` auto-capture (`_maybe_auto_start_architect_capture`) anchors on the matching `USER_INPUT` even across intermediate `PLANNER_RESPONSE`/`SYSTEM_MESSAGE` steps, while preserving exact fallback behavior when `expected_prompt` is omitted or absent.
+- **Auto-Capture Hygiene & Retroactive Worktree Purge (`plugin/metrics/lifecycle.py`, `plugin/hooks/pre_invocation_metrics.py`, `plugin/metrics/collector.py`, tests):**
+  - Added `source` (`"manual"` by default, `"architect_auto"` from `/gravity-architect`) to `start_active_capture()` and guarded `_maybe_auto_start_architect_capture()` against purely consultative `/gravity-architect` questions while preserving `handoff`, `spec`, `task`, and action prompts.
+  - Updated `list_pending_sessions()` anti-noise filter to treat `source == "architect_auto"` without work activity as noise (while keeping explicit/manual captures intact).
+  - Added `_is_worktree_path()` and retroactive worktree filtering/purging in `load_session_meta()` and `record_session_meta()`.
+
+### Changed
+- **MCP Server & Widget Retirement into Unified Gravity Core (`plugin/config/module.json`, `plugin/hooks/pre_invocation_metrics.py`, `plugin/scripts/validate.py`, `install.py`, docs & tests):**
+  - Switched `plugin/config/module.json` `ui.mode` from `"transition-mcp"` to `"none"` (`ui.target: "gravity"`).
+  - Updated `plugin/hooks/pre_invocation_metrics.py` (`_build_handoff_system_message`, `_run_metrics_command`) to hand off `/gravity-metrics` commands to `open_gravity_dashboard` on server `gravity_dashboard` (`view="metrics"` with `metrics_sub` and `target` / `project` when applicable).
+  - Cleaned up `plugin/scripts/validate.py` (`_validate_mcp_config`, `_run_mcp_dry_run`, `"mcp"`/`"widget_html"` checks removed; hook dry-run updated for `open_gravity_dashboard`) and `install.py` (`mcp/server.py` removed from `EXEC_SCRIPTS`).
+  - Synchronized `plugin/rules/AGENTS.md` (`<= 600` B), `plugin/skills/gravity-metrics/SKILL.md` (`<= 6000` B), `AGENTS.md` (`<= 2500` B), `plugin/README.md`, `README.md`, `plugin/plugin.json`, and unit tests.
+
+### Removed
+- **Standalone MCP Server & UI (`plugin/mcp_config.json`, `plugin/mcp/`, `tests/test_mcp_server.py`):**
+  - Deleted `plugin/mcp_config.json`, the entire `plugin/mcp/` package (`server.py`, `widget_html.py`, `ui/*`), and `tests/test_mcp_server.py` now that Gravity Core hosts the unified dashboard.
+
+### Added
+- **Canonical Workspace Resolution, Technical Signals & Full `--json` CLI (`plugin/metrics/workspace_resolver.py`, `plugin/metrics/technical_signals.py`, `plugin/metrics/collector.py`, `plugin/metrics/history.py`, `plugin/scripts/cli.py`, `tests/test_technical_and_workspace.py`):**
+  - Added `workspace_resolver.py` (`resolve_agent_workspace`, `normalize_worktree_path`, `classify_workspace_kind`) with 5-tier priority resolution (`bridge_workspace` > write/shell `cd`/`git -C` > read outside `root_workspace` `specs/`/`tasks/` > non-inherit `workspaceUris` > `root_workspace`), worktree normalization (`gravity-worktrees/<repo>-wN`, `.gemini/antigravity/worktrees/<repo>-*`, `.worktrees/<repo>-*`), and `"atelier"` vs `"code"` classification.
+  - Added `technical_signals.py` (`extract_technical_signals`, `aggregate_technical_signals`, `TechnicalSignalAccumulator`) computing `thinking_{calls,chars,est_tokens}`, `compaction_count` (`ctx < 0.55 * prev_ctx` with `prev_ctx > 40k` or `/compact`), and bounded step latencies (`latency_{avg,p50,p95}_ms`), exposed in `reports/<slug>.json` and `history.jsonl` (`thinking_est_tokens`, `compaction_count`, `latency_p95_ms`, `workspace_kinds`) while preserving all legacy fields and shrinking `collector.py` line count.
+  - Added `--json` support across all `cli.py` subcommands (`start`, `add`, `record`/`archive`, `pending`, `list`, `inspect`, `remove`) plus new `update-meta`, `ignore`, and `unignore` subcommands.
+
+### Fixed
+- **`/swarm` Clean Termination, Reviewer Classification & POSIX Worktree Filtering (`ACT-05-02` in `plugin/metrics/collector.py`, `plugin/metrics/pricing.py`, `plugin/hooks/session_start_metrics.py`):**
+  - Added `_has_clean_terminal_tool_call()` (`finish`, `post_message`, `swarm_wait`) and `trailing_after_planner` tracking in `parse_agent_transcript()` (plus `subagent_state` propagation from `collect_run_metrics()`) so `/swarm` workers finishing via `post_message` + `swarm_wait` with consecutive clean `GENERIC(DONE)` steps are no longer marked `INTERRUPTED` even when `subagent_state == "SUBAGENT_STATE_KILLED"`.
+  - Prioritized `reviewer|challenger|auditor` ahead of `worker|builder` in `classify_agent()` so `Swarm Worker (*-reviewer)` classifies as `verification` instead of `build`.
+  - Extended `_is_subagent_worktree()` to ignore POSIX `/gravity-worktrees/` and `/worktrees/` paths in `SessionStart`.
+
+### Added
+- **Session Freshness & In-Place MCP/UI Updates (`R5` in `plugin/mcp/server.py`, `plugin/mcp/ui/app_js.py`):**
+  - Extended `_compute_pending_source_sig`, `_compute_hist_source_sig`, and `_fast_unchanged_signature` to include `subagents/*.json`, `tasks/task-*.log`, and recorded transcript `stat()` tokens so polling invalidates immediately on child or post-record activity.
+  - Added pure in-memory `_compute_recorded_freshness(rec, brain_dir)` (stat fast-path vs `archived_at`/`ended_at`, then RAM-cached `_get_transcript_index`, counting post-`ended_at` / `root_last_step_index` `PLANNER_RESPONSE` calls outside `/gravity-metrics` plus post-`archived_at` `subagents/*.json` / `tasks/task-*.log` files) and enriched `records` copies in `_load_state_snapshot` and `metrics_get_session` (`freshness`) without mutating `history.jsonl`.
+  - Added `update_sealed` / `update` boolean parameters to `metrics_archive_session`, registered canonical alias `metrics_record_session` in `_TOOL_DISPATCH` and `_tool_definitions`, and added the **« Mettre à jour »** action button (`updateRecordedSession`) plus discrete `+N appels` / `MAJ` indicators in the widget detail and `Enregistrées` list.
+- **Native 4-Phase Detection & `record` Lifecycle (`R1–R4` in `plugin/metrics/`, `plugin/hooks/`, `plugin/scripts/cli.py`):**
+  - Added `current_turn_start_step_in_transcript()` (`lifecycle.py`) for `/gravity-architect` auto-capture anchoring, `±2` step deduplication (`find_archived_session`, `upsert_session`, `resolve_sealed_update_target`), `/swarm` + `subagents/*.json` + direct non-studio edit detection for `Production`, and double-quoted `CommandLine` unescaping + `audit_ecosystem.py` / `ecosystem_install.py` / `git ... push` detection for `Vérification & Push`.
+  - Added `cli.py record` (with `archive` alias), `--update` (with `--update-sealed` alias), `record_conversation` export (`metrics/__init__.py`), and `Clôture / Enregistrée` milestone wording.
+
+### Changed
+- **UI, Manifest & Docs Terminology (`Enregistrer`):**
+  - Switched widget labels (`app_js.py`, `charts.py`), `plugin/plugin.json` `suggestedPrompts[1]`, `plugin/rules/AGENTS.md` (`<= 600` B), `plugin/skills/gravity-metrics/SKILL.md`, `plugin/README.md`, and `README.md` from `Archiver` / `Archivées` / `À archiver` to `Enregistrer` / `Enregistrées` / `À enregistrer` while preserving `status: "archived"` on disk for ecosystem compatibility.
+
+### Fixed
+- **False Positives `AUD-04-09` & Native Clean Termination (`plugin/metrics/collector.py`, `plugin/metrics/store.py`, `plugin/scripts/cli.py`, `plugin/hooks/pre_invocation_metrics.py`):**
+  - `AUD-04-09a`: added `--self-archiving` / `self_archiving` propagation across `cli.py`, `pre_invocation_metrics.py`, `store.py`, and `parse_agent_transcript()` so self-archival from the active root session (`cli.py archive` / `add`) no longer flags `clean_termination=False` (`Interrompu`).
+  - `AUD-04-09b`: excluded legitimate remediation `Reviewer` second passes (`source == "workflow"`, `type_name == "reviewer"`) preceded by a `Reviewer` `FAIL` verdict/blocker/major from `duplicate_role_spawns` in `collect_run_metrics()`.
+
+### Changed
+- **Live Gravity Bridge Retirement & `#01–#04` Read-Only Compatibility (`plugin/metrics/`, `plugin/mcp/`, `plugin/hooks/`, `plugin/scripts/`, `README.md`, `plugin/README.md`, `plugin/skills/gravity-metrics/SKILL.md`):**
+  - Retired all live SQLite `bridge.db` reads across `collector.py`, `audits_reader.py` (`_load_bridge_workspace_dirs` removed), `store.py`, `cli.py`, `pre_invocation_metrics.py`, `mcp/server.py`, and `mcp/ui/app_js.py`.
+  - Removed `PendingBridgeJobsError` and unused `bridge_db_path` parameters from `store.py`, removed `plugin/metrics/bridge_links.py` and its live exports from `plugin/metrics/__init__.py`, and removed the `confirmForceArchiveCid` modal and live `has_pending_bridge_jobs` / `bridge_pending_jobs_count` alerts from `app_js.py`.
+  - Preserved read-only rendering (`bridge:N` badges, `bridge_sessions`, workspace share, and Bridge tree panels) for historical archived reports (`#01–#04`) across `history.py`, `markdown_report.py`, `mcp/server.py`, and `app_js.py`, and aligned MCP, closure, workflow, lifecycle, and `#01–#04` compatibility tests (`tests/test_mcp_server.py`, `tests/test_bridge_v030.py`, `tests/test_closure_and_pending_hygiene.py`, `tests/test_workflow_and_pending_v042.py`, `tests/test_lifecycle_and_ux_v050.py`).
+
+### Added
 - **Validator Integrity Hardening (`INT-01`, `INT-03`, `INT-04`, `INT-06` in `plugin/scripts/validate.py`):**
   - `INT-01`: enforced `ALLOWED_UI_MODES = frozenset({"none", "core", "transition-sidecar", "transition-mcp", "mcp-app"})` on `config/module.json` `ui.mode`.
   - `INT-03`: promoted `suggestedPrompts` checks in `plugin/plugin.json` to blocking errors (exactly 3 non-empty strings, `<= 100` chars each, `/cmd — résumé` format).

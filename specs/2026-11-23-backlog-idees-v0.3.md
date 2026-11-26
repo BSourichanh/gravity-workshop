@@ -49,7 +49,7 @@ Les pistes ci-dessous sont volontairement **mises en réserve** derrière la cl�
 - **Pont léger (`evals/cases.json`) :** helper CLI non-interactif 100 % stdlib (`eval_checks.py --add-case` / `/gravity-workflow evals add`) validant l'unicité d'ID `CASE-XX` et la whitelist AST avant écriture UTF-8 LF dans `.agents/gravity-workflow/evals/cases.json`.
 
 ### 6. Pont `gravity-architect` <-> `gravity-bridge` (handoffs sans copier-coller)
-- **Besoin :** fluidifier la transmission des `handoffs/*.md` entre l'atelier `gravity-studio` et les dépôts suivis tout en gardant un découplage strict.
+- **Besoin :** fluidifier la transmission des `handoffs/*.md` entre l'atelier `gravity-workshop` et les dépôts suivis tout en gardant un découplage strict.
 - **Périmètre envisagé (zéro import Python croisé) :**
   - Poster un handoff validé dans un fil `gravity-bridge` vers le dépôt cible avec **validation humaine explicite obligatoire** avant tout `dispatch=true`.
   - Lors de `/gravity-architect sync`, lecture optionnelle SQLite en lecture seule (`?mode=ro` sur `$GRAVITY_HOME/bridge/bridge.db`) de l'état des fils associés dans `ECOSYSTEM.md`.
@@ -72,5 +72,5 @@ Les pistes ci-dessous sont volontairement **mises en réserve** derrière la cl�
 
 Une piste de ce backlog ne passe en spécification active (`draft` -> `validated`) que si les 3 conditions suivantes sont réunies :
 1. **Besoin confirmé sur l'écosystème courant** après clôture du lot courant dans [`ECOSYSTEM.md`](../ECOSYSTEM.md).
-2. **Respect des invariants écosystème** : 100 % stdlib Python 3.10+, zéro couplage runtime inter-dépôts, stockage centralisé sous `$GRAVITY_HOME`, séparation stricte `gravity-studio`.
+2. **Respect des invariants écosystème** : 100 % stdlib Python 3.10+, zéro couplage runtime inter-dépôts, stockage centralisé sous `$GRAVITY_HOME`, séparation stricte `gravity-workshop`.
 3. **Cadrage `/grill-me /gravity-architect` dédié** (critères de succès, tests isolés `TemporaryDirectory`, impacts docs/validateurs) avant génération de tout `handoff`.

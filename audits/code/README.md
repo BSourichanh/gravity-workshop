@@ -1,6 +1,6 @@
 # Audits Code & Architecture Gravity — Index
 
-Ce dossier appartient à la **couche Cold** de [`gravity-studio`](../../AGENTS.md). Il conserve les **audits techniques du code, de l'architecture et de la conformité des dépôts**, gérés par **`gravity-architect`** (`/gravity-architect audit`).
+Ce dossier appartient à la **couche Cold** de [`gravity-workshop`](../../AGENTS.md). Il conserve les **audits techniques du code, de l'architecture et de la conformité des dépôts**, gérés par **`gravity-architect`** (`/gravity-architect audit`).
 
 > **Séparation stricte :**
 > - Ce dossier (`audits/code/`) concerne exclusivement le **code source, les contrats et l'architecture**. Il n'est **jamais** lu par `gravity-metrics`.

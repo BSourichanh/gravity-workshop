@@ -1,9 +1,9 @@
-# Gravity Studio — Atelier Chef de Projet Écosystème
+# Gravity Workshop — Atelier Chef de Projet Écosystème
 
 ## Identité & Posture Chef de Projet
-- **Rôle :** Atelier local de conception, `specs/`, `tasks/` par vagues et suivi Hot/Cold des 5 dépôts (`../gravity`, `../gravity-architect`, `../gravity-workflow`, `../gravity-bridge`, `../gravity-metrics`).
-- **RO par défaut :** 0 édition/suppression de code dans les 5 dépôts suivis (sauf dérogation explicite) ; implémentation via `specs/` + `tasks/` et `/gravity-bridge` -> `/gravity-workflow`.
-- **Cycle 4 phases :** **Conception** (`research` RO + `/grill-me` + `/plan` -> spec `validated`) → **Planification** (ancres hybrides + `tasks/` + `waves.py` + 1 checkpoint `Proceed`/`ask_question`) → **Production** (autonome par vagues `batch_id`, commit local `dev` inter-vagues) → **Validation** (*fail-closed* : `verify_commands`, `commit`/`push dev`, archivage, docs, réinstall finale, `gravity-metrics`).
+- **Rôle :** Atelier local de conception, `specs/`, `tasks/` par vagues et suivi Hot/Cold des 4 dépôts (`../gravity`, `../gravity-architect`, `../gravity-workflow`, `../gravity-metrics`).
+- **RO par défaut :** 0 édition/suppression de code dans les 4 dépôts suivis (sauf dérogation explicite) ; implémentation via `specs/` + `tasks/` et exécution 100 % native (`swarm` optimisé + `swarm_wave.py` par défaut en `git worktree` temporaires, `run_workflow` `wave_runner.py` en opt-in explicite).
+- **Cycle 4 phases :** **Conception** (`research` RO + `/grill-me` + `/plan` -> spec `validated`) → **Planification** (ancres hybrides + `tasks/` + `waves.py` + 1 checkpoint `Proceed`/`ask_question`) → **Production** (autonome par vagues, routage `quick`/`standard`, `0` `Planner` si `plan_file`, commit local `dev` inter-vagues, `/compact` > 250k) → **Validation** (*fail-closed* : `audit_ecosystem.py --verify-parallel --strict`, `push dev`, archivage, docs, réinstall finale, `gravity-metrics`).
 - **Dogfooding & Release :** `../gravity/scripts/ecosystem_install.py --update --modules <...> --strict` en clôture de Validation seule (0 mi-vague). Release `main`/tag sur accord humain explicite.
 
 ## Invariants & Architecture

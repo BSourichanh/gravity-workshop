@@ -1,9 +1,9 @@
-# Suivi Projet — Gravity Bridge (`gravity-bridge`)
+# Archive Projet — Gravity Bridge (`gravity-bridge`, retiré le 2026-11-24)
 
 <!-- AUTO:START:project-meta:gravity-bridge -->
 - **Dépôt :** `../gravity-bridge`
 - **Rôle :** Communication inter-projets (boîte SQLite WAL) et conversations natives App via micro-sidecars agentapi
-- **Release (`main`) :** `v0.3.1` (`bdcd9f7`) — [`gravity-bridge-CHANGELOG.md`](../../archives/changelogs/gravity-bridge-CHANGELOG.md)
+- **Release (`main`) :** `v0.3.1` (`bdcd9f7`) — [`gravity-bridge-CHANGELOG.md`](changelogs/gravity-bridge-CHANGELOG.md)
 - **Branche `dev` :** `e394c4b` (`+2` vs `main`, +2 post-`v0.3.1`), manifeste `0.3.1`
 - **Installé local :** `0.3.1` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
@@ -18,7 +18,7 @@
 - **Sidecars, MCP & CLI (`sidecar_manager.py`, `sidecar_relay.py`, `mcp/server.py`, `install.py`) :** 6 sidecars `agentapi` (`approved=True`), milestones 1 ligne & auto-apply `patch`, 9 outils MCP, `install.py` (`--check` RO).
 
 ## 2. Dernière release (`v0.3.1` — `2026-11-24`)
-- **`v0.3.1` (`bdcd9f7`) :** alignement UX (`suggestedPrompts` + hub `gravity/docs/`), `--no-fix-python` (`11/11`), `68/68` tests ([CHANGELOG](../../archives/changelogs/gravity-bridge-CHANGELOG.md)).
+- **`v0.3.1` (`bdcd9f7`) :** alignement UX (`suggestedPrompts` + hub `gravity/docs/`), `--no-fix-python` (`11/11`), `68/68` tests ([CHANGELOG](changelogs/gravity-bridge-CHANGELOG.md)).
 - **`0.3.0` (`254e8e7`) :** `--check` RO, `SKILL` (`3 441 o`), D4, callback `close=false`.
 
 ## 3. Invariants (source unique)
@@ -30,9 +30,9 @@
 <!-- AUTO:START:project-tasks:gravity-bridge -->
 - **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-24-gravity-bridge-workflow-profile.md`](../../tasks/archive/2026-11-24-gravity-bridge-workflow-profile.md) (`ready`)
-  - [`2026-11-24-w1-bridge-workflow-autonomy.md`](../../tasks/archive/2026-11-24-w1-bridge-workflow-autonomy.md) (`done`)
-  - [`2026-11-24-w2-bridge-wave-barrier.md`](../../tasks/archive/2026-11-24-w2-bridge-wave-barrier.md) (`done`)
+  - [`2026-11-24-gravity-bridge-workflow-profile.md`](../tasks/archive/2026-11-24-gravity-bridge-workflow-profile.md) (`ready`)
+  - [`2026-11-24-w1-bridge-workflow-autonomy.md`](../tasks/archive/2026-11-24-w1-bridge-workflow-autonomy.md) (`done`)
+  - [`2026-11-24-w2-bridge-wave-barrier.md`](../tasks/archive/2026-11-24-w2-bridge-wave-barrier.md) (`done`)
   - *(+7 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-bridge -->
 
