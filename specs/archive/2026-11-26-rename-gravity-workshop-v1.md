@@ -1,9 +1,9 @@
 # Alignement renommage `gravity-studio` -> `gravity-workshop` (v1)
 
 - **Date :** 2026-11-26
-- **Statut :** `draft`
+- **Statut :** `superseded` *(archivé M2 `TASK-WS-01` — absorbé dans `SPEC-WS-01` (`TASK-WS-01`), `SPEC-CORE-01`/`02` (`TASK-CORE-01b`, `TASK-CORE-04`), `SPEC-MET-01` (`TASK-MET-03a`) et `SPEC-WF-01` (`TASK-WF-04c`))*
 - **Projets impactés :** `gravity` | `gravity-metrics` | `gravity-workflow`
-- **Tasks :** aucune *(à découper après validation)*
+- **Tasks :** absorbé dans `TASK-WS-01` (M2), `TASK-CORE-01b`/`04` (M4), `TASK-MET-03a` & `TASK-WF-04c` (M5)
 
 ---
 
@@ -56,9 +56,9 @@ L'atelier de conception multi-projets a été renommé de `gravity-studio` vers 
 ---
 
 ## 5. Impacts & Invariants vérifiés
-- Contrôle effectué contre [`gravity.md`](../tracking/projects/gravity.md), [`gravity-metrics.md`](../tracking/projects/gravity-metrics.md) et [`gravity-workflow.md`](../tracking/projects/gravity-workflow.md) :
+- Contrôle effectué contre [`gravity.md`](../../tracking/projects/gravity.md), [`gravity-metrics.md`](../../tracking/projects/gravity-metrics.md) et [`gravity-workflow.md`](../../tracking/projects/gravity-workflow.md) :
   - Branches `dev` uniquement, 100 % stdlib Python 3.10+, UTF-8 sans BOM, LF `\n`, budgets `SKILL.md` / `AGENTS.md` respectés.
-  - Après implémentation, mettre à jour [`tracking/projects/gravity-workflow.md`](../tracking/projects/gravity-workflow.md) (`[manual] workshop`).
+  - Après implémentation, mettre à jour [`tracking/projects/gravity-workflow.md`](../../tracking/projects/gravity-workflow.md) (`[manual] workshop`).
 
 ---
 

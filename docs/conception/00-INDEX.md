@@ -14,7 +14,7 @@ Ordre de lecture recommandé pour tout relecteur, auditeur ou orchestrateur de r
 |---|---|---|---|
 | **1** | [`00-INDEX.md`](00-INDEX.md) *(ce document)* | Index maître, synthèse exécutive `DEC-ARCH-01`, matrice de traçabilité totale et inventaire Git `R3-prep`. | `R1–R4`, `AC-1..AC-6`, `M1–M6` |
 | **2** | [`04-arbitrage-architecture-depots.md`](04-arbitrage-architecture-depots.md) | Arbitrage comparatif pondéré des topologies (Option A, B, C1, **C2 retenue**), arborescence cible et mécanisme `sync_shared.py`. | `R1`, `R3`, `R4`, `DEC-ARCH-01` |
-| **3** | [`01-cahier-des-charges.md`](01-cahier-des-charges.md) | Périmètre & exclusions des 5 projets, **29 groupes fonctionnels**, **6 cas limites (`EC-1..6`)**, **12 contrats (`C1–12`)**, **4 SPI (`SPI-1..4`)**, monolithes & bugs à corriger. | `R1`, `R2`, `R4`, `#1–#29`, `EC-1..6`, `C1–12`, `SPI-1..4` |
+| **3** | [`01-cahier-des-charges.md`](01-cahier-des-charges.md) | Périmètre & exclusions des 5 projets, **30 groupes fonctionnels**, **6 cas limites (`EC-1..6`)**, **12 contrats (`C1–12`)**, **4 SPI (`SPI-1..4`)**, monolithes & bugs à corriger. | `R1`, `R2`, `R4`, `#1–#30`, `EC-1..6`, `C1–12`, `SPI-1..4` |
 | **4** | [`02-userflows.md`](02-userflows.md) | Userflows bout-en-bout détaillés sur **6 familles** (distinction 0-token vs LLM, branches d'erreur, hors-ligne, Windows, Snap Linux). | `F1–F6`, `EC-1..6` |
 | **5** | [`03-architecture-et-diagrammes.md`](03-architecture-et-diagrammes.md) | Diagrammes Mermaid annotés : topologie `DEC-ARCH-01`, bus `SPI-1..4`, pipeline hooks, vagues/worktrees/Snap/audit, chaîne PM. | `DEC-ARCH-01`, `SPI-1..4`, `C1–12`, `F1–F6` |
 | **6** | [`05-gouvernance-pm-et-plan-execution.md`](05-gouvernance-pm-et-plan-execution.md) | Gouvernance PM Hot/Warm/Cold (`R2`), **6 portes anti-dérive IA**, workflow Git propre (`R3`), plan d'exécution traçable `M2–M6` (`SPEC-*` -> `TASK-*`). | `R2`, `R3`, `R4`, `SPEC-*`, `TASK-*`, `M2–M6` |
@@ -47,7 +47,7 @@ Ordre de lecture recommandé pour tout relecteur, auditeur ou orchestrateur de r
 | **`AC-5`** | 100 % des suites unitaires des 5 projets passent après la dernière modification | [`01 § 6.2`](01-cahier-des-charges.md), [`05 § 4, § 5`](05-gouvernance-pm-et-plan-execution.md) | `M3–M6` (`unittest` + E2E Tiers 1–5) |
 | **`AC-6`** | `audit_ecosystem.py --verify-parallel --strict` & `--check-installed` (`0 FAIL`, `0` monolithe) | [`04 § 4.4`](04-arbitrage-architecture-depots.md), [`01 § 2.1, § 3, § 5.1`](01-cahier-des-charges.md), [`03 § 4`](03-architecture-et-diagrammes.md), [`05 § 2, § 4`](05-gouvernance-pm-et-plan-execution.md) | `M4` (`TASK-CORE-05`) -> `M6` (`TASK-E2E-02`) |
 
-### 3.2 Matrice 5 Projets, 29 Fonctionnalités, 6 Cas limites, 12 Contrats, 4 SPI, 6 Familles <-> `SPEC-*` / `TASK-*` / `M1–M6`
+### 3.2 Matrice 5 Projets, 30 Fonctionnalités, 6 Cas limites, 12 Contrats, 4 SPI, 6 Familles <-> `SPEC-*` / `TASK-*` / `M1–M6`
 
 | Projet / Axe | Éléments couverts (`01` & `02`) | Contrats / Cas limites | `SPEC-*` associés | `TASK-*` associés (`05 § 4.2`) | Jalon(s) |
 |---|---|---|---|---|---|

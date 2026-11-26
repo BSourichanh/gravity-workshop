@@ -88,8 +88,8 @@ Chaque parcours précise explicitement : **acteurs**, **préconditions**, **déc
   4. **Chargement UI (`resources/read`) :** `widget_html.render_dashboard_html()` sert un document HTML5 pure-DOM (`< 150` KiB, `0` `innerHTML`, `0` requête HTTP externe) offrant les 4 onglets cœur (**En direct**, **Projets**, **Historique**, **Système**) + onglets OCP dynamiques via `generic_provider.py` / `SPI-1`.
   5. **Rafraîchissement incrémental (0 token LLM) :** l'UI appelle les endpoints `gravity_get_*` en passant `since_signature`.
      - `api.py` route les vues cœur vers `core_provider` / `live_provider` (`_shared.transcript_reader` + `live_progress.py`) et délègue les domaines compagnons (`architect`, `metrics`, `workflow`) via **`SPI-1`** aux `dashboard_provider.py` enregistrés dans `core/modules.json` (`shell=False`, timeout `15s`).
-     - Si la signature est inchangée -> `unchanged_response()` retourne immédiatement `{"changed": false, "unchanged": true}`.
-     - Si la charge dépasse `450 000` B -> `enforce_payload_budget()` réduit de manière déterministe les listes historiques.
+     - Si la signature est inchangée -> `dashboard/providers/__init__.py::unchanged_response()` (`~L56`) retourne immédiatement `{"changed": false, "unchanged": true}`.
+     - Si la charge dépasse `450 000` B -> `dashboard/providers/__init__.py::enforce_payload_budget()` (`~L300`) réduit de manière déterministe les listes historiques.
   6. **Actions interactives (0 token LLM) :** depuis l'onglet **Historique**, l'utilisateur déclenche `gravity_metrics_action(action=record|update|update-meta|ignore|unignore|remove, ...)`. `SPI-1` / `metrics_actions` valide l'identifiant cible (`^[A-Za-z0-9][A-Za-z0-9._:@-]{0,127}$`) et exécute `cli.py --json` (`shell=False`, timeout `20s`).
   7. **Lecture d'audit isolée (`gravity_read_audit`) :** vérifie que le chemin demandé réside strictement sous `<atelier>/audits/agents/` (sans symlink/jonction ni `..`) et rejette tout accès à `audits/code/`.
 - **Branches d'erreur :** paramètres invalides -> JSON-RPC `-32602` ; `cli.py` absent -> `{ok: false}` sans casser la boucle MCP ; tentative d'accès à `audits/code/` -> rejet explicite.

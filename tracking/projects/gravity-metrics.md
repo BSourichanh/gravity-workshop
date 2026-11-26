@@ -21,12 +21,12 @@
 - **`0.5.0` / `0.4.3` :** P0 audits/cache `< 5 ms`, cycle hybride + `SessionStart`.
 
 ## 3. Invariants (source unique)
-- **`dev`** ; Git chef d'orchestre ; **KISS/YAGNI/DRY/SOLID/CUPID** ; 100 % stdlib Python 3 ; 9 champs + `module.json` v1 ; zéro `.html`/fichier workspace ; `"python3"` ; pas de `/metrics` ; CLI non-interactif.
+- **`refonte/socle`** (base `main`, archive `dev` `94bf14c` RO) ; **KISS/YAGNI/DRY/SOLID/CUPID** ; 100 % stdlib Python 3.10+ ; `_shared/` SHA-256 (`DEC-ARCH-01`) + `SPI-1`/`SPI-2`/`SPI-3` ; `"python3"` ; RO `audits/agents/`.
 - Vérifs : `python plugin/scripts/validate.py --strict`, `agy plugin validate ./plugin`, `unittest discover -s tests`.
 
 ## 4. Tasks & Pistes actives
 <!-- AUTO:START:project-tasks:gravity-metrics -->
-- **Tasks en attente (`tasks/`) :** aucune.
+- **Tasks en attente (`tasks/`) :** en cours de génération M2–M6 (`TASK-WS-01` réconciliation).
 - **Tasks archivées (`tasks/archive/`) :**
   - [`2026-11-25-w2-gravity-metrics-cli-and-reports-wording.md`](../../tasks/archive/2026-11-25-w2-gravity-metrics-cli-and-reports-wording.md) (`done`)
   - [`2026-11-25-w2-gravity-metrics-retire-mcp.md`](../../tasks/archive/2026-11-25-w2-gravity-metrics-retire-mcp.md) (`done`)
@@ -35,4 +35,4 @@
 <!-- AUTO:END:project-tasks:gravity-metrics -->
 
 ### Pistes actives
-- `dev` (`94bf14c`, `+16`) livre `AUD-04-09a/b`, provenance `sources.json`, ancrage `expected_prompt` anti-troncature & `--from-step` (`ACT-05-01`, `95/95` tests verts) ; backlog : Lot B (`ACT-05-03/04`), SRP `collector.py` (`3 588 L`) & release `main`.
+- `DEC-ARCH-01` (`refonte/socle`, M5) : split SRP `collector.py` (`3 588 L` -> 5 modules `< 750 L`), adoption `_shared` (`file_lock` fail-closed, `atomic_io`, `signal_bus` `SPI-3`), `SPI-2` `capture_policy`, `SPI-1` `dashboard_provider.py`, retrait MCP legacy `main`.

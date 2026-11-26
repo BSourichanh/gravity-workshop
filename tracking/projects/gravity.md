@@ -22,16 +22,16 @@
 - **`0.2.0` (`cb5d169`) :** `ecosystem_install.py`, `--migration-plan` RO, D4.
 
 ## 3. Invariants (source unique)
-- **`dev`** ; Git seul ; **KISS/YAGNI/DRY/SOLID/CUPID** ; **100 % stdlib 3.10+** ; couplage `config/module.json` seul.
-- Vérifs : `validate.py --strict`, `agy plugin validate ./plugin --strict`, `unittest discover -s tests`.
+- **`refonte/socle`** (base `main`, archive `dev` `854114e` RO) ; **KISS/YAGNI/DRY/SOLID/CUPID** ; **100 % stdlib 3.10+** ; SSOT `shared/gravity_shared/` (`SPI-4`) + découplage `SPI-1` (`dashboard_provider`).
+- Vérifs : `sync_shared.py --check`, `validate.py --strict`, `agy plugin validate ./plugin --strict`, `unittest discover -s tests`.
 
 ## 4. Tasks & Pistes actives
 <!-- AUTO:START:project-tasks:gravity -->
-- **Tasks en attente (`tasks/`) :**
-  - [`2026-11-25-w1-gravity-core-docs-swarm-default.md`](../../tasks/2026-11-25-w1-gravity-core-docs-swarm-default.md) (`ready`) — *Task — `gravity` : Alignement documentaire Swarm optimisé par défaut*
-  - [`2026-11-25-w1-gravity-live-progress-backend.md`](../../tasks/2026-11-25-w1-gravity-live-progress-backend.md) (`ready`) — *Task — `gravity` : Backend agrégation progression Live (`live_progress.py` & providers)*
-  - [`2026-11-25-w2-gravity-ui-live-progress.md`](../../tasks/2026-11-25-w2-gravity-ui-live-progress.md) (`ready`) — *Task — `gravity` : UI Cockpit `En direct` structurée (vagues nommées & tâches)*
+- **Tasks en attente (`tasks/`) :** en cours de génération M2–M6 (`TASK-WS-01` réconciliation).
 - **Tasks archivées (`tasks/archive/`) :**
+  - [`2026-11-25-w1-gravity-core-docs-swarm-default.md`](../../tasks/archive/2026-11-25-w1-gravity-core-docs-swarm-default.md) (`superseded -> TASK-CORE-04`)
+  - [`2026-11-25-w1-gravity-live-progress-backend.md`](../../tasks/archive/2026-11-25-w1-gravity-live-progress-backend.md) (`superseded -> TASK-CORE-01b`)
+  - [`2026-11-25-w2-gravity-ui-live-progress.md`](../../tasks/archive/2026-11-25-w2-gravity-ui-live-progress.md) (`superseded -> TASK-CORE-02`)
   - [`2026-11-26-w1-gravity-dashboard-providers-fix.md`](../../tasks/archive/2026-11-26-w1-gravity-dashboard-providers-fix.md) (`done`)
   - [`2026-11-26-w2-gravity-dashboard-ui-core-and-live.md`](../../tasks/archive/2026-11-26-w2-gravity-dashboard-ui-core-and-live.md) (`done`)
   - [`2026-11-26-w3-gravity-dashboard-ui-projects-and-history.md`](../../tasks/archive/2026-11-26-w3-gravity-dashboard-ui-projects-and-history.md) (`done`)
@@ -39,4 +39,4 @@
 <!-- AUTO:END:project-tasks:gravity -->
 
 ### Pistes actives
-- `dev` (`854114e`, `+22`) : `/gravity update` & Dashboard v2 (`Session`/`Projets`/`Historique`/`Système`, `aux_pane`, `141 Ko`) ; backlog : SRP `init_env.py`/`validate.py`, `main`.
+- `DEC-ARCH-01` (`refonte/socle`) : extraction `shared/gravity_shared/` + `sync_shared.py` (M3), dispatcher `SPI-1`, split `init_env.py`/`validate.py` (`< 800 L`), portage `bundle.py`/`updater.py` & `audit_checks.py` (M4).

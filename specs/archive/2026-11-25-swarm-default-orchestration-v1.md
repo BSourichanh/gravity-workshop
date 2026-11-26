@@ -1,11 +1,11 @@
 # Bascule Swarm Optimisé par Défaut & Opt-in `run_workflow` (v1)
 
 - **Date :** 2026-11-25
-- **Statut :** `validated` *(Vagues 3–4 `gravity-workflow` + `gravity-architect` livrées ; `gravity` Core différé)*
-- **Projets impactés :** `gravity-workflow` | `gravity-architect` | `gravity` *(différé)* *(et clôture `gravity-workshop`)*
+- **Statut :** `superseded` *(archivé M2 `TASK-WS-01` — Vagues 3–4 livrées sur `archive/pre-refonte-dev` ; alignement docs `gravity` absorbé dans `SPEC-CORE-02` / `TASK-CORE-04`)*
+- **Projets impactés :** `gravity-workflow` | `gravity-architect` | `gravity` *(absorbé `TASK-CORE-04`)* *(et clôture `gravity-workshop`)*
 - **Tasks :**
-  - Vague 3 : [`2026-11-25-w1-workflow-execution-engine.md`](../tasks/archive/2026-11-25-w1-workflow-execution-engine.md) (`done`), [`2026-11-25-w1-architect-swarm-default.md`](../tasks/archive/2026-11-25-w1-architect-swarm-default.md) (`done`), [`2026-11-25-w1-gravity-core-docs-swarm-default.md`](../tasks/2026-11-25-w1-gravity-core-docs-swarm-default.md) (`ready`, différée)
-  - Vague 4 : [`2026-11-25-w2-workflow-swarm-wave-cli.md`](../tasks/archive/2026-11-25-w2-workflow-swarm-wave-cli.md) (`done`)
+  - Vague 3 : [`2026-11-25-w1-workflow-execution-engine.md`](../../tasks/archive/2026-11-25-w1-workflow-execution-engine.md) (`done`), [`2026-11-25-w1-architect-swarm-default.md`](../../tasks/archive/2026-11-25-w1-architect-swarm-default.md) (`done`), [`2026-11-25-w1-gravity-core-docs-swarm-default.md`](../../tasks/archive/2026-11-25-w1-gravity-core-docs-swarm-default.md) (`superseded` -> `TASK-CORE-04`)
+  - Vague 4 : [`2026-11-25-w2-workflow-swarm-wave-cli.md`](../../tasks/archive/2026-11-25-w2-workflow-swarm-wave-cli.md) (`done`)
 
 ---
 
@@ -65,7 +65,7 @@ Root (gravity-workshop, RO sur ../gravity*)
 
 ## 5. Impacts & Invariants vérifiés
 
-- Contrôle effectué contre [`gravity-workflow.md`](../tracking/projects/gravity-workflow.md), [`gravity-architect.md`](../tracking/projects/gravity-architect.md) et [`gravity.md`](../tracking/projects/gravity.md) :
+- Contrôle effectué contre [`gravity-workflow.md`](../../tracking/projects/gravity-workflow.md), [`gravity-architect.md`](../../tracking/projects/gravity-architect.md) et [`gravity.md`](../../tracking/projects/gravity.md) :
   - `gravity-workflow` : `profile.json` parity (`plugin/templates/` == `workspace-template/` == `default_profile()`), stdlib 100 %, `SKILL.md <= 6 000 o`.
   - `gravity-architect` : `SKILL.md <= 6 000 o`, `templates/AGENTS.md <= 2 500 o`, aucun token interdit (`wave_runner.py`, `last_verified.patch`, etc.) dans `plugin/` ou `README.md`.
   - `gravity` : docs et `SKILL.md` alignés sans couplage dur.
@@ -74,7 +74,7 @@ Root (gravity-workshop, RO sur ../gravity*)
 
 ## 6. Découpage en tasks (`2` vagues : `3` & `4`, `4` tasks)
 
-1. [`2026-11-25-w1-workflow-execution-engine.md`](../tasks/archive/2026-11-25-w1-workflow-execution-engine.md) — *Vague 3 (`done`) — `gravity-workflow` (`standard`, `5` code) : `execution_engine="swarm"` dans `profile_engine.py`, fallback `patch_apply.py`, validateur et parité `profile.json`.*
-2. [`2026-11-25-w1-architect-swarm-default.md`](../tasks/archive/2026-11-25-w1-architect-swarm-default.md) — *Vague 3 (`done`) — `gravity-architect` (`quick`, `0` code) : bascule Swarm par défaut dans `SKILL.md`, `workflows-and-hygiene.md`, `templates/AGENTS.md`, READMEs et tests.*
-3. [`2026-11-25-w1-gravity-core-docs-swarm-default.md`](../tasks/2026-11-25-w1-gravity-core-docs-swarm-default.md) — *Vague 3 (`ready`, différée) — `gravity` (`quick`, `0` code) : alignement documentaire Swarm par défaut et `run_workflow` opt-in.*
-4. [`2026-11-25-w2-workflow-swarm-wave-cli.md`](../tasks/archive/2026-11-25-w2-workflow-swarm-wave-cli.md) — *Vague 4 (`done`) — `gravity-workflow` (`standard`, `1` code, dép. `w1-workflow-execution-engine`) : helper CLI `workflows/swarm_wave.py`, tests `test_swarm_wave.py`, skills et docs.*
+1. [`2026-11-25-w1-workflow-execution-engine.md`](../../tasks/archive/2026-11-25-w1-workflow-execution-engine.md) — *Vague 3 (`done`) — `gravity-workflow` (`standard`, `5` code) : `execution_engine="swarm"` dans `profile_engine.py`, fallback `patch_apply.py`, validateur et parité `profile.json`.*
+2. [`2026-11-25-w1-architect-swarm-default.md`](../../tasks/archive/2026-11-25-w1-architect-swarm-default.md) — *Vague 3 (`done`) — `gravity-architect` (`quick`, `0` code) : bascule Swarm par défaut dans `SKILL.md`, `workflows-and-hygiene.md`, `templates/AGENTS.md`, READMEs et tests.*
+3. [`2026-11-25-w1-gravity-core-docs-swarm-default.md`](../../tasks/archive/2026-11-25-w1-gravity-core-docs-swarm-default.md) — *Vague 3 (`superseded` -> `TASK-CORE-04`) — `gravity` (`quick`, `0` code) : alignement documentaire Swarm par défaut et `run_workflow` opt-in.*
+4. [`2026-11-25-w2-workflow-swarm-wave-cli.md`](../../tasks/archive/2026-11-25-w2-workflow-swarm-wave-cli.md) — *Vague 4 (`done`) — `gravity-workflow` (`standard`, `1` code, dép. `w1-workflow-execution-engine`) : helper CLI `workflows/swarm_wave.py`, tests `test_swarm_wave.py`, skills et docs.*

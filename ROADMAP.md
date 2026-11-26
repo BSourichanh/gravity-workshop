@@ -1,27 +1,18 @@
-# Roadmap — Écosystème Gravity
+# Roadmap — Écosystème Gravity (`DEC-ARCH-01` · `M1–M6`)
 
-## Acquis récents (vagues livrées sur `dev`)
+Référentiel complet : [`docs/conception/05-gouvernance-pm-et-plan-execution.md`](docs/conception/05-gouvernance-pm-et-plan-execution.md).
 
-- **Atelier `gravity-workshop` (ex-`gravity-studio`) :** séparation complète de la conception et du suivi Hot/Cold hors des 4 dépôts produits (`gravity`, `gravity-architect`, `gravity-workflow`, `gravity-metrics`).
-- **Retrait de `gravity-bridge` :** archivé dans [`archives/gravity-bridge.md`](archives/gravity-bridge.md) au profit de l'exécution 100 % native Antigravity.
-- **Orchestration Swarm optimisée par défaut :** `swarm` + `swarm_wave.py` en worktrees isolés (`execution_engine="swarm"`), avec `run_workflow` (`wave_runner.py`) conservé en opt-in explicite et pour `/gravity-workflow evals`.
-- **Cockpit & distribution unifiés :** MCP App `open_gravity_dashboard` (`gravity`) et `/gravity update` (`updater.py`, `sources.json`, `--pull`, `--check-updates`).
+## Jalons du programme de refonte (`refonte/socle`)
 
----
+| Jalon | Périmètre | Statut |
+|---|---|---|
+| **M1 — Préservation Git & Conception** | Snapshot immuable `archive/pre-refonte-*` (+65 commits `dev` + WIP) + dossier [`docs/conception/00..05`](docs/conception/00-INDEX.md) + décision `DEC-ARCH-01` Option C2 (`4.90/5.00`). | **DONE** (`refonte/conception`) |
+| **M2 — Gouvernance PM, Anti-Dérive & Base Git** | Branche `refonte/socle` + `.gitattributes`, budgets Hot/Warm, réconciliation pré-refonte, `Spec ID`/`Spec source == validated` dans `waves.py` (`TASK-WS-01/02`, `TASK-ARCH-01`), specs & tasks `M2–M6`. | **EN COURS** |
+| **M3 — Socle partagé `gravity_shared` (`SPI-4`)** | Primitives 100 % stdlib Python 3.10+ (`atomic_io`, `file_lock`, `path_safety`, `hook_runtime`, `transcript_reader`, `installer_core`, `validator_core`, `signal_bus`) + `scripts/sync_shared.py` (SHA-256). | Planifié |
+| **M4 — Refonte `gravity`, `gravity-architect`, `gravity-workshop`** | Dispatcher `SPI-1`, décomposition `init_env.py`/`validate.py`, `audit_ecosystem.py` + `audit_checks.py`, portage `core/bundle.py`/`updater.py`, durcissement `waves.py`/`sync_tracking.py`. | Planifié |
+| **M5 — Refonte `gravity-workflow` & `gravity-metrics`** | Décomposition SRP `< 800 L` (`python_ast.py`, `inline_scripts.py`, `profile_engine.py`, `patch_apply.py`, `collector.py`), adoption `_shared` + `SPI-1..3`, retrait reliquats legacy. | Planifié |
+| **M6 — Validation finale & E2E** | Suites unitaires 5 dépôts Python 3.10+ nu, Tiers E2E 1–5, parité Linux/Windows, `sync_shared.py --check`, `audit_ecosystem.py --verify-parallel --strict --check-installed`. | Planifié |
 
-## Prochains lots actifs
-
-1. **Alignement `gravity-studio` -> `gravity-workshop` dans les dépôts suivis :**
-   - Mettre à jour la documentation, la résolution/classification atelier (avec rétrocompatibilité `*-studio`) et les evals `[manual]` dans `gravity`, `gravity-metrics` et `gravity-workflow` ([`specs/2026-11-26-rename-gravity-workshop-v1.md`](specs/2026-11-26-rename-gravity-workshop-v1.md)).
-2. **Finalisation documentation `gravity` Core (Swarm par défaut) :**
-   - Exécuter la task en attente [`tasks/2026-11-25-w1-gravity-core-docs-swarm-default.md`](tasks/2026-11-25-w1-gravity-core-docs-swarm-default.md).
-3. **Consolidation & Releases `dev -> main` (sur accord humain) :**
-   - Vérification complète via `audit_ecosystem.py --verify-parallel --strict` puis fusion `dev -> main` et tags SemVer annotés sur validation humaine explicite.
-
----
-
-## Backlog moyen terme
-
-- **Découpage SRP des monolithes critiques :** `metrics/collector.py`, `workflow/python_ast.py`, `workflow/patch_apply.py`.
-- **Audit pré-release multi-repos (`gravity/scripts/release_check.py`) :** contrôle lecture seule des branches, tags, manifestes et suites de tests avant release.
-- **Observabilité & CI standardisée :** comparateur A/B `gravity-metrics`, garde-fous `/learn` + `evals`, matrice GitHub Actions Linux + Windows.
+## Règles de transition Git (`R3`)
+- `archive/pre-refonte-dev`, `archive/pre-refonte-wip`, `archive/pre-refonte-main` restent immuables en référence lecture seule.
+- `main` reste figée jusqu'à validation humaine explicite (`Porte 6`) en clôture M6.

@@ -1,7 +1,9 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "workspace_name": "Écosystème Gravity",
   "default_preset": "antigravity-plugin",
+  "refonte_branch": "refonte/socle",
+  "shared_ssot": "../gravity/shared/gravity_shared",
   "post_commit_install_cmd": "python ../gravity/scripts/ecosystem_install.py --update --modules {modules} --strict",
   "privacy": {
     "public_mode": false
@@ -10,7 +12,8 @@
     "AGENTS.md": 2500,
     "ECOSYSTEM.md": 6000,
     "tracking/antigravity/IMPACT.md": 6000,
-    "project_card_max_bytes": 3500
+    "project_card_max_bytes": 3500,
+    "warm_doc_max_bytes": 4000
   },
   "watches": [
     {
@@ -68,9 +71,16 @@
       "agents_file": "AGENTS.md",
       "main_branch": "main",
       "default_dev_branch": "dev",
+      "refonte_branch": "refonte/socle",
       "runtime_ignore_paths": [".agents/", ".agents"],
-      "verify_commands": ["python plugin/scripts/validate.py --strict", "agy plugin validate ./plugin --strict", "python -m unittest discover -s tests -p \"test_*.py\""],
-      "role": "Plugin Core : initialisation d'environnement ($GRAVITY_HOME), registre/contrat modules et future UI/UX unifiée"
+      "verify_commands": [
+        "python3 scripts/sync_shared.py --check",
+        "python plugin/scripts/validate.py --strict",
+        "agy plugin validate ./plugin --strict",
+        "python -m unittest discover -s tests -p \"test_*.py\""
+      ],
+      "shared_sync_note": "scripts/sync_shared.py --check activated in M3 (TASK-SHARED-03)",
+      "role": "Plugin Core, SSOT gravity_shared/ (SPI-4), registre modules ($GRAVITY_HOME) et MCP App unifiée (SPI-1)"
     },
     {
       "id": "gravity-architect",
@@ -83,9 +93,14 @@
       "agents_file": "AGENTS.md",
       "main_branch": "main",
       "default_dev_branch": "dev",
+      "refonte_branch": "refonte/socle",
       "runtime_ignore_paths": [".agents/", ".agents"],
-      "verify_commands": ["python plugin/scripts/validate.py --strict", "agy plugin validate ./plugin --strict", "python -m unittest discover -s tests -p \"test_*.py\""],
-      "role": "Conception, intégrité écosystème, stockage Hot/Cold, veille plateforme et contrôle de mise à niveau"
+      "verify_commands": [
+        "python plugin/scripts/validate.py --strict",
+        "agy plugin validate ./plugin --strict",
+        "python -m unittest discover -s tests -p \"test_*.py\""
+      ],
+      "role": "Conception, intégrité écosystème, stockage Hot/Warm/Cold, validation DAG/Spec waves.py et veille"
     },
     {
       "id": "gravity-workflow",
@@ -98,9 +113,14 @@
       "agents_file": "AGENTS.md",
       "main_branch": "main",
       "default_dev_branch": "dev",
+      "refonte_branch": "refonte/socle",
       "runtime_ignore_paths": [".agents/", ".agents"],
-      "verify_commands": ["python plugin/scripts/validate.py --strict", "agy plugin validate ./plugin --strict", "python -m unittest discover -s tests -p \"test_*.py\""],
-      "role": "Harnais multi-agents, workflows orchestrateurs, garde-fous fail-closed, evals et /caveman"
+      "verify_commands": [
+        "python plugin/scripts/validate.py --strict",
+        "agy plugin validate ./plugin --strict",
+        "python -m unittest discover -s tests -p \"test_*.py\""
+      ],
+      "role": "Harnais multi-agents, orchestration Swarm/run_workflow, garde-fous fail-closed, evals et /caveman"
     },
     {
       "id": "gravity-metrics",
@@ -113,9 +133,14 @@
       "agents_file": "AGENTS.md",
       "main_branch": "main",
       "default_dev_branch": "dev",
+      "refonte_branch": "refonte/socle",
       "runtime_ignore_paths": [".agents/", ".agents"],
-      "verify_commands": ["python plugin/scripts/validate.py --strict", "agy plugin validate ./plugin --strict", "python -m unittest discover -s tests -p \"test_*.py\""],
-      "role": "Collecte de métriques Antigravity, coûts/tokens et futurs signaux d'optimisation pour le mode auto"
+      "verify_commands": [
+        "python plugin/scripts/validate.py --strict",
+        "agy plugin validate ./plugin --strict",
+        "python -m unittest discover -s tests -p \"test_*.py\""
+      ],
+      "role": "Collecte métriques Antigravity, coûts/tokens, signaux session-metrics (SPI-3) et lecteur RO audits/agents/"
     }
   ]
 }

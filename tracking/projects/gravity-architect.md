@@ -22,14 +22,14 @@
 - **`0.5.0` / `0.4.0` :** garde-fou dépôt produit, D4, `audits/code/`, `/gravity-architect audit`.
 
 ## 3. Invariants (source unique)
-- **`dev`** ; Git chef d'orchestre ; **100 % stdlib Python 3** ; 9 champs sans BOM + `module.json` v1 ; zéro fuite privée.
+- **`refonte/socle`** (base `main`, archive `dev` `673a582` / WIP `ed9e78e` RO) ; **100 % stdlib Python 3.10+** ; `_shared/` SHA-256 (`DEC-ARCH-01`) ; `Spec ID`/`Spec source == validated` dans `waves.py`.
 - Vérifs : `python plugin/scripts/validate.py --strict`, `agy plugin validate ./plugin`, `unittest discover -s tests`.
 
 ## 4. Tasks & Pistes actives
 <!-- AUTO:START:project-tasks:gravity-architect -->
-- **Tasks en attente (`tasks/`) :**
-  - [`2026-11-25-w1-gravity-architect-wave-names.md`](../../tasks/2026-11-25-w1-gravity-architect-wave-names.md) (`ready`) — *Task — `gravity-architect` : Support optionnel `Nom de vague` (`wave_name`)*
+- **Tasks en attente (`tasks/`) :** en cours de génération M2–M6 (`TASK-WS-01` réconciliation).
 - **Tasks archivées (`tasks/archive/`) :**
+  - [`2026-11-25-w1-gravity-architect-wave-names.md`](../../tasks/archive/2026-11-25-w1-gravity-architect-wave-names.md) (`superseded -> TASK-ARCH-03a`)
   - [`2026-11-25-w1-architect-swarm-default.md`](../../tasks/archive/2026-11-25-w1-architect-swarm-default.md) (`done`)
   - [`2026-11-25-w1-gravity-architect-dip-wave-plan.md`](../../tasks/archive/2026-11-25-w1-gravity-architect-dip-wave-plan.md) (`done`)
   - [`2026-11-25-w1-gravity-architect-phase4-ro-and-swarm-briefs.md`](../../tasks/archive/2026-11-25-w1-gravity-architect-phase4-ro-and-swarm-briefs.md) (`done`)
@@ -37,4 +37,4 @@
 <!-- AUTO:END:project-tasks:gravity-architect -->
 
 ### Pistes actives
-- `dev` (`673a582`, `+14`) livre provenance `$GRAVITY_HOME/core/sources.json` dans `install.py`, cycle 4 phases Swarm défaut (`wave_runner.py` opt-in), retrait sonde Bridge d'`atelier_status.py` & `core/waves.py` ; release `main` sur accord humain.
+- `DEC-ARCH-01` (`refonte/socle`) : `TASK-ARCH-01` (M2 : portage `waves.py`/`atelier_status.py` + durcissement `Spec source` & `AUD-05-09`) ; M4 : `_shared` + `SPI-1` `dashboard_provider.py` + liens `CHANGELOG.md` WIP `ed9e78e`.

@@ -1,37 +1,38 @@
 # Gravity Workshop
 
-Atelier privé de conception, planification par vagues (`specs/`, `tasks/`) et suivi **Hot / Cold** de l'écosystème **Gravity** (`BSourichanh/gravity-workshop`, ex-`gravity-studio`).
+Atelier privé de conception, planification par vagues (`specs/`, `tasks/`) et suivi **Hot / Warm / Cold** de l'écosystème **Gravity** (`BSourichanh/gravity-workshop`, architecture `DEC-ARCH-01` Option C2).
 
-> **Posture lecture seule stricte :** aucune modification directe dans les dépôts suivis (`../gravity`, `../gravity-architect`, `../gravity-workflow`, `../gravity-metrics`). Les évolutions sont spécifiées ici puis exécutées sur `dev` via `/swarm` + `swarm_wave.py` (ou `run_workflow` en opt-in).
+> **Posture lecture seule stricte :** aucune modification directe dans les dépôts suivis (`../gravity`, `../gravity-architect`, `../gravity-workflow`, `../gravity-metrics`). Ouvrir uniquement `gravity-workshop` en session de pilotage (`Porte 3`) ; les évolutions sont spécifiées ici puis exécutées sur `refonte/socle` via `/swarm` + `swarm_wave.py` (ou `run_workflow` en opt-in).
 
-## Dépôts suivis
+## Dépôts suivis (`DEC-ARCH-01`)
 
 | Dépôt | Chemin relatif | Rôle |
 |---|---|---|
-| **Gravity Core** | [`../gravity`](../gravity) | Socle `$GRAVITY_HOME`, registre modules, `/gravity update` et MCP App dashboard unifiée |
-| **Gravity Architect** | [`../gravity-architect`](../gravity-architect) | Conception, suivi Hot/Cold, `sync_tracking.py`, veille Antigravity et audits code |
-| **Gravity Workflow** | [`../gravity-workflow`](../gravity-workflow) | Orchestration Swarm / `run_workflow`, garde-fous `PreToolUse`, evals et `/caveman` |
-| **Gravity Metrics** | [`../gravity-metrics`](../gravity-metrics) | Collecte coûts/tokens/sessions, jalons et résolution atelier/code |
+| **Gravity Core + SSOT** | [`../gravity`](../gravity) | `$GRAVITY_HOME`, registre modules, MCP App `gravity_dashboard` (`SPI-1`), SSOT `shared/gravity_shared/` & `sync_shared.py` |
+| **Gravity Architect** | [`../gravity-architect`](../gravity-architect) | Conception, suivi Hot/Cold, `sync_tracking.py`, `waves.py` (`wave_plan_v1`), veille Antigravity |
+| **Gravity Workflow** | [`../gravity-workflow`](../gravity-workflow) | Orchestration Swarm / `run_workflow`, garde-fous `PreToolUse`, `evo`, `evals` et `/caveman` |
+| **Gravity Metrics** | [`../gravity-metrics`](../gravity-metrics) | Collecte coûts/tokens/sessions, signaux `SPI-3`, lecteur RO `audits/agents/` |
 
-## Arborescence clé & budgets Hot
+## Arborescence clé & budgets (Hot / Warm / Cold)
 
-- [`AGENTS.md`](AGENTS.md) *(<= 2 500 o)* — Charte chef de projet, cycle en 4 phases et invariants.
-- [`ECOSYSTEM.md`](ECOSYSTEM.md) *(<= 6 000 o)* — Tableau de bord synthétique, alertes et pistes actives.
-- [`ROADMAP.md`](ROADMAP.md) — Lots actifs et backlog moyen terme.
-- [`projects.json`](projects.json) — Manifeste des dépôts suivis (chemins relatifs `../<projet>`), budgets Hot et veille.
-- [`specs/`](specs/) & [`tasks/`](tasks/) — Spécifications actives et briefs autonomes par vagues (`archive/` en couche Cold).
-- [`tracking/`](tracking/) — Fiches Hot [`projects/*.md`](tracking/projects/_TEMPLATE.md) *(<= 3 500 o)*, [`IMPACT.md`](tracking/antigravity/IMPACT.md) *(<= 6 000 o)* et snapshots locaux gitignorés (`tracking/snapshots/`).
+- [`AGENTS.md`](AGENTS.md) *(<= 2 500 o)* — Charte chef de projet, mono-workspace (`Porte 3`) et cycle 4 phases.
+- [`ECOSYSTEM.md`](ECOSYSTEM.md) *(<= 6 000 o)* — Tableau de bord synthétique, alertes et feuille de route active.
+- [`ROADMAP.md`](ROADMAP.md) — Jalons `M1–M6` de la refonte `refonte/socle`.
+- [`projects.json`](projects.json) — Manifeste `schema_version: 6` des dépôts suivis (`refonte/socle`), budgets Hot/Warm et `verify_commands`.
+- [`docs/INDEX.md`](docs/INDEX.md) *(Warm `<= 4 000 o`/fiche)* & [`docs/conception/00-INDEX.md`](docs/conception/00-INDEX.md) *(Dossier M1)* — Architecture, contrats `SPI-1..4` et plan d'exécution.
+- [`specs/_TEMPLATE.md`](specs/_TEMPLATE.md) & [`tasks/_TEMPLATE.md`](tasks/_TEMPLATE.md) — Gabarits `SPEC-*` / `TASK-*` traçables (`archive/` en couche Cold).
+- [`tracking/projects/_TEMPLATE.md`](tracking/projects/_TEMPLATE.md) *(<= 3 500 o/fiche)*, [`IMPACT.md`](tracking/antigravity/IMPACT.md) *(<= 6 000 o)* et snapshots gitignorés (`tracking/snapshots/`).
 - [`templates/repo-standard.md`](templates/repo-standard.md) — Standard structurel commun des dépôts plugins.
-- [`audits/`](audits/agents/README.md) & [`archives/`](archives/README.md) — Couche Cold : audits agents (`audits/agents/`), audits code (`audits/code/`) et changelogs archivés.
+- [`audits/`](audits/agents/README.md) & [`archives/`](archives/README.md) — Couche Cold : audits agents (`audits/agents/`), audits code (`audits/code/`) et archives historiques.
 
 ## Commandes de pilotage
 
-```powershell
+```bash
 # Synchroniser l'état local + delta éditorial (offline)
-python "$HOME\.gemini\config\plugins\gravity-architect\scripts\sync_tracking.py" --workspace . --offline --print-delta
+python3 ../gravity-architect/plugin/scripts/sync_tracking.py --workspace . --offline --print-delta
 
-# Valider la conformité Hot/Cold et les tâches sans modifier les fichiers
-python "$HOME\.gemini\config\plugins\gravity-architect\scripts\sync_tracking.py" --workspace . --offline --check
+# Valider les vagues et la traçabilité Spec -> Task (fail-closed)
+python3 ../gravity-architect/plugin/core/waves.py --check-waves --workspace .
 ```
 
 Sous Antigravity, utiliser `/gravity-architect` (lecture seule 0-token, `spec`, `task`, `sync`, `audit`, `archive`).

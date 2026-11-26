@@ -22,14 +22,14 @@
 - **`0.3.0` (`c2f5fbc`) :** 3 profils, `$GRAVITY_HOME/workflow`, `evo`, `metrics_signals.py`.
 
 ## 3. Invariants (source unique)
-- **`dev`** ; Git chef d'orchestre ; **KISS/YAGNI/DRY/SOLID/CUPID** ; **100 % stdlib Python 3** ; 9 champs sans BOM + `module.json` v1 ; préserver Core `gravity` ; `"python3"` (`hooks.json`) ; `docs/` synchro.
+- **`refonte/socle`** (base `main`, archive `dev` `cab1056` RO) ; **KISS/YAGNI/DRY/SOLID/CUPID** ; **100 % stdlib Python 3.10+** ; `_shared/` SHA-256 (`DEC-ARCH-01`) + `SPI-1` / `SPI-3` ; `"python3"` (`hooks.json`).
 - Vérifs : `plugin/scripts/validate.py --strict`, `validate.py --workspace workspace-template --strict`, `plugin/scripts/test_unit.py`, `unittest discover -s tests`.
 
 ## 4. Tasks & Pistes actives
 <!-- AUTO:START:project-tasks:gravity-workflow -->
-- **Tasks en attente (`tasks/`) :**
-  - [`2026-11-25-w1-gravity-workflow-live-progress.md`](../../tasks/2026-11-25-w1-gravity-workflow-live-progress.md) (`ready`) — *Task — `gravity-workflow` : Vraie progression `live_state.json` (atelier, vagues et tâches)*
+- **Tasks en attente (`tasks/`) :** en cours de génération M2–M6 (`TASK-WS-01` réconciliation).
 - **Tasks archivées (`tasks/archive/`) :**
+  - [`2026-11-25-w1-gravity-workflow-live-progress.md`](../../tasks/archive/2026-11-25-w1-gravity-workflow-live-progress.md) (`superseded -> TASK-WF-03`)
   - [`2026-11-25-w1-workflow-fix-untracked-patch.md`](../../tasks/archive/2026-11-25-w1-workflow-fix-untracked-patch.md) (`done`)
   - [`2026-11-25-w1-workflow-install-source-link.md`](../../tasks/archive/2026-11-25-w1-workflow-install-source-link.md) (`done`)
   - [`2026-11-25-w2-workflow-swarm-wave-cli.md`](../../tasks/archive/2026-11-25-w2-workflow-swarm-wave-cli.md) (`done`)
@@ -37,4 +37,4 @@
 <!-- AUTO:END:project-tasks:gravity-workflow -->
 
 ### Pistes actives
-- `dev` (`cab1056`, `+13`) : Swarm défaut (`swarm_wave.py`), `git add -N` filtré & garde worktree `apply_verified_patch` (`ACT-05-02`, `97/97` tests) ; backlog : Lot C (`ACT-05-05/07/08`), SRP `python_ast.py`/`patch_apply.py`, release `main`.
+- `DEC-ARCH-01` (`refonte/socle`, M5) : split SRP `< 800 L` (`python_ast.py`, `inline_scripts.py`, `profile_engine.py`, `patch_apply.py`), adoption `_shared/` + `SPI-1`/`SPI-3`, portage `swarm_wave.py` & `0/0` live progress.

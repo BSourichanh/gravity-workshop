@@ -1,13 +1,13 @@
 # Suivi natif des tâches, vagues nommées et progression Live
 
 - **Date :** 2026-11-25
-- **Statut :** `validated`
+- **Statut :** `superseded` *(archivé M2 `TASK-WS-01` — absorbé dans `SPEC-CORE-01` (`TASK-CORE-01b`, `TASK-CORE-02`), `SPEC-ARCH-01` (`TASK-ARCH-03a`) et `SPEC-WF-01` (`TASK-WF-03`) sur `refonte/socle`)*
 - **Projets impactés :** `gravity` | `gravity-workflow` | `gravity-architect`
 - **Tasks :**
-  - [`2026-11-25-w1-gravity-architect-wave-names.md`](../tasks/2026-11-25-w1-gravity-architect-wave-names.md)
-  - [`2026-11-25-w1-gravity-workflow-live-progress.md`](../tasks/2026-11-25-w1-gravity-workflow-live-progress.md)
-  - [`2026-11-25-w1-gravity-live-progress-backend.md`](../tasks/2026-11-25-w1-gravity-live-progress-backend.md)
-  - [`2026-11-25-w2-gravity-ui-live-progress.md`](../tasks/2026-11-25-w2-gravity-ui-live-progress.md)
+  - [`2026-11-25-w1-gravity-architect-wave-names.md`](../../tasks/archive/2026-11-25-w1-gravity-architect-wave-names.md) *(superseded -> `TASK-ARCH-03a`)*
+  - [`2026-11-25-w1-gravity-workflow-live-progress.md`](../../tasks/archive/2026-11-25-w1-gravity-workflow-live-progress.md) *(superseded -> `TASK-WF-03`)*
+  - [`2026-11-25-w1-gravity-live-progress-backend.md`](../../tasks/archive/2026-11-25-w1-gravity-live-progress-backend.md) *(superseded -> `TASK-CORE-01b`)*
+  - [`2026-11-25-w2-gravity-ui-live-progress.md`](../../tasks/archive/2026-11-25-w2-gravity-ui-live-progress.md) *(superseded -> `TASK-CORE-02`)*
 
 ---
 
@@ -68,7 +68,7 @@ Dans l'onglet **En direct** du dashboard unifié `open_gravity_dashboard`, le bl
 ---
 
 ## 5. Impacts & Invariants vérifiés
-- Contrôle effectué contre [`tracking/projects/gravity.md`](../tracking/projects/gravity.md), [`tracking/projects/gravity-workflow.md`](../tracking/projects/gravity-workflow.md) et [`tracking/projects/gravity-architect.md`](../tracking/projects/gravity-architect.md) :
+- Contrôle effectué contre [`tracking/projects/gravity.md`](../../tracking/projects/gravity.md), [`tracking/projects/gravity-workflow.md`](../../tracking/projects/gravity-workflow.md) et [`tracking/projects/gravity-architect.md`](../../tracking/projects/gravity-architect.md) :
   - Branche **`dev`**, 100 % stdlib Python 3.10+, UTF-8 sans BOM + LF.
   - `gravity-architect/plugin/core/*.py <= 650 L` (`io_utils.py` actuellement `650 L` → compactage requis).
   - `gravity/plugin/dashboard/providers/*.py < 800 L` (`live_provider.py` actuellement `771 L` → extraction `live_progress.py`), 0 régression `_CACHE_STATS["bytes_read"]`, HTML `< 150 KiB` et zéro `innerHTML`/`http(s)://`/`window.confirm|alert|prompt`.
@@ -77,7 +77,7 @@ Dans l'onglet **En direct** du dashboard unifié `open_gravity_dashboard`, le bl
 ---
 
 ## 6. Découpage en tasks (vagues)
-1. [`2026-11-25-w1-gravity-architect-wave-names.md`](../tasks/2026-11-25-w1-gravity-architect-wave-names.md) — *Vague 1 (`gravity-architect`) — Support optionnel `Nom de vague` dans `tasks/*.md`, `wave_plan_v1`, `atelier_status.py` et template.*
-2. [`2026-11-25-w1-gravity-workflow-live-progress.md`](../tasks/2026-11-25-w1-gravity-workflow-live-progress.md) — *Vague 1 (`gravity-workflow`) — Remplacement `0/8` par vraie progression `done/total` + `wave_name` + `tasks[]` sur atelier et dépôts.*
-3. [`2026-11-25-w1-gravity-live-progress-backend.md`](../tasks/2026-11-25-w1-gravity-live-progress-backend.md) — *Vague 1 (`gravity`) — Agrégation multi-sources `live_progress.py` (`workflow`, `tasks/*.md`, `/swarm`, `update_steps`) et alignement `workflow_provider.py`.*
-4. [`2026-11-25-w2-gravity-ui-live-progress.md`](../tasks/2026-11-25-w2-gravity-ui-live-progress.md) — *Vague 2 (`gravity`) — Vue structurée compacte des vagues et tâches nommées dans l'onglet `En direct` sous budget `< 150 KiB`.*
+1. [`2026-11-25-w1-gravity-architect-wave-names.md`](../../tasks/archive/2026-11-25-w1-gravity-architect-wave-names.md) — *Vague 1 (`gravity-architect`, superseded -> `TASK-ARCH-03a`).*
+2. [`2026-11-25-w1-gravity-workflow-live-progress.md`](../../tasks/archive/2026-11-25-w1-gravity-workflow-live-progress.md) — *Vague 1 (`gravity-workflow`, superseded -> `TASK-WF-03`).*
+3. [`2026-11-25-w1-gravity-live-progress-backend.md`](../../tasks/archive/2026-11-25-w1-gravity-live-progress-backend.md) — *Vague 1 (`gravity`, superseded -> `TASK-CORE-01b`).*
+4. [`2026-11-25-w2-gravity-ui-live-progress.md`](../../tasks/archive/2026-11-25-w2-gravity-ui-live-progress.md) — *Vague 2 (`gravity`, superseded -> `TASK-CORE-02`).*

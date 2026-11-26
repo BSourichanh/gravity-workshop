@@ -6,8 +6,8 @@
 - **Branche attendue :** `dev`
 - **Dépendances :** `aucune`
 - **Profil workflow :** `standard`
-- **Spec source :** `specs/2026-11-25-live-workflow-tasks-waves-tracking.md`
-- **Date / Statut :** `2026-11-25` — `ready`
+- **Spec source :** `specs/archive/2026-11-25-live-workflow-tasks-waves-tracking.md`
+- **Date / Statut :** `2026-11-26` — `superseded` *(absorbé dans `TASK-WF-03`, M5, `SPEC-WF-01`)*
 
 ---
 
