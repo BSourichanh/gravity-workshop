@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-4`, `AC-5`
 - **Projets impactés :** `gravity`
-- **Tasks :** [`2026-11-26-w6-gravity-dashboard-spi-core.md`](../tasks/2026-11-26-w6-gravity-dashboard-spi-core.md), [`2026-11-26-w7-gravity-dashboard-live-and-mcp.md`](../tasks/2026-11-26-w7-gravity-dashboard-live-and-mcp.md), [`2026-11-26-w8-gravity-retire-bridge-provider.md`](../tasks/2026-11-26-w8-gravity-retire-bridge-provider.md), [`2026-11-26-w9-gravity-dashboard-ui-base.md`](../tasks/2026-11-26-w9-gravity-dashboard-ui-base.md), [`2026-11-26-w10-gravity-dashboard-ui-views.md`](../tasks/2026-11-26-w10-gravity-dashboard-ui-views.md)
+- **Tasks :** [`2026-11-26-w6-gravity-dashboard-spi-core.md`](../tasks/archive/2026-11-26-w6-gravity-dashboard-spi-core.md), [`2026-11-26-w7-gravity-dashboard-live-and-mcp.md`](../tasks/archive/2026-11-26-w7-gravity-dashboard-live-and-mcp.md), [`2026-11-26-w8-gravity-retire-bridge-provider.md`](../tasks/archive/2026-11-26-w8-gravity-retire-bridge-provider.md), [`2026-11-26-w9-gravity-dashboard-ui-base.md`](../tasks/archive/2026-11-26-w9-gravity-dashboard-ui-base.md), [`2026-11-26-w10-gravity-dashboard-ui-views.md`](../tasks/archive/2026-11-26-w10-gravity-dashboard-ui-views.md)
 
 ---
 
@@ -44,8 +44,8 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-CORE-01a` | `6` | `gravity` | [`2026-11-26-w6-gravity-dashboard-spi-core.md`](../tasks/2026-11-26-w6-gravity-dashboard-spi-core.md) | Créer `providers/spi.py`, adapter `providers/__init__.py`, `core_provider.py`, `dashboard/__init__.py`, `api.py` (`"0/0"`) |
-| `TASK-CORE-01b` | `7` | `gravity` | [`2026-11-26-w7-gravity-dashboard-live-and-mcp.md`](../tasks/2026-11-26-w7-gravity-dashboard-live-and-mcp.md) | `generic_provider.py`, `live_provider.py` (`_shared.transcript_reader`), `live_progress.py`, `tools_schema.py`, `mcp/server.py` |
-| `TASK-CORE-01c` | `8` | `gravity` | [`2026-11-26-w8-gravity-retire-bridge-provider.md`](../tasks/2026-11-26-w8-gravity-retire-bridge-provider.md) | Retirer définitivement `dashboard/providers/bridge_provider.py` |
-| `TASK-CORE-02a` | `9` | `gravity` | [`2026-11-26-w9-gravity-dashboard-ui-base.md`](../tasks/2026-11-26-w9-gravity-dashboard-ui-base.md) | Mettre à jour `widget_html.py`, `ui/styles.py` (`WIDGET_CSS`), `ui/views_js.py`, `ui/app_js.py`, retirer `architect_provider.py` |
-| `TASK-CORE-02b` | `10` | `gravity` | [`2026-11-26-w10-gravity-dashboard-ui-views.md`](../tasks/2026-11-26-w10-gravity-dashboard-ui-views.md) | Porter `ui/__init__.py`, `charts_js.py`, `live_views_js.py`, `metrics_views_js.py`, retirer `metrics_provider.py` |
+| `TASK-CORE-01a` | `6` *(done)* | `gravity` | [`2026-11-26-w6-gravity-dashboard-spi-core.md`](../tasks/archive/2026-11-26-w6-gravity-dashboard-spi-core.md) | Créer `providers/spi.py`, adapter `providers/__init__.py`, `core_provider.py`, `dashboard/__init__.py`, `api.py` (`"0/0"`) |
+| `TASK-CORE-01b` | `7` *(done)* | `gravity` | [`2026-11-26-w7-gravity-dashboard-live-and-mcp.md`](../tasks/archive/2026-11-26-w7-gravity-dashboard-live-and-mcp.md) | `generic_provider.py`, `live_provider.py` (`_shared.transcript_reader`), `live_progress.py`, `tools_schema.py`, `mcp/server.py` |
+| `TASK-CORE-01c` | `8` *(done)* | `gravity` | [`2026-11-26-w8-gravity-retire-bridge-provider.md`](../tasks/archive/2026-11-26-w8-gravity-retire-bridge-provider.md) | Retirer définitivement `dashboard/providers/bridge_provider.py` |
+| `TASK-CORE-02a` | `9` *(done)* | `gravity` | [`2026-11-26-w9-gravity-dashboard-ui-base.md`](../tasks/archive/2026-11-26-w9-gravity-dashboard-ui-base.md) | Mettre à jour `widget_html.py`, `ui/styles.py` (`WIDGET_CSS`), `ui/views_js.py`, `ui/app_js.py`, retirer `architect_provider.py` |
+| `TASK-CORE-02b` | `10` *(done)* | `gravity` | [`2026-11-26-w10-gravity-dashboard-ui-views.md`](../tasks/archive/2026-11-26-w10-gravity-dashboard-ui-views.md) | Porter `ui/__init__.py`, `charts_js.py`, `live_views_js.py`, `metrics_views_js.py`, retirer `metrics_provider.py` |

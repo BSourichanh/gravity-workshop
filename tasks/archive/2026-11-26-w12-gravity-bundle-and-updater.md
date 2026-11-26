@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-CORE-02`
 - **Spec source :** `specs/2026-11-26-spec-core-02-cli-decomposition-and-audit.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `12`
 - **Nom de vague :** `M4 Gravity — Bundle & Updater`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -37,9 +37,9 @@ Porter `plugin/core/bundle.py` (`--export` / `--import`, `EC-4`) et `plugin/core
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 750` L par module, `export_bundle` exclut `modules.json`, `sources.json`, `live_workspaces.json`, `session_meta.json`, `*.lock`, `*.db-wal`, `*.db-shm`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `bundle.py` et `updater.py` chacun `< 750` L ; validation ZIP 100 % en mémoire passante.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `bundle.py` et `updater.py` chacun `< 750` L ; validation ZIP 100 % en mémoire passante.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_bundle.py tests/test_updater.py
   ```

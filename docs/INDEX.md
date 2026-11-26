@@ -32,7 +32,7 @@ Point d'entrée sémantique IA de l'atelier `gravity-workshop` (architecture tra
 | Registre `module.json`, MCP App & `SPI-1` | `module-registry-and-ui` | `architecture` | `false` | [module-registry-and-ui.md](architecture/module-registry-and-ui.md) |
 | Dettes techniques, monolithes & couplages | `known-tech-debt` | `architecture` | `true` | [known-tech-debt.md](architecture/known-tech-debt.md) |
 | `$GRAVITY_HOME`, `gravity_shared` & signaux `SPI-3` | `storage-and-signals` | `contracts` | `true` | [storage-and-signals.md](contracts/storage-and-signals.md) |
-| Hooks `SessionStart`/`PreInvocation`/`PreToolUse`/`Stop` | `hooks-and-safety` | `contracts` | `false` | [hooks-and-safety.md](contracts/hooks-and-safety.md) |
+| Hooks `PreInvocation`/`PreToolUse`/`PostToolUse`/`Stop` (`SessionStart` off) | `hooks-and-safety` | `contracts` | `false` | [hooks-and-safety.md](contracts/hooks-and-safety.md) |
 | Pipeline `specs/` → `tasks/` → `wave_plan_v1` → Swarm | `wave-execution-contract` | `contracts` | `true` | [wave-execution-contract.md](contracts/wave-execution-contract.md) |
 | Cycle 4 phases, RO strict & séquencement validation | `lifecycle-4-phases` | `workflows` | `true` | [lifecycle-4-phases.md](workflows/lifecycle-4-phases.md) |
 | Les 6 portes fail-closed anti-dérive IA (`R2`) | `anti-drift-gates` | `workflows` | `true` | [anti-drift-gates.md](workflows/anti-drift-gates.md) |

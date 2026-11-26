@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-CORE-02`
 - **Spec source :** `specs/2026-11-26-spec-core-02-cli-decomposition-and-audit.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `13`
 - **Nom de vague :** `M4 Gravity — Installer, Validator & Manifests`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -43,10 +43,10 @@ Remplacer `gravity/install.py` (`660` L `[main]` / `826` L `[dev]`) par un lance
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `install.py ~70` L, `validate.py < 350` L, `SKILL.md <= 160` car., docs 100 % EN sans `gravity-studio`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `sync_shared.py --check` vert ; `plugin/scripts/validate.py --strict` vert ; `agy plugin validate ./plugin --strict` vert sous chemin non caché.
-- [ ] `workflow_provider.py` supprimé ; 0 référence `gravity-studio` dans `gravity/`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `sync_shared.py --check` vert ; `plugin/scripts/validate.py --strict` vert ; `agy plugin validate ./plugin --strict` vert sous chemin non caché.
+- [x] `workflow_provider.py` supprimé ; 0 référence `gravity-studio` dans `gravity/`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_install.py tests/test_validate.py
   python3 plugin/scripts/validate.py --strict

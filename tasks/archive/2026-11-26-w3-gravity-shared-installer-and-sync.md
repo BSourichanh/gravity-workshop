@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-SHARED-02`
 - **Spec source :** `specs/2026-11-26-spec-shared-02-installer-validator-sync.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `3`
 - **Nom de vague :** `M3 Socle Partagé — Installer & Sync`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -37,10 +37,10 @@ Créer `shared/gravity_shared/installer_core.py` (unifiant les 4 installeurs `in
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 550` L par module, UTF-8 sans BOM, LF.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `installer_core.py` et `sync_shared.py` `< 550` L chacun, 100 % stdlib.
-- [ ] `sync_shared.py --check` détecte toute modification ou suppression dans `plugin/_shared/` ou `.shared_manifest.json`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `installer_core.py` et `sync_shared.py` `< 550` L chacun, 100 % stdlib.
+- [x] `sync_shared.py --check` détecte toute modification ou suppression dans `plugin/_shared/` ou `.shared_manifest.json`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -I -m unittest tests/test_shared_installer.py tests/test_sync_shared.py
   ```

@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-SHARED-03`
 - **Spec source :** `specs/2026-11-26-spec-shared-03-signal-bus-and-spi-contracts.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `5`
 - **Nom de vague :** `M3 Socle Partagé — Signal Bus & SPI`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -37,10 +37,10 @@ Créer `shared/gravity_shared/signal_bus.py` (`signal_v1` sous `$GRAVITY_HOME/si
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 350` L pour `signal_bus.py`, `< 650` L pour `validator_core.py`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `signal_bus.py` rejette `..`, `/`, `\` et symlinks/jonctions ; écritures atomiques sous verrou fail-closed.
-- [ ] `validator_core.py` valide `SPI-1`, `SPI-2` et `SPI-3` sans rejeter les modules sans bloc optionnel.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `signal_bus.py` rejette `..`, `/`, `\` et symlinks/jonctions ; écritures atomiques sous verrou fail-closed.
+- [x] `validator_core.py` valide `SPI-1`, `SPI-2` et `SPI-3` sans rejeter les modules sans bloc optionnel.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -I -m unittest discover -s tests -p "test_shared_*.py"
   python3 scripts/sync_shared.py --apply && python3 scripts/sync_shared.py --check

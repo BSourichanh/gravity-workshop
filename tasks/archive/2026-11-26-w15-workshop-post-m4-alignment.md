@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-WS-01`
 - **Spec source :** `specs/2026-11-26-spec-ws-01-workshop-post-m4-alignment.md`
 - **Acceptance Criteria Covered :** `AC-1`, `AC-2`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `15`
 - **Nom de vague :** `M4 Workshop — Post-M4 Alignment`
 - **Dépôt cible :** `gravity-workshop` (../gravity-workshop)
@@ -34,8 +34,8 @@ Aligner `projects.json` (v6), `ECOSYSTEM.md`, `ROADMAP.md`, `tracking/projects/*
 - Branche `refonte/socle`, UTF-8 sans BOM, LF, zéro chemin absolu machine, 100 % liens relatifs valides.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `sync_tracking.py --workspace . --offline --ack-editorial` et `atelier_status.py --workspace . --json` verts (`0` alerte budget / template).
-- [ ] Commandes passées avec 0 erreur :
+- [x] `sync_tracking.py --workspace . --offline --ack-editorial` et `atelier_status.py --workspace . --json` verts (`0` alerte budget / template).
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 ../gravity-architect/plugin/scripts/sync_tracking.py --workspace . --offline --check
   python3 ../gravity-architect/plugin/scripts/atelier_status.py --workspace . --json

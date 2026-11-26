@@ -9,7 +9,7 @@
 - **Nom de vague :** `M6 Validation — Bare Python 3.10+ & Unit Tests`
 - **Dépôt cible :** `gravity` (../gravity)
 - **Branche attendue :** `refonte/socle`
-- **Dépendances :** `2026-11-26-w15-workshop-post-m4-alignment, 2026-11-26-w12-workflow-spi-evals-and-cleanup, 2026-11-26-w12-metrics-retire-hook-runtime`
+- **Dépendances :** `2026-11-26-w12-workflow-spi-evals-and-cleanup, 2026-11-26-w12-metrics-retire-hook-runtime` *(M4 `2026-11-26-w15-workshop-post-m4-alignment` archivée `done`)*
 - **Profil workflow :** `deep`
 
 ---

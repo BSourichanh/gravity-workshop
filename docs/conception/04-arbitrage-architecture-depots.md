@@ -80,7 +80,7 @@ Deux sous-variantes existent dans une approche purement « 5 dépôts sans contr
 - **Topologie :**
   - Les **5 dépôts existants** (`gravity`, `gravity-workflow`, `gravity-metrics`, `gravity-architect`, `gravity-workshop`) sont conservés tels quels sous `<WORKSPACE_ROOT>/`, sur base propre issue de `main` + `archive/pre-refonte-*` intégrés dans chaque dépôt.
   - **`gravity`** héberge la **Source Unique de Vérité (SSOT)** éditable du socle partagé dans `gravity/shared/gravity_shared/` (hors `gravity/plugin/` afin de garantir une symétrie totale).
-  - Chaque plugin (`gravity`, `gravity-workflow`, `gravity-metrics`, `gravity-architect`) contient une projection vendue en lecture seule `plugin/_shared/` accompagnée d'un manifeste d'intégrité `plugin/_shared/.shared_manifest.json` (`SHA-256` de chaque fichier + métadonnées SSOT).
+  - Chaque plugin (`gravity`, `gravity-workflow`, `gravity-metrics`, `gravity-architect`) contient une projection vendue en lecture seule `plugin/_shared/` accompagnée d'un manifeste d'intégrité `plugin/.shared_manifest.json` (`SHA-256` de chaque fichier + métadonnées SSOT).
   - Un outil dédié 100 % stdlib dans `gravity/scripts/sync_shared.py` (`--apply` / `--check`) propage `gravity/shared/gravity_shared/` vers les 4 `plugin/_shared/` et vérifie la parité octet par octet.
   - `audit_ecosystem.py` (`--verify-parallel --strict` et `--check-installed`) et `ecosystem_install.py` imposent **fail-closed** l'égalité SHA-256 entre `gravity/shared/gravity_shared/` et les 4 `plugin/_shared/`.
 - **Forces :**
@@ -116,7 +116,7 @@ Deux sous-variantes existent dans une approche purement « 5 dépôts sans contr
 
 1. **Topologie conservée :** les 5 dépôts (`gravity`, `gravity-workflow`, `gravity-metrics`, `gravity-architect`, `gravity-workshop`) restent des dépôts Git distincts sous `<WORKSPACE_ROOT>/`. `gravity-workshop` reste strictement privé (`public_mode: false`) et en lecture seule sur les 4 dépôts produits.
 2. **Source Unique de Vérité (`gravity_shared`) :** tout code partagé transverse (`atomic_io`, `file_lock`, `path_safety`, `hook_runtime`, `installer_core`, `validator_core`, `transcript_reader`, `signal_bus`) réside exclusivement dans `gravity/shared/gravity_shared/` (100 % stdlib Python 3.10+, zéro dépendance externe).
-3. **Projection vendue en lecture seule (`plugin/_shared/`) :** chaque plugin (`gravity`, `gravity-workflow`, `gravity-metrics`, `gravity-architect`) embarque une copie synchronisée dans `plugin/_shared/` accompagnée de `plugin/_shared/.shared_manifest.json`. Toute modification manuelle directe d'un fichier sous `*/plugin/_shared/` est **strictement interdite** et rejetée automatiquement.
+3. **Projection vendue en lecture seule (`plugin/_shared/`) :** chaque plugin (`gravity`, `gravity-workflow`, `gravity-metrics`, `gravity-architect`) embarque une copie synchronisée dans `plugin/_shared/` accompagnée de `plugin/.shared_manifest.json`. Toute modification manuelle directe d'un fichier sous `*/plugin/_shared/` est **strictement interdite** et rejetée automatiquement.
 4. **Suppression du socle dupliqué hors `plugin/` :** les 4 `install.py` à la racine deviennent des lanceurs déclaratifs minces (`~60–100` L) qui ajoutent `<repo>/plugin` à `sys.path` une unique fois et délèguent à `_shared.installer_core.run_cli(...)`. `gravity-workflow/uninstall.py` délègue de même (`~40` L). Les 4 `plugin/scripts/validate.py` délèguent les contrôles génériques à `_shared.validator_core` (`< 350` L chacun).
 5. **Contrôle fail-closed :** `gravity/scripts/sync_shared.py --check` et `gravity/scripts/audit_ecosystem.py` (`--verify-parallel --strict` et `--check-installed`) calculent et comparent les empreintes SHA-256 de `gravity/shared/gravity_shared/*.py` contre les 4 `*/plugin/_shared/` et contre les copies installées dans `~/.gemini/config/plugins/`. Le moindre écart retourne `FAIL` (code de sortie `1`).
 
@@ -138,8 +138,8 @@ Deux sous-variantes existent dans une approche purement « 5 dépôts sans contr
 │   │       └── signal_bus.py             # Enveloppe signal_v1 ($GRAVITY_HOME/signals/)
 │   ├── plugin/
 │   │   ├── _shared/                      # Projection vendue RO (synchronisée depuis shared/gravity_shared/)
-│   │   │   ├── .shared_manifest.json     # SHA-256 + version SSOT
 │   │   │   └── *.py
+│   │   ├── .shared_manifest.json         # SHA-256 + version SSOT
 │   │   ├── config/module.json            # module.json v1 (+ SPI-1 / SPI-2 / SPI-3)
 │   │   ├── core/                         # registry.py, updater.py, bundle.py, doctor.py, overview.py
 │   │   ├── dashboard/                    # api.py, live_progress.py, providers/{spi,core,live,generic}_provider.py
@@ -160,7 +160,7 @@ Deux sous-variantes existent dans une approche purement « 5 dépôts sans contr
 │   ├── plugin/
 │   │   ├── _shared/                      # Projection vendue RO vérifiée SHA-256
 │   │   ├── config/module.json            # Déclare SPI-1 dashboard provider + signals
-│   │   ├── hooks/                        # pre_tool_guard.py, post_tool_format.py, session_start_caveman.py, stop_session_logger.py
+│   │   ├── hooks/                        # pre_tool_guard.py, post_tool_format.py, session_start_caveman.py (hooks.json enabled: false), stop_session_logger.py
 │   │   │   └── policy/                   # evaluator.py, python_ast*.py (4 modules <800L), inline_scripts.py + js_eval.py + stdin_inspect.py
 │   │   ├── observability/                # profile_engine.py (<650L), evo_engine.py (<450L), state_writer.py, metrics_signals.py (SPI-3)
 │   │   ├── workflows/                    # swarm_wave.py, wave_runner.py, review_pipeline.py, patch_apply.py (<550L), worktree_ops.py (<350L)
@@ -174,7 +174,7 @@ Deux sous-variantes existent dans une approche purement « 5 dépôts sans contr
 │   ├── plugin/
 │   │   ├── _shared/                      # Projection vendue RO vérifiée SHA-256
 │   │   ├── config/module.json            # Déclare SPI-1 provider + produces session-metrics (SPI-3)
-│   │   ├── hooks/                        # session_start_metrics.py, pre_invocation_metrics.py (lit SPI-2 capture_policy)
+│   │   ├── hooks/                        # session_start_metrics.py (hooks.json enabled: false), pre_invocation_metrics.py (lit SPI-2 capture_policy)
 │   │   ├── metrics/                      # collector.py (facade <650L), prompt_classifier.py, transcript_index.py, agent_tree.py, milestone_analyzer.py, history.py (atomique + verrou fail-closed), lifecycle.py, audits_reader.py, workspace_resolver.py, pricing.py
 │   │   └── scripts/                      # cli.py (10 sous-commandes), validate.py (<300L), dashboard_provider.py (SPI-1)
 │   ├── tests/
@@ -210,7 +210,7 @@ Deux sous-variantes existent dans une approche purement « 5 dépôts sans contr
 ### 4.3 Mécanisme de synchronisation et de packaging (`100 %` Python 3.10+ stdlib)
 
 1. **`gravity/scripts/sync_shared.py`** (exécutable en Python 3.10+ nu sans aucune dépendance) :
-   - **Mode `--apply` :** lit tous les modules `.py` de `gravity/shared/gravity_shared/`, normalise en UTF-8 sans BOM + fins de ligne LF (`\n`), calcule `hashlib.sha256(content_bytes).hexdigest()` par fichier, écrit atomiquement (`temp + fsync + os.replace`, rejet des symlinks/jonctions NTFS) dans chacun des 4 répertoires `<repo>/plugin/_shared/`, supprime les fichiers obsolètes éventuels dans `_shared/`, et génère `<repo>/plugin/_shared/.shared_manifest.json` :
+   - **Mode `--apply` :** lit tous les modules `.py` de `gravity/shared/gravity_shared/`, normalise en UTF-8 sans BOM + fins de ligne LF (`\n`), calcule `hashlib.sha256(content_bytes).hexdigest()` par fichier, écrit atomiquement (`temp + fsync + os.replace`, rejet des symlinks/jonctions NTFS) dans chacun des 4 répertoires `<repo>/plugin/_shared/`, supprime les fichiers obsolètes éventuels dans `_shared/`, et génère `<repo>/plugin/.shared_manifest.json` :
      ```json
      {
        "schema_version": 1,
@@ -231,7 +231,7 @@ Deux sous-variantes existent dans une approche purement « 5 dépôts sans contr
 | Composant existant | Impact sous `DEC-ARCH-01` | Détail de l'adaptation requise (M2–M4) |
 |---|---|---|
 | **`gravity/scripts/audit_ecosystem.py` & `audit_checks.py`** | **Ajout incrémental (zéro rupture CLI)** | Conserve `--verify-parallel`, `--check-installed`, `--strict`, `--json`, `--repos-root`, `--repos`, `--plugins-dir`. Ajoute : (1) `check_shared_sync` (parité SHA-256 `shared/gravity_shared` == `*/plugin/_shared` + copie installée) ; (2) validation `SPI-1..SPI-3` dans `module.json` ; (3) contrôle propreté R2 (absence de tâches `ready` orphelines / `gravity-studio` actif). Aucune exception pour `python_ast.py`/`collector.py` : tous les fichiers `plugin/` (hors `plugin/mcp/ui/*.py` documenté) doivent passer `< 800` L (`0 ERROR`, objectif `0 WARN`). |
-| **`gravity/scripts/ecosystem_install.py`** | **Durcissement préalable** | Conserve l'ordre topologique (`gravity -> gravity-workflow -> gravity-metrics -> gravity-architect`, inversé sur `--uninstall`) et toutes les options CLI. Avant d'installer, appelle `sync_shared.check_shared_sync()` (sauf si `--modules` cible un seul module sans `gravity` présent, auquel cas il vérifie la cohérence interne de `plugin/_shared/.shared_manifest.json`). |
+| **`gravity/scripts/ecosystem_install.py`** | **Durcissement préalable** | Conserve l'ordre topologique (`gravity -> gravity-workflow -> gravity-metrics -> gravity-architect`, inversé sur `--uninstall`) et toutes les options CLI. Avant d'installer, appelle `sync_shared.check_shared_sync()` (sauf si `--modules` cible un seul module sans `gravity` présent, auquel cas il vérifie la cohérence interne de `plugin/.shared_manifest.json`). |
 | **`gravity/plugin/core/updater.py` & `sources.json`** | **Zéro rupture** | Le modèle `sources.json` (`repo_dir`, `repository`, `git_branch`, `git_sha`, `installed_version`) reste 100 % compatible. Lors d'un `/gravity update`, `core` puis les compagnons disposent déjà de leur `_shared/` vérifié ; si seul `gravity` est mis à jour en local avec des compagnons locaux, `updater.py` signale un avertissement si `_shared` d'un compagnon diverge de `gravity/shared/gravity_shared`. |
 | **`gravity-workshop/projects.json`** | **Mise à jour mineure (v5 -> v6)** | Conserve les 4 entrées `../gravity*` et leurs `verify_commands`. Ajoute sur `gravity` l'exécution de `python scripts/sync_shared.py --check` et la référence à `shared/gravity_shared/` dans la couverture `audit_ecosystem.py`. |
 | **Suites unitaires (`tests/`)** | **Extension ciblée** | `gravity/tests/` accueille les tests unitaires complets de `gravity_shared/*` (`test_shared_atomic_io.py`, `test_shared_locks.py`, `test_shared_path_safety.py`, `test_shared_installer_validator.py`, `test_shared_transcript_signals.py`). Chaque compagnon conserve sa suite `tests/test_*.py` autonome en Python 3.10+ nu. |

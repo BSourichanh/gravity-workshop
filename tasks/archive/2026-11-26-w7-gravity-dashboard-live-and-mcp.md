@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-CORE-01`
 - **Spec source :** `specs/2026-11-26-spec-core-01-dashboard-spi-and-ui.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `7`
 - **Nom de vague :** `M4 Gravity — Live Provider & MCP Server`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -43,10 +43,10 @@ Adapter `generic_provider.py` pour relayer les vues génériques/`SPI-1` sans co
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 600` L par module, JSON-RPC `-32602` sur paramètres invalides.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `generic_provider.py`, `live_provider.py`, `live_progress.py`, `tools_schema.py` et `server.py` chacun `< 600` L.
-- [ ] `0` occurrence `"0/8"` ou `bridge` actif dans `server.py` et `live_provider.py`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `generic_provider.py`, `live_provider.py`, `live_progress.py`, `tools_schema.py` et `server.py` chacun `< 600` L.
+- [x] `0` occurrence `"0/8"` ou `bridge` actif dans `server.py` et `live_provider.py`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_mcp_server.py tests/test_live_and_metrics_actions.py
   ```

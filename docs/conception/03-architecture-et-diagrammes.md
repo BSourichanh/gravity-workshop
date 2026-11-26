@@ -10,7 +10,7 @@
 
 Sous [`DEC-ARCH-01`](04-arbitrage-architecture-depots.md#4-décision-contraignante-dec-arch-01), les **5 dépôts Git** sont maintenus sous `<WORKSPACE_ROOT>/` avec une séparation stricte entre :
 
-- **Le socle partagé SSOT** (`gravity/shared/gravity_shared/`, 100 % stdlib Python 3.10+), unique source éditable des briques transverses (`SPI-4`), projeté en lecture seule dans chacun des 4 `*/plugin/_shared/` avec empreinte `.shared_manifest.json` (`SHA-256`) par `gravity/scripts/sync_shared.py`.
+- **Le socle partagé SSOT** (`gravity/shared/gravity_shared/`, 100 % stdlib Python 3.10+), unique source éditable des briques transverses (`SPI-4`), projeté en lecture seule dans chacun des 4 `*/plugin/_shared/` avec empreinte `plugin/.shared_manifest.json` (`SHA-256`) par `gravity/scripts/sync_shared.py`.
 - **Les copies installées Antigravity** sous `~/.gemini/config/plugins/<name>/` (ou `.agents/plugins/<name>/` en portée `workspace`), déployées dans l'ordre topologique par `ecosystem_install.py` -> `*/install.py` (`_shared.installer_core`) et validées par `validate.py --strict` (`_shared.validator_core`).
 - **L'espace d'exécution `$GRAVITY_HOME`** (`~/.gemini/gravity/` par défaut, surchargeable par `$GRAVITY_HOME` et `$GRAVITY_<MOD>_HOME`), partitionné en 5 sous-dossiers : `core/`, `architect/`, `workflow/`, `metrics/` et `signals/` (`C1`, `SPI-3`).
 - **Le plan de contrôle privé `gravity-workshop`** (`public_mode: false`), strictement en **lecture seule** sur les 4 dépôts de code et scindant `audits/code/` (exclusif à `gravity-architect`) de `audits/agents/` (exclusif à `gravity-metrics`).
@@ -93,7 +93,7 @@ flowchart TB
 
 ### Points clés de la topologie
 
-1. **Symétrie du SSOT hors `plugin/` :** placer la source éditable dans `gravity/shared/gravity_shared/` et traiter `gravity/plugin/_shared/` comme une projection vendue au même titre que les 3 compagnons garantit une parité exacte des checksums `.shared_manifest.json` lors de `sync_shared.py --check`.
+1. **Symétrie du SSOT hors `plugin/` :** placer la source éditable dans `gravity/shared/gravity_shared/` et traiter `gravity/plugin/_shared/` comme une projection vendue au même titre que les 3 compagnons garantit une parité exacte des checksums `plugin/.shared_manifest.json` lors de `sync_shared.py --check`.
 2. **Cloisonnement public/privé et RO/RW :** `gravity-workshop` ne contient aucun code Python exécutable et reste isolé des dépôts publics ; `gravity-architect` n'accède aux dépôts produits qu'en lecture seule (les modifications de code s'opèrent exclusivement dans des worktrees isolés créés par `gravity-workflow`).
 3. **Isolation structurelle des audits (`C10`) :** `audits/code/` et `audits/agents/` suivent deux circuits étanches afin qu'aucune télémétrie d'agent (`gravity-metrics`) ne contamine les audits de code produit (`gravity-architect`), et inversement.
 
@@ -215,9 +215,9 @@ flowchart TB
     PRE_INV -->|"autre commande + SPI-2 capture_policy"| M_CAP["metrics: auto-start capture idempotent ou passthrough vide"]
     PRE_INV -->|"JSON invalide / hors scope"| PASS_PI["emit objet vide exit 0 (passthrough LLM)"]
 
-    HR --> S_START{"Type = SessionStart ?"}
-    S_START -->|"gravity-workflow"| WF_CAV["lit profile.json -&gt; injecte directive /caveman (auto-clarte si refus/question)"]
-    S_START -->|"gravity-metrics"| MET_SM["session_start_metrics: map cid -&gt; (cwd, project) si hors worktree"]
+    HR --> S_START{"Type = SessionStart ? (desactive hooks.json)"}
+    S_START -->|"gravity-workflow (enabled: false)"| WF_CAV["session_start_caveman (preserve): profile.json -&gt; /caveman"]
+    S_START -->|"gravity-metrics (enabled: false)"| MET_SM["session_start_metrics (preserve): map cid -&gt; (cwd, project) hors worktree"]
 
     HR --> PRE_TOOL{"Type = PreToolUse (17 outils) ?"}
     PRE_TOOL -->|"evaluate(policy/*)"| PT_CHK["secrets + shell destructeur + self-edit harnais + AST python_ast*.py + inline_scripts/js_eval/stdin_inspect"]
@@ -243,8 +243,8 @@ flowchart TB
 
 ### Invariants de sécurité et de résilience des hooks
 
-1. **Fail-closed asymétrique maîtrisé :** `PreToolUse` retourne `force_ask` (jamais `allow` ni code de sortie non nul) sur toute anomalie (`EC-2`), tandis que `PreInvocation`, `SessionStart`, `PostToolUse` et `Stop` retournent `{}` sortie `0` en erreur afin de ne jamais bloquer le tour conversationnel.
-2. **Auto-clarté obligatoire :** même lorsque Caveman (`lite`/`full`/`ultra`) est actif via `SessionStart`, les alertes `PreToolUse`, demandes de confirmation irréversible et phases `/grill-me` / `ask_question` basculent automatiquement en prose complète claire.
+1. **Fail-closed asymétrique maîtrisé :** `PreToolUse` retourne `force_ask` (jamais `allow` ni code de sortie non nul) sur toute anomalie (`EC-2`), tandis que `PreInvocation`, `SessionStart` *(désactivés `"enabled": false`)*, `PostToolUse` et `Stop` retournent `{}` sortie `0` en erreur afin de ne jamais bloquer le tour conversationnel.
+2. **Auto-clarté obligatoire :** même lorsque Caveman (`lite`/`full`/`ultra`) est actif via `/caveman` (`SessionStart` désactivé `"enabled": false`), les alertes `PreToolUse`, demandes de confirmation irréversible et phases `/grill-me` / `ask_question` basculent automatiquement en prose complète claire.
 3. **Décomposition sous `< 800` L :** `python_ast.py` (`1 976` L FAIL -> 4 modules `< 650` L) et `inline_scripts.py` (`1 379` L -> `js_eval.py` + `stdin_inspect.py` + `inline_scripts.py`) conservent 100 % de la couverture AST des 17 outils.
 
 ---

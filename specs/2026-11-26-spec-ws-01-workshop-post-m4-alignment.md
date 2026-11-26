@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-1`, `AC-2`
 - **Projets impactés :** `gravity-workshop`
-- **Tasks :** [`2026-11-26-w15-workshop-post-m4-alignment.md`](../tasks/2026-11-26-w15-workshop-post-m4-alignment.md)
+- **Tasks :** [`2026-11-26-w15-workshop-post-m4-alignment.md`](../tasks/archive/2026-11-26-w15-workshop-post-m4-alignment.md)
 
 ---
 
@@ -28,7 +28,7 @@
 | B — Ne pas resynchroniser après M4 | Laisse les blocs `AUTO` et fiches Warm figés à M2 | Risque d'échec `atelier_status.py` / `Porte 3` | Rejetée |
 
 ## 4. Architecture retenue
-- Exécution de `sync_tracking.py --workspace . --offline` (post-`TASK-ARCH-03a`), validation des `files:` Warm dans `docs/**/*.md` sur les nouveaux chemins `_shared/` et `dashboard_provider.py`, mise à jour `ROADMAP.md` / `tracking/TRACEABILITY.md` et vérification de conformité Hot/Warm.
+- Exécution de `sync_tracking.py --workspace . --offline --no-apply-docs --ack-editorial` (post-`TASK-ARCH-03a`), alignement de `tracking/projects/_TEMPLATE.md` (liens directs `CHANGELOG.md`), mise à jour `docs/conception/` + `hooks-and-safety.md` (directive `2026-11-26T12:08:26Z` `SessionStart` `"enabled": false`), formulation `plugin/.shared_manifest.json`, `anti-drift-gates.md` (`W1..W17`), archivage des tasks M3 (`5`) + M4 (`14`) vers `tasks/archive/`, validation des `files:` Warm dans `docs/**/*.md`, mise à jour `ROADMAP.md` / `tracking/TRACEABILITY.md` et vérification de conformité Hot/Warm.
 
 ## 5. Impacts & Invariants vérifiés
 - Contrôle effectué contre [`tracking/projects/_TEMPLATE.md`](../tracking/projects/_TEMPLATE.md) et [`docs/conception/00-INDEX.md`](../docs/conception/00-INDEX.md).
@@ -38,4 +38,4 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-WS-03` | `15` | `gravity-workshop` | [`2026-11-26-w15-workshop-post-m4-alignment.md`](../tasks/2026-11-26-w15-workshop-post-m4-alignment.md) | Aligner `projects.json`, `ECOSYSTEM.md`, `ROADMAP.md`, `tracking/projects/*.md` et fiches Warm `docs/` sur l'état post-M4 |
+| `TASK-WS-03` | `15` *(done)* | `gravity-workshop` | [`2026-11-26-w15-workshop-post-m4-alignment.md`](../tasks/archive/2026-11-26-w15-workshop-post-m4-alignment.md) | Aligner `projects.json`, `ECOSYSTEM.md`, `ROADMAP.md`, `tracking/projects/*.md` et fiches Warm `docs/` sur l'état post-M4 |

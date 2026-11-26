@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-4`, `AC-5`
 - **Projets impactés :** `gravity` | `gravity-architect` | `gravity-workflow` | `gravity-metrics`
-- **Tasks :** [`2026-11-26-w3-gravity-shared-installer-and-sync.md`](../tasks/2026-11-26-w3-gravity-shared-installer-and-sync.md), [`2026-11-26-w4-gravity-shared-validator-core.md`](../tasks/2026-11-26-w4-gravity-shared-validator-core.md)
+- **Tasks :** [`2026-11-26-w3-gravity-shared-installer-and-sync.md`](../tasks/archive/2026-11-26-w3-gravity-shared-installer-and-sync.md), [`2026-11-26-w4-gravity-shared-validator-core.md`](../tasks/archive/2026-11-26-w4-gravity-shared-validator-core.md)
 
 ---
 
@@ -42,5 +42,5 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-SHARED-03` | `3` | `gravity` | [`2026-11-26-w3-gravity-shared-installer-and-sync.md`](../tasks/2026-11-26-w3-gravity-shared-installer-and-sync.md) | Créer `installer_core.py` (11 flags, parité Windows) + `scripts/sync_shared.py` (SHA-256) + tests |
-| `TASK-SHARED-04` | `4` | `gravity` | [`2026-11-26-w4-gravity-shared-validator-core.md`](../tasks/2026-11-26-w4-gravity-shared-validator-core.md) | Créer `validator_core.py` (`_shared`, `dashboard_provider`, `--json`, AST 3.10+, Snap non caché) + tests |
+| `TASK-SHARED-03` | `3` *(done)* | `gravity` | [`2026-11-26-w3-gravity-shared-installer-and-sync.md`](../tasks/archive/2026-11-26-w3-gravity-shared-installer-and-sync.md) | Créer `installer_core.py` (11 flags, parité Windows) + `scripts/sync_shared.py` (SHA-256) + tests |
+| `TASK-SHARED-04` | `4` *(done)* | `gravity` | [`2026-11-26-w4-gravity-shared-validator-core.md`](../tasks/archive/2026-11-26-w4-gravity-shared-validator-core.md) | Créer `validator_core.py` (`_shared`, `dashboard_provider`, `--json`, AST 3.10+, Snap non caché) + tests |

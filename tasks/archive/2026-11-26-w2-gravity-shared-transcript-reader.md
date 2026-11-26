@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-SHARED-01`
 - **Spec source :** `specs/2026-11-26-spec-shared-01-stdlib-primitives.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `2`
 - **Nom de vague :** `M3 Socle Partagé — Transcript Reader`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -35,9 +35,9 @@ Unifier la lecture incrémentale de `transcript.jsonl`, l'extraction des codes r
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 450` L, UTF-8 sans BOM, LF.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] Lecture incrémentale résiliente aux lignes JSONL partielles/corrompues et normalisation worktrees `.gemini/antigravity/worktrees/` et `~/gravity-worktrees/`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] Lecture incrémentale résiliente aux lignes JSONL partielles/corrompues et normalisation worktrees `.gemini/antigravity/worktrees/` et `~/gravity-worktrees/`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -I -m unittest tests/test_shared_transcript_reader.py
   ```

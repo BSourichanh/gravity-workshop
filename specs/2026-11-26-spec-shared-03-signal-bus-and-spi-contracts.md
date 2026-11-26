@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-4`, `AC-5`
 - **Projets impactés :** `gravity` | `gravity-architect` | `gravity-workflow` | `gravity-metrics`
-- **Tasks :** [`2026-11-26-w5-gravity-shared-signal-bus-and-spi.md`](../tasks/2026-11-26-w5-gravity-shared-signal-bus-and-spi.md)
+- **Tasks :** [`2026-11-26-w5-gravity-shared-signal-bus-and-spi.md`](../tasks/archive/2026-11-26-w5-gravity-shared-signal-bus-and-spi.md)
 
 ---
 
@@ -40,4 +40,4 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-SHARED-05` | `5` | `gravity` | [`2026-11-26-w5-gravity-shared-signal-bus-and-spi.md`](../tasks/2026-11-26-w5-gravity-shared-signal-bus-and-spi.md) | Créer `signal_bus.py` (`signal_v1`), formaliser `SPI-1..3` dans `validator_core.py` + tests |
+| `TASK-SHARED-05` | `5` *(done)* | `gravity` | [`2026-11-26-w5-gravity-shared-signal-bus-and-spi.md`](../tasks/archive/2026-11-26-w5-gravity-shared-signal-bus-and-spi.md) | Créer `signal_bus.py` (`signal_v1`), formaliser `SPI-1..3` dans `validator_core.py` + tests |

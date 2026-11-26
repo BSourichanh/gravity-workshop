@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-CORE-01`
 - **Spec source :** `specs/2026-11-26-spec-core-01-dashboard-spi-and-ui.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `8`
 - **Nom de vague :** `M4 Gravity — Retire Bridge Provider`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -35,9 +35,9 @@ Supprimer définitivement le fournisseur SQLite legacy `plugin/dashboard/provide
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, zéro import `bridge_provider` ou `get_bridge_state`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `plugin/dashboard/providers/bridge_provider.py` supprimé ; `import dashboard` et `import mcp.server` passent sans erreur.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `plugin/dashboard/providers/bridge_provider.py` supprimé ; `import dashboard` et `import mcp.server` passent sans erreur.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_dashboard_providers.py tests/test_mcp_server.py
   ```

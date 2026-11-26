@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-SHARED-01`
 - **Spec source :** `specs/2026-11-26-spec-shared-01-stdlib-primitives.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `1`
 - **Nom de vague :** `M3 Socle Partagé — Primitives`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -43,10 +43,10 @@ Créer le cœur des primitives partagées 100 % stdlib Python 3.10+ dans `gravit
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, UTF-8 sans BOM, LF, `< 350` L par module, zéro chemin absolu machine.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] Les 5 modules créés `< 350` L chacun, sans aucune dépendance externe.
-- [ ] `exclusive_file_lock` lève `TimeoutError` si le verrou est déjà détenu après expiration du timeout.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] Les 5 modules créés `< 350` L chacun, sans aucune dépendance externe.
+- [x] `exclusive_file_lock` lève `TimeoutError` si le verrou est déjà détenu après expiration du timeout.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -I -m unittest discover -s tests -p "test_shared_*.py"
   python3 plugin/scripts/validate.py --strict

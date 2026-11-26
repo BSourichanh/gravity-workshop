@@ -14,7 +14,7 @@
 - **Exigences & contrats couverts :** `R3`, `R4`, `AC-4`, `AC-5`, `#17–#23`, `#29`, `EC-1`, `EC-2`, `EC-6`, `C1–C3`, `C8`, `C9`, `C11`, `C12`, `SPI-1`, `SPI-3`, `SPI-4`.
 - **Résultat mesurable :**
   1. **Zero monolithe (`< 650` L/module) :** `python_ast.py` scindé en `4` modules (`python_ast_eval.py`, `python_ast_imports.py`, `python_ast_readonly.py`, `python_ast.py`) ; `inline_scripts.py` en `3` modules (`js_eval.py`, `stdin_inspect.py`, `inline_scripts.py`) ; `profile_engine.py` en `profile_engine.py` + `evo_engine.py` ; `patch_apply.py` en `worktree_ops.py` + `patch_apply.py` ; `install.py` (`~75` L) et `validate.py`/`validators/*` (`< 350` L) sur `_shared`.
-  2. **Contrats & sécurité :** `PreToolUse` fail-closed sur 17 outils (`EC-2`), `evo` strictement consultatif, `metrics_signals.py` migré sur `_shared.signal_bus` (`SPI-3`), `state_writer.py` `"0/8"` -> `"0/0"`, repli Snap `~/gravity-worktrees` (`EC-6`) unifié dans `worktree_ops.py` + `swarm_wave.py`, tous les hooks sur `_shared.hook_runtime`, suppression `hooks/hook_runtime.py`.
+  2. **Contrats & sécurité :** `PreToolUse` fail-closed sur 17 outils (`EC-2`), `evo` strictement consultatif, `metrics_signals.py` migré sur `_shared.signal_bus` (`SPI-3`), `state_writer.py` `"0/8"` -> `"0/0"`, repli Snap `~/gravity-worktrees` (`EC-6`) unifié dans `worktree_ops.py` + `swarm_wave.py`, tous les hooks sur `_shared.hook_runtime`, suppression `hooks/hook_runtime.py` ; `harness-session-caveman` (`SessionStart`) désactivé via `"enabled": false` dans `plugin/hooks.json` (directive `2026-11-26T12:08:26Z`), script `session_start_caveman.py` et skill `/caveman` préservés ; `PreToolUse`/`PostToolUse`/`Stop` actifs.
   3. **Fournisseur `SPI-1` & propreté :** `scripts/dashboard_provider.py` (`< 450` L) + `config/module.json` (`SPI-1`/`SPI-3`), garde-fou `_is_workflow_runtime()` conservé dans `evals/run_suite.py`, `evals/cases.json` et docs nettoyés de `gravity-studio`/`gravity-bridge` (100 % EN, `SKILL.md <= 160` c).
 
 ## 2. Capacités existantes vérifiées
@@ -34,12 +34,12 @@
 - `TASK-WF-02` (`W8`) : `profile_engine.py` + `evo_engine.py`, `metrics_signals.py` (`SPI-3`), `state_writer.py` (`"0/0"` + `_shared`), `stop_session_logger.py` (`_shared.hook_runtime`).
 - `TASK-WF-03` (`W9`) : `worktree_ops.py` + portage/split `patch_apply.py`, `swarm_wave.py`, `wave_runner.py`, `review_pipeline.py`.
 - `TASK-WF-04a` (`W10`) : `install.py` (`~75` L), `validate.py`, `validators/{base,plugin_validator,workspace_validator}.py` sur `_shared`.
-- `TASK-WF-04b` (`W11`) : `hooks/{pre_tool_guard,post_tool_format,session_start_caveman,safety_policy}.py` + `policy/evaluator.py` sur `_shared.hook_runtime`.
+- `TASK-WF-04b` (`W11`) : `hooks/{pre_tool_guard,post_tool_format,session_start_caveman,safety_policy}.py` + `policy/evaluator.py` sur `_shared.hook_runtime` (et `harness-session-caveman` `"enabled": false` dans `plugin/hooks.json`).
 - `TASK-WF-04c` (`W12`) : `scripts/dashboard_provider.py` (`SPI-1`), `config/module.json`, `evals/{cases.json,run_suite.py}`, suppression `hooks/hook_runtime.py`.
 
 ## 5. Impacts & Invariants vérifiés
 - Contrôle effectué contre [`tracking/projects/gravity-workflow.md`](../tracking/projects/gravity-workflow.md) et [`docs/conception/00-INDEX.md`](../docs/conception/00-INDEX.md).
-- `--no-verify` / `unsafe` jamais persistés dans `profile.json` ; `evo` jamais auto-mutatif ; `PreToolUse` fail-closed.
+- `--no-verify` / `unsafe` jamais persistés dans `profile.json` ; `evo` jamais auto-mutatif ; `PreToolUse` fail-closed ; `SessionStart` `harness-session-caveman` désactivé (`"enabled": false`) en `hooks.json`.
 
 ## 6. Découpage en tasks (vagues)
 
@@ -50,5 +50,5 @@
 | `TASK-WF-02` | `8` | `gravity-workflow` | [`2026-11-26-w8-workflow-profile-evo-and-signals.md`](../tasks/2026-11-26-w8-workflow-profile-evo-and-signals.md) | `profile_engine.py` + `evo_engine.py`, `metrics_signals.py` (`SPI-3`), `state_writer.py` (`"0/0"`), `stop_session_logger.py` |
 | `TASK-WF-03` | `9` | `gravity-workflow` | [`2026-11-26-w9-workflow-worktrees-swarm-and-runner.md`](../tasks/2026-11-26-w9-workflow-worktrees-swarm-and-runner.md) | `worktree_ops.py`, `patch_apply.py`, `swarm_wave.py`, `wave_runner.py`, `review_pipeline.py` (Snap `EC-6`) |
 | `TASK-WF-04a` | `10` | `gravity-workflow` | [`2026-11-26-w10-workflow-install-and-validators.md`](../tasks/2026-11-26-w10-workflow-install-and-validators.md) | Slimmer `install.py` (`~75` L) & `validate.py`/`validators/*` sur `_shared` |
-| `TASK-WF-04b` | `11` | `gravity-workflow` | [`2026-11-26-w11-workflow-hooks-shared-runtime.md`](../tasks/2026-11-26-w11-workflow-hooks-shared-runtime.md) | Migrer `pre_tool_guard`, `post_tool_format`, `session_start_caveman`, `safety_policy`, `evaluator` sur `_shared.hook_runtime` |
+| `TASK-WF-04b` | `11` | `gravity-workflow` | [`2026-11-26-w11-workflow-hooks-shared-runtime.md`](../tasks/2026-11-26-w11-workflow-hooks-shared-runtime.md) | Migrer `pre_tool_guard`, `post_tool_format`, `session_start_caveman`, `safety_policy`, `evaluator` sur `_shared.hook_runtime` (`SessionStart` `"enabled": false` dans `hooks.json`) |
 | `TASK-WF-04c` | `12` | `gravity-workflow` | [`2026-11-26-w12-workflow-spi-evals-and-cleanup.md`](../tasks/2026-11-26-w12-workflow-spi-evals-and-cleanup.md) | `dashboard_provider.py` (`SPI-1`), `module.json`, `evals/*` (clean `gravity-studio`), retrait `hooks/hook_runtime.py` |

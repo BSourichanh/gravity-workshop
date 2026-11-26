@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-SHARED-02`
 - **Spec source :** `specs/2026-11-26-spec-shared-02-installer-validator-sync.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `4`
 - **Nom de vague :** `M3 Socle Partagé — Validator Core`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -36,10 +36,10 @@ Créer `shared/gravity_shared/validator_core.py` unifiant les contrôles `valida
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 650` L, UTF-8 sans BOM, LF.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] AST stdlib vérifié via `sys.stdlib_module_names` + compatibilité Python 3.10, autorisant `_shared` et `dashboard_provider`.
-- [ ] Essai réel ou simulé `agy plugin validate` sous chemin non caché `$HOME` avec nettoyage `finally` réussi.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] AST stdlib vérifié via `sys.stdlib_module_names` + compatibilité Python 3.10, autorisant `_shared` et `dashboard_provider`.
+- [x] Essai réel ou simulé `agy plugin validate` sous chemin non caché `$HOME` avec nettoyage `finally` réussi.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -I -m unittest tests/test_shared_validator.py
   ```

@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-4`, `AC-5`
 - **Projets impactés :** `gravity` | `gravity-architect` | `gravity-workflow` | `gravity-metrics`
-- **Tasks :** [`2026-11-26-w1-gravity-shared-primitives.md`](../tasks/2026-11-26-w1-gravity-shared-primitives.md), [`2026-11-26-w2-gravity-shared-transcript-reader.md`](../tasks/2026-11-26-w2-gravity-shared-transcript-reader.md)
+- **Tasks :** [`2026-11-26-w1-gravity-shared-primitives.md`](../tasks/archive/2026-11-26-w1-gravity-shared-primitives.md), [`2026-11-26-w2-gravity-shared-transcript-reader.md`](../tasks/archive/2026-11-26-w2-gravity-shared-transcript-reader.md)
 
 ---
 
@@ -47,5 +47,5 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-SHARED-01` | `1` | `gravity` | [`2026-11-26-w1-gravity-shared-primitives.md`](../tasks/2026-11-26-w1-gravity-shared-primitives.md) | Créer `__init__.py`, `atomic_io.py`, `file_lock.py`, `path_safety.py`, `hook_runtime.py` + tests unitaires |
-| `TASK-SHARED-02` | `2` | `gravity` | [`2026-11-26-w2-gravity-shared-transcript-reader.md`](../tasks/2026-11-26-w2-gravity-shared-transcript-reader.md) | Créer `transcript_reader.py` (parseur incrémental unifié + worktrees + codes shell) + tests unitaires |
+| `TASK-SHARED-01` | `1` *(done)* | `gravity` | [`2026-11-26-w1-gravity-shared-primitives.md`](../tasks/archive/2026-11-26-w1-gravity-shared-primitives.md) | Créer `__init__.py`, `atomic_io.py`, `file_lock.py`, `path_safety.py`, `hook_runtime.py` + tests unitaires |
+| `TASK-SHARED-02` | `2` *(done)* | `gravity` | [`2026-11-26-w2-gravity-shared-transcript-reader.md`](../tasks/archive/2026-11-26-w2-gravity-shared-transcript-reader.md) | Créer `transcript_reader.py` (parseur incrémental unifié + worktrees + codes shell) + tests unitaires |

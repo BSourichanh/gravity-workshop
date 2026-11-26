@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-GOV-02`
 - **Spec source :** `specs/2026-11-26-spec-gov-02-architect-anti-drift-guardrails.md`
 - **Acceptance Criteria Covered :** `AC-2`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `6`
 - **Nom de vague :** `M2/M4 Garde-fous Architect`
 - **Dépôt cible :** `gravity-architect` (../gravity-architect)
@@ -43,10 +43,10 @@ Porter `plugin/core/waves.py` et `plugin/scripts/atelier_status.py` depuis `arch
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 650` L par fichier, posture RO sur les dépôts suivis, UTF-8 sans BOM, LF.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `waves.py --check-waves --workspace ../gravity-workshop` passe sans erreur sur `TASK-WS-03` (`gravity-workshop` / `atelier_id`) et rejette toute task sans `Spec source` `validated`, toute collision `(wave, repo)` ou `> 5` fichiers code.
-- [ ] `atelier_status.py` signale `AUD-05-09` sur tâche `ready` obsolète et 0 alerte `_TEMPLATE_DRIFT_PAIRS`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `waves.py --check-waves --workspace ../gravity-workshop` passe sans erreur sur `TASK-WS-03` (`gravity-workshop` / `atelier_id`) et rejette toute task sans `Spec source` `validated`, toute collision `(wave, repo)` ou `> 5` fichiers code.
+- [x] `atelier_status.py` signale `AUD-05-09` sur tâche `ready` obsolète et 0 alerte `_TEMPLATE_DRIFT_PAIRS`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest discover -s tests -p "test_*.py"
   python3 plugin/scripts/validate.py --strict

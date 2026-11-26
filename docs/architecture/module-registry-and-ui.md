@@ -12,6 +12,7 @@ files:
   - ../gravity/plugin/mcp/ui/app_js.py
   - ../gravity/plugin/dashboard/api.py
   - ../gravity/plugin/dashboard/providers/__init__.py
+  - ../gravity/plugin/dashboard/providers/spi.py
   - ../gravity/plugin/dashboard/providers/generic_provider.py
 ---
 
@@ -32,8 +33,8 @@ Validé par `../gravity/plugin/core/registry.py::validate_module_contract` lors 
 | `commands`, `capabilities` | Listes de chaînes non vides | Commandes slash et capacités déclarées |
 | `ui` | `{mode, target}` (`core` ou `none` -> `gravity`) | Hôte ou délégation vers le dashboard Core |
 | `signals` | `{produces, consumes}` | Contrats `signal_v1` via `_shared.signal_bus` (`SPI-3`) |
-| `dashboard` *(opt. `SPI-1`)* | `{entrypoint, views[], actions[]}` | Point d'entrée `scripts/dashboard_provider.py` du module |
-| `capture_policy` *(opt. `SPI-2`)* | `{auto_capture_commands, excluded_subcommands}` | Règles déclaratives lues par `gravity-metrics` |
+| `dashboard` *(opt. `SPI-1`)* | `{provider_script, views[], actions[]}` | Point d'entrée `scripts/dashboard_provider.py` du module |
+| `capture_policy` *(opt. `SPI-2`)* | `{commands, exclude_subcommands, consultative_bypass, label_prefix}` | Règles déclaratives lues par `gravity-metrics` |
 
 ## Serveur MCP stdio & UI SEP-1865
 
@@ -42,6 +43,6 @@ Validé par `../gravity/plugin/core/registry.py::validate_module_contract` lors 
 - **UI HTML5 pure DOM :** `../gravity/plugin/mcp/widget_html.py::render_dashboard_html` (`< 150` KiB, zéro `innerHTML`, zéro URL HTTP externe, 4 onglets cœur + onglets OCP modules).
 
 ## Routage SPI des providers (`DEC-ARCH-01` M4)
-- **État cible M4 (`TASK-CORE-01`) :** `dashboard/providers/spi.py` résout les modules depuis `core/modules.json` et appelle `<plugin_dir>/scripts/dashboard_provider.py` (`shell=False`, timeout `15s`) pour les domaines compagnons (`architect`, `workflow`, `metrics`), ou `generic_provider.py` en repli statique.
+- **État livré M4 (`TASK-CORE-01`) :** `dashboard/providers/spi.py` résout les modules depuis `core/modules.json` et appelle `<plugin_dir>/scripts/dashboard_provider.py` (`shell=False`, timeout `15s`) pour les domaines compagnons (`architect`, `workflow`, `metrics`), ou `generic_provider.py` en repli statique.
 - **Actions Metrics (`gravity_metrics_action`) :** validation regex stricte de `target` puis appel `cli.py --json` (`shell=False`, timeout `20s`).
 - **Confinement audits (`gravity_read_audit`) :** lecture strictement confinée à `<atelier>/audits/agents/` (zéro symlink/jonction, zéro accès à `audits/code/`).

@@ -27,8 +27,8 @@ Vue système des 4 plugins 100 % stdlib Python 3.10+ et de l'atelier privé `gra
 
 | Dépôt | Rôle principal | Version `main` | Interface / Socle |
 |---|---|---|---|
-| `../gravity` | Socle `$GRAVITY_HOME`, registre, MCP App, SSOT `gravity_shared/` | `0.3.0` | `/gravity`, `gravity_dashboard`, `sync_shared.py` |
-| `../gravity-architect` | Suivi multi-dépôts Hot/Cold, delta, veille, DAG vagues | `0.5.1` | `/gravity-architect`, `waves.py`, `atelier_status.py` |
+| `../gravity` | Socle `$GRAVITY_HOME`, registre, MCP App `SPI-1`, SSOT `gravity_shared/` | `0.3.0` | `/gravity`, `gravity_dashboard`, `sync_shared.py` |
+| `../gravity-architect` | Suivi multi-dépôts Hot/Cold, delta, veille, DAG vagues | `0.5.1` | `/gravity-architect`, `waves.py`, `atelier_status.py`, `SPI-1` |
 | `../gravity-workflow` | Garde-fous `PreToolUse`, profil `evo`, worktrees Swarm | `0.4.0` | `/gravity-workflow`, `/caveman`, hooks |
 | `../gravity-metrics` | Parsing transcripts, arbre agents, coûts USD, signaux `SPI-3` | `0.5.1` | `/gravity-metrics`, `scripts/cli.py` |
 | `gravity-workshop` | Atelier privé RO (`specs/`, `tasks/`, `tracking/`, `docs/`) | N/A | Piloté par `gravity-architect` |
@@ -49,7 +49,7 @@ flowchart LR
 ```
 
 ## Frontières architecturales
-- **SSOT partagé (`SPI-4`) :** `gravity/shared/gravity_shared/` (`atomic_io`, `file_lock`, `path_safety`, `hook_runtime`, `installer_core`, `validator_core`, `transcript_reader`, `signal_bus`) est projeté en lecture seule vers `*/plugin/_shared/` + `.shared_manifest.json` (SHA-256). Zéro édition manuelle dans `plugin/_shared/`.
+- **SSOT partagé (`SPI-4`) :** `gravity/shared/gravity_shared/` (`atomic_io`, `file_lock`, `path_safety`, `hook_runtime`, `installer_core`, `validator_core`, `transcript_reader`, `signal_bus`) est projeté en lecture seule vers `*/plugin/_shared/` + `*/plugin/.shared_manifest.json` (SHA-256, actif M3/M4 sur `gravity` & `architect`). Zéro édition manuelle dans `plugin/_shared/`.
 - **Atelier vs Produits :** aucune spec transverse ni feuille de route écosystème dans les 4 dépôts produits ; toute conception vit dans `gravity-workshop` (`public_mode: false`).
 - **Zéro fichier workspace cible :** les 4 plugins stockent leur état sous `$GRAVITY_HOME/<subdir>/` (`core`, `architect`, `workflow`, `metrics`, `signals`).
 - **Zéro dépendance externe :** `plugin/`, `shared/`, `install.py` et `tests/` sont strictement en bibliothèque standard Python 3.10+ (Linux et Windows).

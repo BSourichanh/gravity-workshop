@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-4`, `AC-5`
 - **Projets impactés :** `gravity-architect`
-- **Tasks :** [`2026-11-26-w7-architect-install-validate-and-hook.md`](../tasks/2026-11-26-w7-architect-install-validate-and-hook.md), [`2026-11-26-w8-architect-core-wip-and-locks.md`](../tasks/2026-11-26-w8-architect-core-wip-and-locks.md), [`2026-11-26-w9-architect-spi-dashboard-and-module.md`](../tasks/2026-11-26-w9-architect-spi-dashboard-and-module.md)
+- **Tasks :** [`2026-11-26-w7-architect-install-validate-and-hook.md`](../tasks/archive/2026-11-26-w7-architect-install-validate-and-hook.md), [`2026-11-26-w8-architect-core-wip-and-locks.md`](../tasks/archive/2026-11-26-w8-architect-core-wip-and-locks.md), [`2026-11-26-w9-architect-spi-dashboard-and-module.md`](../tasks/archive/2026-11-26-w9-architect-spi-dashboard-and-module.md)
 
 ---
 
@@ -41,6 +41,6 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-ARCH-02` | `7` | `gravity-architect` | [`2026-11-26-w7-architect-install-validate-and-hook.md`](../tasks/2026-11-26-w7-architect-install-validate-and-hook.md) | Slimmer `install.py` & `validate.py` sur `_shared`, `pre_invocation_architect.py`, `hooks.json`, `plugin.json`, docs EN |
-| `TASK-ARCH-03a` | `8` | `gravity-architect` | [`2026-11-26-w8-architect-core-wip-and-locks.md`](../tasks/2026-11-26-w8-architect-core-wip-and-locks.md) | `wave_name`, portage WIP `ed9e78e` (`CHANGELOG.md`, retrait `archives/`), verrous/I/O `_shared` |
-| `TASK-ARCH-03b` | `9` | `gravity-architect` | [`2026-11-26-w9-architect-spi-dashboard-and-module.md`](../tasks/2026-11-26-w9-architect-spi-dashboard-and-module.md) | Créer `dashboard_provider.py` (`SPI-1`) & déclarer `SPI-1`/`SPI-2` dans `config/module.json` |
+| `TASK-ARCH-02` | `7` *(done)* | `gravity-architect` | [`2026-11-26-w7-architect-install-validate-and-hook.md`](../tasks/archive/2026-11-26-w7-architect-install-validate-and-hook.md) | Slimmer `install.py` & `validate.py` sur `_shared`, `pre_invocation_architect.py`, `hooks.json`, `plugin.json`, docs EN |
+| `TASK-ARCH-03a` | `8` *(done)* | `gravity-architect` | [`2026-11-26-w8-architect-core-wip-and-locks.md`](../tasks/archive/2026-11-26-w8-architect-core-wip-and-locks.md) | `wave_name`, portage WIP `ed9e78e` (`CHANGELOG.md`, retrait `archives/`), verrous/I/O `_shared` |
+| `TASK-ARCH-03b` | `9` *(done)* | `gravity-architect` | [`2026-11-26-w9-architect-spi-dashboard-and-module.md`](../tasks/archive/2026-11-26-w9-architect-spi-dashboard-and-module.md) | Créer `dashboard_provider.py` (`SPI-1`) & déclarer `SPI-1`/`SPI-2` dans `config/module.json` |

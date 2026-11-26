@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-ARCH-01`
 - **Spec source :** `specs/2026-11-26-spec-arch-01-architect-refonte-and-spi.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `7`
 - **Nom de vague :** `M4 Architect — Installer, Validator & Hook`
 - **Dépôt cible :** `gravity-architect` (../gravity-architect)
@@ -43,9 +43,9 @@ Remplacer `gravity-architect/install.py` (`562` L `[main]` / `726` L `[dev]`) pa
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `install.py ~70` L, `validate.py < 300` L, posture RO stricte.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `validate.py --strict` et `agy plugin validate ./plugin --strict` verts ; `pre_invocation_architect.py` émet `terminate` 0-token sur `/gravity-architect` nu.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `validate.py --strict` et `agy plugin validate ./plugin --strict` verts ; `pre_invocation_architect.py` émet `terminate` 0-token sur `/gravity-architect` nu.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_init_and_install.py tests/test_hooks_and_status.py
   python3 plugin/scripts/validate.py --strict

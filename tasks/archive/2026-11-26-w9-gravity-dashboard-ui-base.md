@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-CORE-01`
 - **Spec source :** `specs/2026-11-26-spec-core-01-dashboard-spi-and-ui.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `9`
 - **Nom de vague :** `M4 Gravity — Dashboard UI Base`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -43,10 +43,10 @@ Mettre à jour la base UI HTML5 pure-DOM (`mcp/widget_html.py`, `mcp/ui/styles.p
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, bundle HTML `< 150` KiB, `0` `innerHTML`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `views_js.py` et `app_js.py` `< 600` L chacun ; `architect_provider.py` supprimé.
-- [ ] `0` `innerHTML`, `0` `"0/8"`, `0` `gravity-studio`/`gravity-bridge` dans l'UI.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `views_js.py` et `app_js.py` `< 600` L chacun ; `architect_provider.py` supprimé.
+- [x] `0` `innerHTML`, `0` `"0/8"`, `0` `gravity-studio`/`gravity-bridge` dans l'UI.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_mcp_server.py
   ```

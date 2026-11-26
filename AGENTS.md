@@ -7,7 +7,7 @@
 - **Cycle 4 phases :** **Conception** (`research` RO + `/grill-me` -> `SPEC-*` `validated`) → **Planification** (`TASK-*` + `Spec source` + `waves.py --check-waves` + **1** checkpoint `Porte 6`) → **Production** (`<= 5` code, ancres `::`/`~L`, `CHANGELOG.md` en worktree, commit `[TASK-*]`) → **Validation** (*fail-closed* : `sync_shared.py --check`, `audit_ecosystem.py --verify-parallel --strict --check-installed`, archivage, réinstall finale seule). Release `main`/tag sur accord humain (`Porte 6`).
 
 ## Invariants & Budgets 3 Couches
-- **Socle `DEC-ARCH-01` (C2) :** 5 dépôts conservés + SSOT stdlib Python 3.10+ `../gravity/shared/gravity_shared/` projeté en RO vers `*/plugin/_shared/` (SHA-256) + `SPI-1..4`.
+- **Socle `DEC-ARCH-01` (C2) :** 5 dépôts conservés + SSOT stdlib Python 3.10+ `../gravity/shared/gravity_shared/` projeté en RO vers `*/plugin/_shared/` + `plugin/.shared_manifest.json` (SHA-256) + `SPI-1..4`.
 - **Budgets UTF-8 :** `AGENTS.md <= 2 500` o, `ECOSYSTEM.md <= 6 000` o, `tracking/projects/*.md <= 3 500` o, `IMPACT.md <= 6 000` o, Warm `docs/**/*.md <= 4 000` o (hors `docs/conception/`).
 - **Hygiène :** chemins relatifs (`../<projet>`), UTF-8 sans BOM, LF, `tracking/snapshots/` gitignoré.
 

@@ -27,7 +27,7 @@
 ### B. Modèles Gemini 4, Orchestrator, Contexte & Observabilité (`App v2.34.0..v2.35.0`, `CLI v1.5.8..v1.5.16`, `SDK v0.1.24`)
 - **Gemini 4 Neon**, **Orchestrator (Neon)**, **Gemini 4 Carbon** (`ThinkingLevel.EXTRA_HIGH` → `xhigh`) et plugin officiel `gemini-api v2.8.0` ; streaming thinking live, contrôles modèle Orchestrator (`CLI v1.5.14`), seuils d'auto-compaction & Remote Control (`CLI v1.5.15`).
 - **`CLI v1.5.16` :** checklist d'étapes live (`update_steps`, `N/M steps`), minuteurs séparés `Thinking` vs outil (`Thought for` comptant uniquement le temps de réflexion) et rafraîchissement périodique du quota sur tours `>1 min` (`/usage`, `/quota`, `statusLine`).
-- `LEVEL_PRESETS` (`gravity-workflow`) et `pricing_catalog.json` (`gravity-metrics`, incluant `orchestrator-neon*` et `flash-agy*` sur `dev`) couvrent ces variantes ; `gemini-4-carbon*` reste à suivre.
+- `LEVEL_PRESETS` (`gravity-workflow`) et `pricing_catalog.json` (`gravity-metrics`, incluant `orchestrator-neon*` et `flash-agy*` sur `archive/pre-refonte-dev`, portage M5) couvrent ces variantes ; `gemini-4-carbon*` reste à suivre.
 
 ### C. API Conversations, Workflows, `/swarm` & Sandbox (`App v2.32.0..v2.35.0`, `CLI v1.5.6..v1.5.16`)
 - **`App v2.35.0` :** Conversation Management API & skill `conversations` (historique illimité), recherche `Cmd/Ctrl+F` dans artefacts HTML, pagination rapide du Swarm board et regroupement des appels `subagent`/`Worked for` ; `run_workflow` Python embarqué, `/btw` lecture seule et blocage sandbox (`~/.config`, `AppData\Roaming`, `~/.git-credentials`).

@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-2`
 - **Projets impactés :** `gravity-architect` | `gravity-workshop`
-- **Tasks :** [`2026-11-26-w6-architect-anti-drift-waves-guardrails.md`](../tasks/2026-11-26-w6-architect-anti-drift-waves-guardrails.md)
+- **Tasks :** [`2026-11-26-w6-architect-anti-drift-waves-guardrails.md`](../tasks/archive/2026-11-26-w6-architect-anti-drift-waves-guardrails.md)
 
 ---
 
@@ -41,4 +41,4 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-ARCH-01` | `6` | `gravity-architect` | [`2026-11-26-w6-architect-anti-drift-waves-guardrails.md`](../tasks/2026-11-26-w6-architect-anti-drift-waves-guardrails.md) | Portage & durcissement `io_utils.py`, `waves.py` (`Spec source == validated`), `atelier_status.py` (`AUD-05-09`), `delta.py` + parité templates |
+| `TASK-ARCH-01` | `6` *(done)* | `gravity-architect` | [`2026-11-26-w6-architect-anti-drift-waves-guardrails.md`](../tasks/archive/2026-11-26-w6-architect-anti-drift-waves-guardrails.md) | Portage & durcissement `io_utils.py`, `waves.py` (`Spec source == validated`), `atelier_status.py` (`AUD-05-09`), `delta.py` + parité templates |

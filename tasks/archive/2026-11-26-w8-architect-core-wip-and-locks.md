@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-ARCH-01`
 - **Spec source :** `specs/2026-11-26-spec-arch-01-architect-refonte-and-spi.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `8`
 - **Nom de vague :** `M4 Architect — Core WIP & Shared I/O`
 - **Dépôt cible :** `gravity-architect` (../gravity-architect)
@@ -43,9 +43,9 @@ Porter sélectivement les améliorations de `archive/pre-refonte-wip` (`ed9e78e`
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 650` L par module, posture RO stricte sur dépôts suivis.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `wave_plan_v1` inclut `wave_name` ; `init_workspace` & `sync_tracking` utilisent `_shared.atomic_io` / `_shared.file_lock` ; `archives-readme.md` retiré.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `wave_plan_v1` inclut `wave_name` ; `init_workspace` & `sync_tracking` utilisent `_shared.atomic_io` / `_shared.file_lock` ; `archives-readme.md` retiré.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest discover -s tests -p "test_*.py"
   ```

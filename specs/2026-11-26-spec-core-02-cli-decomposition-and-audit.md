@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-4`, `AC-5`, `AC-6`
 - **Projets impactés :** `gravity`
-- **Tasks :** [`2026-11-26-w11-gravity-cli-doctor-overview-hook.md`](../tasks/2026-11-26-w11-gravity-cli-doctor-overview-hook.md), [`2026-11-26-w12-gravity-bundle-and-updater.md`](../tasks/2026-11-26-w12-gravity-bundle-and-updater.md), [`2026-11-26-w13-gravity-install-validate-and-manifest.md`](../tasks/2026-11-26-w13-gravity-install-validate-and-manifest.md), [`2026-11-26-w14-gravity-audit-ecosystem-and-install.md`](../tasks/2026-11-26-w14-gravity-audit-ecosystem-and-install.md)
+- **Tasks :** [`2026-11-26-w11-gravity-cli-doctor-overview-hook.md`](../tasks/archive/2026-11-26-w11-gravity-cli-doctor-overview-hook.md), [`2026-11-26-w12-gravity-bundle-and-updater.md`](../tasks/archive/2026-11-26-w12-gravity-bundle-and-updater.md), [`2026-11-26-w13-gravity-install-validate-and-manifest.md`](../tasks/archive/2026-11-26-w13-gravity-install-validate-and-manifest.md), [`2026-11-26-w14-gravity-audit-ecosystem-and-install.md`](../tasks/archive/2026-11-26-w14-gravity-audit-ecosystem-and-install.md)
 
 ---
 
@@ -43,7 +43,7 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-CORE-03a` | `11` | `gravity` | [`2026-11-26-w11-gravity-cli-doctor-overview-hook.md`](../tasks/2026-11-26-w11-gravity-cli-doctor-overview-hook.md) | Scinder `init_env.py` (`doctor.py`, `overview.py`), `registry.py` (`SPI-1/2`), `pre_invocation_gravity.py` |
-| `TASK-CORE-03b` | `12` | `gravity` | [`2026-11-26-w12-gravity-bundle-and-updater.md`](../tasks/2026-11-26-w12-gravity-bundle-and-updater.md) | Porter et durcir `core/bundle.py` (`EC-4`) et `core/updater.py` sur `_shared` |
-| `TASK-CORE-04` | `13` | `gravity` | [`2026-11-26-w13-gravity-install-validate-and-manifest.md`](../tasks/2026-11-26-w13-gravity-install-validate-and-manifest.md) | Slimmer `install.py` (`~70` L) & `validate.py` (`< 350` L) sur `_shared`, `module.json`, `hooks.json`, retrait `workflow_provider.py` |
-| `TASK-CORE-05` | `14` | `gravity` | [`2026-11-26-w14-gravity-audit-ecosystem-and-install.md`](../tasks/2026-11-26-w14-gravity-audit-ecosystem-and-install.md) | Rééquilibrer `audit_ecosystem.py` + `audit_checks.py` (`_shared` AST, `check_shared_sync`, `SPI-1..3`, `AUD-05-09`) & `ecosystem_install.py` |
+| `TASK-CORE-03a` | `11` *(done)* | `gravity` | [`2026-11-26-w11-gravity-cli-doctor-overview-hook.md`](../tasks/archive/2026-11-26-w11-gravity-cli-doctor-overview-hook.md) | Scinder `init_env.py` (`doctor.py`, `overview.py`), `registry.py` (`SPI-1/2`), `pre_invocation_gravity.py` |
+| `TASK-CORE-03b` | `12` *(done)* | `gravity` | [`2026-11-26-w12-gravity-bundle-and-updater.md`](../tasks/archive/2026-11-26-w12-gravity-bundle-and-updater.md) | Porter et durcir `core/bundle.py` (`EC-4`) et `core/updater.py` sur `_shared` |
+| `TASK-CORE-04` | `13` *(done)* | `gravity` | [`2026-11-26-w13-gravity-install-validate-and-manifest.md`](../tasks/archive/2026-11-26-w13-gravity-install-validate-and-manifest.md) | Slimmer `install.py` (`~70` L) & `validate.py` (`< 350` L) sur `_shared`, `module.json`, `hooks.json`, retrait `workflow_provider.py` |
+| `TASK-CORE-05` | `14` *(done)* | `gravity` | [`2026-11-26-w14-gravity-audit-ecosystem-and-install.md`](../tasks/archive/2026-11-26-w14-gravity-audit-ecosystem-and-install.md) | Rééquilibrer `audit_ecosystem.py` + `audit_checks.py` (`_shared` AST, `check_shared_sync`, `SPI-1..3`, `AUD-05-09`) & `ecosystem_install.py` |

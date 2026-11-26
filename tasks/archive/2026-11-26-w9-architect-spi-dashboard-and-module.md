@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-ARCH-01`
 - **Spec source :** `specs/2026-11-26-spec-arch-01-architect-refonte-and-spi.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `9`
 - **Nom de vague :** `M4 Architect — SPI Dashboard & Module Contract`
 - **Dépôt cible :** `gravity-architect` (../gravity-architect)
@@ -37,10 +37,10 @@ Créer `plugin/scripts/dashboard_provider.py` (`< 550` L) implémentant le contr
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 550` L, `validate.py --strict` vert (`dashboard_provider` autorisé dans `_shared.validator_core`).
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `dashboard_provider.py --view architect --json` retourne le payload conforme `SPI-1` et gère `since_signature`.
-- [ ] `validate.py --strict` et `agy plugin validate ./plugin --strict` verts.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `dashboard_provider.py --view architect --json` retourne le payload conforme `SPI-1` et gère `since_signature`.
+- [x] `validate.py --strict` et `agy plugin validate ./plugin --strict` verts.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest discover -s tests -p "test_*.py"
   python3 plugin/scripts/validate.py --strict

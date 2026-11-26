@@ -26,11 +26,11 @@ Inventaire des hooks Antigravity des 4 plugins et socle `_shared.hook_runtime`.
 
 | Plugin | Événement | Script (`plugin/hooks/`) | Timeout | Effet / Contrat |
 |---|---|---|---|---|
-| `gravity` | `PreInvocation` | `pre_invocation_gravity.py` *(porté M4)* | 10 s | `/gravity` nu → markdown overview 0-token + `terminate` |
-| `gravity-architect` | `PreInvocation` | `pre_invocation_architect.py` *(porté M4)* | 10 s | `/gravity-architect` nu → statut atelier 0-token + `terminate` |
-| `gravity-metrics` | `SessionStart` | `session_start_metrics.py` | 5 s | Enregistre `session_meta.json` (ignore worktrees) |
+| `gravity` | `PreInvocation` | `pre_invocation_gravity.py` *(M4)* | 10 s | `/gravity` nu → markdown overview 0-token + `terminate` |
+| `gravity-architect` | `PreInvocation` | `pre_invocation_architect.py` *(M4)* | 10 s | `/gravity-architect` nu → statut atelier 0-token + `terminate` |
+| `gravity-metrics` | `SessionStart` *(off)* | `session_start_metrics.py` | 5 s | Entrée dédiée `"enabled": false` ; script `session_meta.json` préservé |
 | `gravity-metrics` | `PreInvocation` | `pre_invocation_metrics.py` | 15 s | `/gravity-metrics` + auto-capture via `SPI-2` (`capture_policy`) |
-| `gravity-workflow` | `SessionStart` | `session_start_caveman.py` | 10 s | Injecte Caveman (`off`/`lite`/`full`/`ultra`/`auto`) |
+| `gravity-workflow` | `SessionStart` *(off)* | `session_start_caveman.py` | 10 s | `harness-session-caveman` `"enabled": false` ; script & `/caveman` préservés |
 | `gravity-workflow` | `PreToolUse` | `pre_tool_guard.py` | 10 s | Garde-fou fail-closed (`allow`/`force_ask`/`deny`) sur 17 outils |
 | `gravity-workflow` | `PostToolUse` | `post_tool_format.py` | 10 s | Formate via `ruff`/`black`/`prettier` (hors `.agents/`) |
 | `gravity-workflow` | `Stop` | `stop_session_logger.py` | 10 s | Écrit `runs.jsonl` + suggestion consultative `evo` |
@@ -42,6 +42,6 @@ Inventaire des hooks Antigravity des 4 plugins et socle `_shared.hook_runtime`.
 
 ## Contrats transverses (`DEC-ARCH-01` & `SPI-2`)
 - **Socle `_shared.hook_runtime` (M3) :** lecture bornée stdin avec timeout threadé et émission JSON uniforme sur les 4 plugins.
-- **Portabilité `"python3"` (`C12`) :** conserver `"python3"` dans les `hooks.json` source (`_shared.installer_core` adapte sous Windows sur la copie installée).
+- **Portabilité & état (`C12`) :** `"python3"` conservé dans les `hooks.json` sources (réécrit Windows à l'install) ; `SessionStart` désactivés (`"enabled": false`), `PreInvocation`/`PreToolUse`/`PostToolUse`/`Stop` actifs.
 - **Découplage `PreInvocation` (`SPI-2`, M5) :** `pre_invocation_metrics.py` lit `capture_policy` dans `$GRAVITY_HOME/core/modules.json` (zéro regex `/gravity-architect` codée en dur).
 - **Mono-workspace (`Porte 3`) :** ouvrir `gravity-workshop` seul en pilotage et neutraliser si besoin via `agy plugin disable <nom>` pour éviter la collision multi-root dans `defaultRulesBudget` (`20k`).

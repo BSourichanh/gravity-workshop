@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-CORE-01`
 - **Spec source :** `specs/2026-11-26-spec-core-01-dashboard-spi-and-ui.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `10`
 - **Nom de vague :** `M4 Gravity — Dashboard UI Views`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -43,9 +43,9 @@ Porter et adapter les sous-modules UI modulaires de `dev` (`mcp/ui/__init__.py`,
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 800` L cible, `0` `innerHTML`, `< 150` KiB total HTML.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `metrics_provider.py` supprimé ; tous les modules UI pure-DOM testés et `< 150` KiB cumulés.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `metrics_provider.py` supprimé ; tous les modules UI pure-DOM testés et `< 150` KiB cumulés.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_ui_live_and_charts.py tests/test_mcp_server.py
   ```

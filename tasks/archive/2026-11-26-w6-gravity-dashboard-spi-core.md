@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-CORE-01`
 - **Spec source :** `specs/2026-11-26-spec-core-01-dashboard-spi-and-ui.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `6`
 - **Nom de vague :** `M4 Gravity — Dashboard SPI Core`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -43,10 +43,10 @@ Créer le dispatcher `SPI-1` (`plugin/dashboard/providers/spi.py`) exécutant le
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 600` L par module, plafond réponse `450 000` B, fast-path `unchanged: true`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `spi.py` exécute uniquement des chemins résolus sous `plugin_dir` sans `shell=True`, avec timeout `15s`.
-- [ ] Plus aucun `"0/8"`, `open_sqlite_ro` ni `get_bridge_state` dans `dashboard/__init__.py`, `dashboard/api.py` et `providers/__init__.py`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `spi.py` exécute uniquement des chemins résolus sous `plugin_dir` sans `shell=True`, avec timeout `15s`.
+- [x] Plus aucun `"0/8"`, `open_sqlite_ro` ni `get_bridge_state` dans `dashboard/__init__.py`, `dashboard/api.py` et `providers/__init__.py`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_dashboard_spi.py tests/test_dashboard_providers.py
   ```

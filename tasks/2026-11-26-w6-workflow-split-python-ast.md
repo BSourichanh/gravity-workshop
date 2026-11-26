@@ -9,7 +9,7 @@
 - **Nom de vague :** `M5 Workflow — Split Python AST`
 - **Dépôt cible :** `gravity-workflow` (../gravity-workflow)
 - **Branche attendue :** `refonte/socle`
-- **Dépendances :** `2026-11-26-w5-gravity-shared-signal-bus-and-spi`
+- **Dépendances :** `aucune` *(M3 `2026-11-26-w5-gravity-shared-signal-bus-and-spi` archivée `done`)*
 - **Profil workflow :** `deep`
 
 ---

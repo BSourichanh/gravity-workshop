@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-CORE-02`
 - **Spec source :** `specs/2026-11-26-spec-core-02-cli-decomposition-and-audit.md`
 - **Acceptance Criteria Covered :** `AC-5`, `AC-6`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `14`
 - **Nom de vague :** `M4 Gravity — Ecosystem Audit & Install`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -40,10 +40,10 @@ Porter `scripts/audit_checks.py` (`599` L `[dev]`) et rééquilibrer `scripts/au
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 750` L par script, support `--verify-parallel`, `--strict`, `--check-installed`, `--json`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `audit_ecosystem.py` et `audit_checks.py` chacun `< 750` L.
-- [ ] Tests unitaires couvrant délégation AST `_shared/`, échec sur divergence SHA-256 et détection `gravity-studio`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `audit_ecosystem.py` et `audit_checks.py` chacun `< 750` L.
+- [x] Tests unitaires couvrant délégation AST `_shared/`, échec sur divergence SHA-256 et détection `gravity-studio`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_audit_ecosystem.py tests/test_ecosystem_install.py
   ```

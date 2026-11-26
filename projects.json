@@ -80,7 +80,7 @@
         "agy plugin validate ./plugin --strict",
         "python -m unittest discover -s tests -p \"test_*.py\""
       ],
-      "shared_sync_note": "scripts/sync_shared.py --check activated in M3 (TASK-SHARED-03)",
+      "shared_sync_note": "scripts/sync_shared.py --check active on gravity & gravity-architect (M3/M4)",
       "role": "Plugin Core, SSOT gravity_shared/ (SPI-4), registre modules ($GRAVITY_HOME) et MCP App unifiée (SPI-1)"
     },
     {
@@ -97,6 +97,8 @@
       "refonte_branch": "refonte/socle",
       "runtime_ignore_paths": [".agents/", ".agents"],
       "verify_commands": [
+        "python3 ../gravity/scripts/sync_shared.py --check --repos gravity-architect",
+        "python3 plugin/core/waves.py --check-waves --workspace ../gravity-workshop",
         "python plugin/scripts/validate.py --strict",
         "agy plugin validate ./plugin --strict",
         "python -m unittest discover -s tests -p \"test_*.py\""

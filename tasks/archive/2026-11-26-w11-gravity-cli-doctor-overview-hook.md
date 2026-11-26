@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-CORE-02`
 - **Spec source :** `specs/2026-11-26-spec-core-02-cli-decomposition-and-audit.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done`
 - **Vague :** `11`
 - **Nom de vague :** `M4 Gravity — CLI & Registry SPI`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -43,10 +43,10 @@ Décomposer `plugin/scripts/init_env.py` (`864` L `[main]` / `1 420` L `[dev]`) 
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 550` L par fichier, 0 écriture sur `--status`/`--check`/`--guide`/`--migration-plan`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `init_env.py < 500` L, `doctor.py < 550` L, `overview.py < 400` L, `pre_invocation_gravity.py < 120` L.
-- [ ] `modules.json` contient `dashboard` et `capture_policy` si déclarés par les compagnons.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `init_env.py < 500` L, `doctor.py < 550` L, `overview.py < 400` L, `pre_invocation_gravity.py < 120` L.
+- [x] `modules.json` contient `dashboard` et `capture_policy` si déclarés par les compagnons.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_init_env.py tests/test_migration_plan.py tests/test_registry.py tests/test_hooks.py
   ```

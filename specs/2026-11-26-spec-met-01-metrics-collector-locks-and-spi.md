@@ -15,7 +15,7 @@
 - **Résultat mesurable :**
   1. `collector.py` scindé en `5` modules `< 750` L (`prompt_classifier.py`, `transcript_index.py` via `_shared.transcript_reader`, `agent_tree.py`, `milestone_analyzer.py`, `collector.py` façade).
   2. `history.py`, `lifecycle.py` et `store.py` adoptent `_shared.atomic_io` + `_shared.file_lock` (fail-closed `TimeoutError` sous Windows/Linux) + émission `signal_v1` (`SPI-3`) + portage `technical_signals.py` & `pricing_catalog.json` (`dev`).
-  3. `pre_invocation_metrics.py` lit `capture_policy` (`SPI-2`) depuis `core/modules.json` sans aucune regex `/gravity-architect` codée en dur ; `session_start_metrics.py` utilise `_shared.hook_runtime` ; `dashboard_provider.py` (`SPI-1` `< 550` L) et `audits_reader.py` (RO `audits/agents/` uniquement) actifs ; `config/module.json` (`ui.mode: "none"`, `SPI-1`/`SPI-3`).
+  3. `pre_invocation_metrics.py` lit `capture_policy` (`SPI-2`) depuis `core/modules.json` sans aucune regex `/gravity-architect` codée en dur ; `session_start_metrics.py` utilise `_shared.hook_runtime` et est séparé dans une entrée `SessionStart` dédiée (`gravity-metrics-session`) avec `"enabled": false` dans `plugin/hooks.json` (directive `2026-11-26T12:08:26Z`), en conservant `PreInvocation` actif ; `dashboard_provider.py` (`SPI-1` `< 550` L) et `audits_reader.py` (RO `audits/agents/` uniquement) actifs ; `config/module.json` (`ui.mode: "none"`, `SPI-1`/`SPI-3`).
   4. `install.py` (`~70` L) & `validate.py` (`< 300` L) sur `_shared` ; `cli.py` sans `--bridge-db` ; `workspace_resolver.py` porté (conservant uniquement le classement historique `*-studio` documenté) ; suppression complète des `8` fichiers `plugin/mcp/*`, `plugin/mcp_config.json`, `plugin/metrics/bridge_links.py` et du module dupliqué `plugin/hooks/hook_runtime.py` (`147` L).
 
 ## 2. Capacités existantes vérifiées
@@ -32,7 +32,7 @@
 ## 4. Architecture retenue
 - `TASK-MET-01a` (`W6`) : split `collector.py` (5 modules `< 750` L).
 - `TASK-MET-01b` (`W7`) : `history.py`, `lifecycle.py`, `store.py` (`_shared.atomic_io`/`file_lock`/`signal_bus`), `technical_signals.py`, `pricing_catalog.json`.
-- `TASK-MET-02` (`W8`) : `pre_invocation_metrics.py` (`SPI-2`), `session_start_metrics.py`, `dashboard_provider.py` (`SPI-1`), `audits_reader.py` (sans `bridge_links`), `config/module.json`.
+- `TASK-MET-02` (`W8`) : `pre_invocation_metrics.py` (`SPI-2`), `session_start_metrics.py`, `plugin/hooks.json` (`SessionStart` dédié `"enabled": false`, `PreInvocation` actif), `dashboard_provider.py` (`SPI-1`), `audits_reader.py` (sans `bridge_links`), `config/module.json`.
 - `TASK-MET-03a` (`W9`) : `install.py` (`~70` L), `validate.py` (`< 300` L), `cli.py` (sans `--bridge-db`), `workspace_resolver.py`, `metrics/__init__.py` (retrait `bridge_links`).
 - `TASK-MET-03b` (`W10`) : suppression `plugin/mcp/{__init__,server,widget_html,ui/__init__,ui/app_js}.py`.
 - `TASK-MET-03c` (`W11`) : suppression `plugin/mcp/ui/{charts,markdown_view,styles}.py`, `plugin/mcp_config.json`, `plugin/metrics/bridge_links.py`.
@@ -41,6 +41,7 @@
 ## 5. Impacts & Invariants vérifiés
 - Contrôle effectué contre [`tracking/projects/gravity-metrics.md`](../tracking/projects/gravity-metrics.md) et [`docs/conception/00-INDEX.md`](../docs/conception/00-INDEX.md).
 - Isolation RO stricte `audits/agents/` (`audits_reader.py` rejette `audits/code/`, symlinks et jonctions).
+- Directive `2026-11-26T12:08:26Z` : entrée `SessionStart` séparée avec `"enabled": false` dans `plugin/hooks.json`, `PreInvocation` actif.
 
 ## 6. Découpage en tasks (vagues)
 
@@ -48,7 +49,7 @@
 |---|---|---|---|---|
 | `TASK-MET-01a` | `6` | `gravity-metrics` | [`2026-11-26-w6-metrics-split-collector.md`](../tasks/2026-11-26-w6-metrics-split-collector.md) | Scinder `collector.py` en 5 modules `< 750` L sur `_shared.transcript_reader` |
 | `TASK-MET-01b` | `7` | `gravity-metrics` | [`2026-11-26-w7-metrics-locks-atomic-and-signals.md`](../tasks/2026-11-26-w7-metrics-locks-atomic-and-signals.md) | Corriger `history.py`/`lifecycle.py`/`store.py` (`_shared.atomic_io`/`file_lock`/`signal_bus`), `technical_signals.py`, `pricing_catalog.json` |
-| `TASK-MET-02` | `8` | `gravity-metrics` | [`2026-11-26-w8-metrics-hooks-spi-and-audits.md`](../tasks/2026-11-26-w8-metrics-hooks-spi-and-audits.md) | `pre_invocation_metrics.py` (`SPI-2`), `session_start_metrics.py`, `dashboard_provider.py` (`SPI-1`), `audits_reader.py`, `module.json` |
+| `TASK-MET-02` | `8` | `gravity-metrics` | [`2026-11-26-w8-metrics-hooks-spi-and-audits.md`](../tasks/2026-11-26-w8-metrics-hooks-spi-and-audits.md) | `pre_invocation_metrics.py` (`SPI-2`), `session_start_metrics.py` (`SessionStart` `"enabled": false` / `PreInvocation` actif), `dashboard_provider.py` (`SPI-1`), `audits_reader.py`, `module.json` |
 | `TASK-MET-03a` | `9` | `gravity-metrics` | [`2026-11-26-w9-metrics-install-validate-cli-resolver.md`](../tasks/2026-11-26-w9-metrics-install-validate-cli-resolver.md) | `install.py` (`~70` L), `validate.py` (`< 300` L), `cli.py`, `workspace_resolver.py`, `metrics/__init__.py` |
 | `TASK-MET-03b` | `10` | `gravity-metrics` | [`2026-11-26-w10-metrics-retire-legacy-mcp-core.md`](../tasks/2026-11-26-w10-metrics-retire-legacy-mcp-core.md) | Retirer `plugin/mcp/{__init__,server,widget_html,ui/__init__,ui/app_js}.py` |
 | `TASK-MET-03c` | `11` | `gravity-metrics` | [`2026-11-26-w11-metrics-retire-legacy-ui-and-bridge.md`](../tasks/2026-11-26-w11-metrics-retire-legacy-ui-and-bridge.md) | Retirer `plugin/mcp/ui/{charts,markdown_view,styles}.py`, `plugin/mcp_config.json`, `plugin/metrics/bridge_links.py` |

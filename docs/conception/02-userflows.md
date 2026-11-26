@@ -132,9 +132,9 @@ Chaque parcours précise explicitement : **acteurs**, **préconditions**, **déc
 
 ## Famille 4 — Exécution mono-dépôt (`gravity-workflow`)
 
-- **Acteurs :** Développeur / Agent dans un dépôt unique, hooks Antigravity (`SessionStart`, `PreToolUse`, `PostToolUse`, `Stop`), `profile_engine.py`, `evo_engine.py`, `caveman_protocol.py`, `review_pipeline.py`, `/swarm`, `evals/run_suite.py`.
+- **Acteurs :** Développeur / Agent dans un dépôt unique, hooks Antigravity (`PreToolUse`, `PostToolUse`, `Stop` actifs ; `SessionStart` `"enabled": false`), `profile_engine.py`, `evo_engine.py`, `caveman_protocol.py`, `review_pipeline.py`, `/swarm`, `evals/run_suite.py`.
 - **Étapes :**
-  1. **`SessionStart` (`session_start_caveman.py`) :** résout le workspace, charge `$GRAVITY_HOME/workflow/workspaces/<slug>/profile.json` (crée par défaut `standard`, `caveman: lite`, `execution_engine: swarm`), et injecte la directive Caveman (`0` étape si `off`). L'auto-clarté (prose complète) reste impérative sur refus `PreToolUse`, confirmations irréversibles et `/grill-me`/`ask_question`.
+  1. **`SessionStart` (`session_start_caveman.py`, désactivé `"enabled": false` dans `plugin/hooks.json`) :** *(script et skill `/caveman` conservés, sans injection automatique au démarrage)* résout le workspace, charge `$GRAVITY_HOME/workflow/workspaces/<slug>/profile.json` (par défaut `standard`, `caveman: lite`, `execution_engine: swarm`), et émet la directive Caveman si activé (`0` étape si `off`). L'auto-clarté (prose complète) reste impérative sur refus `PreToolUse`, confirmations irréversibles et `/grill-me`/`ask_question`.
   2. **`PreToolUse` (`pre_tool_guard.py`) :** intercepte les 17 outils (`SHELL_TOOLS`, `FILE_WRITE_TOOLS`, `FILE_READ_TOOLS`, `DIR_READ_TOOLS`, `WORKFLOW_TOOLS`, outils associés). Contrôle secrets, commandes destructrices (`rm -rf`, `git push --force`, `DROP`), auto-modification harnais (`hooks.json`, `01-safety-boundaries.md`), et AST de `python -c` / `run_workflow` (`python_ast*.py`, `inline_scripts.py`). Émet `{"decision": "allow"|"force_ask"|"deny"}` sortie `0` (**fail-closed** `force_ask` sur toute erreur/JSON vide).
   3. **`PostToolUse` (`post_tool_format.py`) :** lance `ruff`/`black`/`prettier` (si présents) sur les fichiers hors `.agents/`, puis émet strictement `{}` sortie `0`.
   4. **`--no-verify` éphémère & commandes `/caveman` :** `profile_engine.py set` met à jour `profile.json` (`quick|standard|deep|evo`, `--caveman`, `--engine`, modèles A/B) mais refuse par `ValueError` toute tentative de persister `--no-verify` ou `unsafe`. `/caveman commit` génère un commit `<= 50` car. ; `/caveman compress <file>` crée une sauvegarde `.original` en bloquant les fichiers sensibles.
@@ -145,9 +145,9 @@ Chaque parcours précise explicitement : **acteurs**, **préconditions**, **déc
 
 ## Famille 5 — Télémétrie, métriques et séparation des audits (`gravity-metrics`)
 
-- **Acteurs :** Utilisateur, `session_start_metrics.py`, `pre_invocation_metrics.py`, `scripts/cli.py`, moteur `metrics/` (`collector` décomposé, `history`, `lifecycle`, `pricing`, `workspace_resolver`, `audits_reader`), fournisseur `SPI-1` `metrics`.
+- **Acteurs :** Utilisateur, `session_start_metrics.py` *(hook `SessionStart` désactivé `"enabled": false`)*, `pre_invocation_metrics.py`, `scripts/cli.py`, moteur `metrics/` (`collector` décomposé, `history`, `lifecycle`, `pricing`, `workspace_resolver`, `audits_reader`), fournisseur `SPI-1` `metrics`.
 - **Étapes :**
-  1. **`SessionStart` (`session_start_metrics.py`) :** associe `conversation_id` racine -> `(cwd, project)` dans `$GRAVITY_HOME/metrics/session_meta.json`, en ignorant tout worktree (`/.gemini/antigravity/worktrees/`, `~/gravity-worktrees/`).
+  1. **`SessionStart` (`session_start_metrics.py`, séparé en entrée dédiée `"enabled": false` dans `plugin/hooks.json`, `PreInvocation` actif) :** *(handler conservé sans déclenchement auto)* associe `conversation_id` racine -> `(cwd, project)` dans `$GRAVITY_HOME/metrics/session_meta.json`, en ignorant tout worktree (`/.gemini/antigravity/worktrees/`, `~/gravity-worktrees/`).
   2. **`PreInvocation` (`pre_invocation_metrics.py`) :**
      - `/gravity-metrics` nu -> `SYSTEM_MESSAGE` redirigeant vers `open_gravity_dashboard(view="metrics")`.
      - `/gravity-metrics start [label]` -> démarre la fenêtre dans `active_captures.json`, répond en Markdown **0 token LLM** (`terminate`).
@@ -180,5 +180,5 @@ Chaque parcours précise explicitement : **acteurs**, **préconditions**, **déc
 
 ### 6D. Récupération hooks, état corrompu et crash worktree
 - **`PreToolUse` en défaut :** émet `{"decision": "force_ask"}` sortie `0` (jamais `allow` ni crash).
-- **`PreInvocation` / `SessionStart` / `Stop` en défaut :** émettent `{}` sortie `0` afin de ne jamais bloquer le tour utilisateur.
+- **`PreInvocation` / `SessionStart` *(désactivé par défaut)* / `Stop` en défaut :** émettent `{}` sortie `0` afin de ne jamais bloquer le tour utilisateur.
 - **Worktree `/swarm` ou `wave_runner` interrompu :** `try/finally` appelle `cleanup_worktree_best_effort` protégé par liste blanche/garde-fous (interdiction de supprimer la racine workspace, `.git`, `.agents`, ou `plugin/`) ; une capture métriques tronquée se répare via `cli.py record <cid> --update`.
