@@ -1,5 +1,6 @@
 {
   "schema_version": 6,
+  "atelier_id": "gravity-workshop",
   "workspace_name": "Écosystème Gravity",
   "default_preset": "antigravity-plugin",
   "refonte_branch": "refonte/socle",

@@ -30,7 +30,7 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | **`R4` / `AC-4`** | 100 % stdlib Python 3.10+ (0 dépendance) & parité Linux/Windows | `01 § 5.2, § 6.1`, `02 § F6` | `SPEC-SHARED-01..03`, `SPEC-CORE-01..02`, `SPEC-ARCH-01`, `SPEC-WF-01`, `SPEC-MET-01`, `SPEC-GOV-03` | `TASK-SHARED-01..05`, `M4`, `M5`, `TASK-E2E-01`, `TASK-E2E-02` | `M3–M6` |
 | **`AC-5`** | 100 % des suites unitaires des 5 projets passent après dernière modif | `01 § 6.2`, `05 § 4–5` | Toutes les `12` `SPEC-*` | Tous les `TASK-*` + `TASK-E2E-01`, `TASK-E2E-02` | `M3–M6` |
 | **`AC-6`** | `audit_ecosystem.py --verify-parallel --strict` & `--check-installed` (`0 FAIL`) | `01 § 2.1, § 5.1`, `05 § 2, § 4` | `SPEC-CORE-02`, `SPEC-GOV-03` | `TASK-CORE-05`, `TASK-E2E-02` | `M4`, `M6` |
-| **`EC-1`** | Audit strict monolithes (`collector`, `python_ast`), SHA-256 & install sync | `01 § 3 EC-1` | `SPEC-CORE-01..02`, `SPEC-WF-01`, `SPEC-MET-01`, `SPEC-GOV-03` | `TASK-CORE-02a..05`, `TASK-WF-01a..04c`, `TASK-MET-01a..03c`, `TASK-E2E-02` | `M4–M6` |
+| **`EC-1`** | Audit strict monolithes (`collector`, `python_ast`), SHA-256 & install sync | `01 § 3 EC-1` | `SPEC-CORE-01..02`, `SPEC-WF-01`, `SPEC-MET-01`, `SPEC-GOV-03` | `TASK-CORE-02a..05`, `TASK-WF-01a..04c`, `TASK-MET-01a..03d`, `TASK-E2E-02` | `M4–M6` |
 | **`EC-2`** | `PreToolUse` fail-closed (`force_ask` exit `0` sur stdin vide/invalide/erreur) | `01 § 3 EC-2` | `SPEC-SHARED-01`, `SPEC-WF-01` | `TASK-SHARED-01`, `TASK-WF-01a/b`, `TASK-WF-04b` | `M3`, `M5` |
 | **`EC-3`** | `waves.py` fail-closed (`<= 5`, `max 1/repo/wave`, DAG, `::`/`~L`, `Spec source`) | `01 § 3 EC-3` | `SPEC-GOV-02`, `SPEC-ARCH-01` | `TASK-ARCH-01`, `TASK-ARCH-03a` | `M2`/`M4` |
 | **`EC-4`** | `bundle.py --import` validation ZIP 100 % en mémoire avant écriture | `01 § 3 EC-4` | `SPEC-SHARED-01`, `SPEC-CORE-02` | `TASK-SHARED-01`, `TASK-CORE-03b` | `M3`, `M4` |
@@ -44,16 +44,16 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | Élément (`01`) | Portée | `SPEC-*` | `TASK-*` (`refonte/socle`) |
 |---|---|---|---|
 | **`#1`–`#4`, `#6`–`#8`** | `/gravity` 0-token, `init`, `status`, `doctor`, `update`, `export`/`import`, `help` | `SPEC-CORE-02` | `TASK-CORE-03a`, `TASK-CORE-03b` |
-| **`#5`** | `/gravity dashboard` & MCP App `gravity_dashboard` (`SPI-1`, UI pure-DOM) | `SPEC-CORE-01`, `SPEC-SHARED-01` | `TASK-SHARED-02`, `TASK-CORE-01a`, `TASK-CORE-01b`, `TASK-CORE-02a`, `TASK-CORE-02b` |
+| **`#5`** | `/gravity dashboard` & MCP App `gravity_dashboard` (`SPI-1`, UI pure-DOM) | `SPEC-CORE-01`, `SPEC-SHARED-01` | `TASK-SHARED-02`, `TASK-CORE-01a`, `TASK-CORE-01b`, `TASK-CORE-01c`, `TASK-CORE-02a`, `TASK-CORE-02b` |
 | **`#9`–`#10`** | `ecosystem_install.py`, `audit_ecosystem.py` & `audit_checks.py` | `SPEC-CORE-02` | `TASK-CORE-05` |
 | **`#11`–`#16`** | `/gravity-architect` nu, `atelier_status`, `init_workspace`, `sync_tracking`, `waves`, skills | `SPEC-GOV-02`, `SPEC-ARCH-01` | `TASK-ARCH-01`, `TASK-ARCH-02`, `TASK-ARCH-03a`, `TASK-ARCH-03b` |
 | **`#17`–`#23`** | Hooks `PreToolUse`/`PostToolUse`/`SessionStart`/`Stop`, `evo`, `swarm_wave`, `wave_runner`, `evals` | `SPEC-WF-01` | `TASK-WF-01a`, `TASK-WF-01b`, `TASK-WF-02`, `TASK-WF-03`, `TASK-WF-04a`, `TASK-WF-04b`, `TASK-WF-04c` |
-| **`#24`–`#27`** | `SessionStart`, `PreInvocation` (`SPI-2`), `cli.py`, `collector` split, `audits_reader` | `SPEC-SHARED-01`, `SPEC-MET-01` | `TASK-SHARED-02`, `TASK-MET-01a`, `TASK-MET-01b`, `TASK-MET-02`, `TASK-MET-03a`, `TASK-MET-03b`, `TASK-MET-03c` |
+| **`#24`–`#27`** | `SessionStart`, `PreInvocation` (`SPI-2`), `cli.py`, `collector` split, `audits_reader` | `SPEC-SHARED-01`, `SPEC-MET-01` | `TASK-SHARED-02`, `TASK-MET-01a`, `TASK-MET-01b`, `TASK-MET-02`, `TASK-MET-03a`, `TASK-MET-03b`, `TASK-MET-03c`, `TASK-MET-03d` |
 | **`#28`** | Gouvernance Hot/Warm/Cold `gravity-workshop` | `SPEC-GOV-01`, `SPEC-WS-01` | `TASK-WS-01` *(done)*, `TASK-WS-03` |
 | **`#29`** | `install.py` (11 flags) & `validate.py --strict` unifiés | `SPEC-SHARED-02`, `SPEC-CORE-02`, `SPEC-ARCH-01`, `SPEC-WF-01`, `SPEC-MET-01` | `TASK-SHARED-03`, `TASK-SHARED-04`, `TASK-CORE-04`, `TASK-ARCH-02`, `TASK-WF-04a`, `TASK-MET-03a` |
 | **`#30`** | Primitives stdlib `gravity_shared/` & `sync_shared.py` (`SPI-4`) | `SPEC-SHARED-01..03` | `TASK-SHARED-01..05` |
-| **`C1`–`C12`** | `$GRAVITY_HOME`, `module.json`, `plugin.json`, `modules.json`, `sources.json`, `ateliers.json`, `metrics/`, `workflow/`, `wave_plan_v1`, Workshop, CLI 11 flags, `"python3"` | Toutes `SPEC-*` (`GOV`, `SHARED`, `CORE`, `ARCH`, `WF`, `MET`, `WS`) | `TASK-WS-01/02/03`, `TASK-ARCH-01..03b`, `TASK-SHARED-01..05`, `TASK-CORE-01a..05`, `TASK-WF-01a..04c`, `TASK-MET-01a..03c` |
-| **`SPI-1`** | Dashboard Provider SPI (`spi.py` -> `*/scripts/dashboard_provider.py`) | `SPEC-SHARED-03`, `SPEC-CORE-01`, `SPEC-ARCH-01`, `SPEC-WF-01`, `SPEC-MET-01` | `TASK-SHARED-05`, `TASK-CORE-01a/b`, `TASK-ARCH-03b`, `TASK-WF-04c`, `TASK-MET-02` |
+| **`C1`–`C12`** | `$GRAVITY_HOME`, `module.json`, `plugin.json`, `modules.json`, `sources.json`, `ateliers.json`, `metrics/`, `workflow/`, `wave_plan_v1`, Workshop, CLI 11 flags, `"python3"` | Toutes `SPEC-*` (`GOV`, `SHARED`, `CORE`, `ARCH`, `WF`, `MET`, `WS`) | `TASK-WS-01/02/03`, `TASK-ARCH-01..03b`, `TASK-SHARED-01..05`, `TASK-CORE-01a..05`, `TASK-WF-01a..04c`, `TASK-MET-01a..03d` |
+| **`SPI-1`** | Dashboard Provider SPI (`spi.py` -> `*/scripts/dashboard_provider.py`) | `SPEC-SHARED-03`, `SPEC-CORE-01`, `SPEC-ARCH-01`, `SPEC-WF-01`, `SPEC-MET-01` | `TASK-SHARED-05`, `TASK-CORE-01a/b/c`, `TASK-ARCH-03b`, `TASK-WF-04c`, `TASK-MET-02` |
 | **`SPI-2`** | `capture_policy` dans `module.json` -> `core/modules.json` -> `pre_invocation_metrics` | `SPEC-SHARED-03`, `SPEC-CORE-02`, `SPEC-ARCH-01`, `SPEC-MET-01` | `TASK-SHARED-05`, `TASK-CORE-03a`, `TASK-ARCH-03b`, `TASK-MET-02` |
 | **`SPI-3`** | Bus `signal_v1` (`$GRAVITY_HOME/signals/session-metrics/<slug>.json`) | `SPEC-SHARED-03`, `SPEC-WF-01`, `SPEC-MET-01` | `TASK-SHARED-05`, `TASK-MET-01b`, `TASK-MET-02`, `TASK-WF-02`, `TASK-WF-04c` |
 | **`SPI-4`** | SSOT `gravity/shared/gravity_shared/` -> `*/plugin/_shared/` + `.shared_manifest.json` | `SPEC-SHARED-01..03`, `SPEC-CORE-02` | `TASK-SHARED-01..05`, `TASK-CORE-05`, `TASK-E2E-02` |
@@ -62,7 +62,7 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 
 ## 4. Traçabilité Modules & Fichiers (`refonte/socle`, 1:1)
 
-### 4.1 `gravity` (M3 `W1–W5` + M4 `W6–W13` + M6 `W15–W16`)
+### 4.1 `gravity` (M3 `W1–W5` + M4 `W6–W14` + M6 `W16–W17`)
 | Module / Fichier | Action | `SPEC-*` | `TASK-*` (Vague) |
 |---|---|---|---|
 | `.gitattributes` | Créé (`eol=lf`) | `SPEC-GOV-01` | `TASK-WS-02` *(done)* |
@@ -72,19 +72,19 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | `shared/gravity_shared/validator_core.py` | Créé + `SPI-1..3` | `SPEC-SHARED-02`, `SPEC-SHARED-03` | `TASK-SHARED-04` (`W4`), `TASK-SHARED-05` (`W5`) |
 | `shared/gravity_shared/signal_bus.py` | Créé (SSOT) | `SPEC-SHARED-03` | `TASK-SHARED-05` (`W5`) |
 | `plugin/dashboard/providers/spi.py` | Créé (`SPI-1`) | `SPEC-CORE-01` | `TASK-CORE-01a` (`W6`) |
-| `plugin/dashboard/providers/{__init__,core_provider,generic_provider}.py`, `plugin/dashboard/api.py` | Refondus (`"0/0"`) | `SPEC-CORE-01` | `TASK-CORE-01a` (`W6`) |
-| `plugin/dashboard/providers/{live_provider,live_progress}.py`, `plugin/mcp/{tools_schema,server}.py` | Portés/Refondus | `SPEC-CORE-01` | `TASK-CORE-01b` (`W7`) |
-| `plugin/dashboard/providers/bridge_provider.py` | **Supprimé** | `SPEC-CORE-01` | `TASK-CORE-01b` (`W7`) |
-| `plugin/mcp/widget_html.py`, `plugin/mcp/ui/{styles,views_js,app_js}.py` | Refondus (`"0/0"`) | `SPEC-CORE-01` | `TASK-CORE-02a` (`W8`) |
-| `plugin/dashboard/providers/architect_provider.py` | **Supprimé** | `SPEC-CORE-01` | `TASK-CORE-02a` (`W8`) |
-| `plugin/mcp/ui/{__init__,charts_js,live_views_js,metrics_views_js}.py` | Portés (`< 800` L) | `SPEC-CORE-01` | `TASK-CORE-02b` (`W9`) |
-| `plugin/dashboard/providers/metrics_provider.py` | **Supprimé** | `SPEC-CORE-01` | `TASK-CORE-02b` (`W9`) |
-| `plugin/scripts/init_env.py`, `plugin/core/{doctor,overview,registry}.py`, `plugin/hooks/pre_invocation_gravity.py` | Scindés/Portés | `SPEC-CORE-02` | `TASK-CORE-03a` (`W10`) |
-| `plugin/core/{bundle,updater}.py` | Portés (`_shared`) | `SPEC-CORE-02` | `TASK-CORE-03b` (`W11`) |
-| `install.py`, `plugin/scripts/validate.py`, `plugin/config/module.json`, `plugin/hooks.json` | Slimmés/Alignés | `SPEC-CORE-02` | `TASK-CORE-04` (`W12`) |
-| `plugin/dashboard/providers/workflow_provider.py` | **Supprimé** | `SPEC-CORE-02` | `TASK-CORE-04` (`W12`) |
-| `scripts/{audit_ecosystem,audit_checks,ecosystem_install}.py` | Rééquilibrés/Portés | `SPEC-CORE-02` | `TASK-CORE-05` (`W13`) |
-| Vérification Python 3.10+ nu, `sync_shared --check`, `audit_ecosystem --strict`, E2E Tiers 1–5 | Validation finale | `SPEC-GOV-03` | `TASK-E2E-01` (`W15`), `TASK-E2E-02` (`W16`) |
+| `plugin/dashboard/providers/{__init__,core_provider}.py`, `plugin/dashboard/{__init__,api}.py` | Refondus (`"0/0"`, retrait `get_bridge_state`) | `SPEC-CORE-01` | `TASK-CORE-01a` (`W6`) |
+| `plugin/dashboard/providers/{generic_provider,live_provider,live_progress}.py`, `plugin/mcp/{tools_schema,server}.py` | Portés/Refondus | `SPEC-CORE-01` | `TASK-CORE-01b` (`W7`) |
+| `plugin/dashboard/providers/bridge_provider.py` | **Supprimé** | `SPEC-CORE-01` | `TASK-CORE-01c` (`W8`) |
+| `plugin/mcp/widget_html.py`, `plugin/mcp/ui/{styles,views_js,app_js}.py` | Refondus (`"0/0"`) | `SPEC-CORE-01` | `TASK-CORE-02a` (`W9`) |
+| `plugin/dashboard/providers/architect_provider.py` | **Supprimé** | `SPEC-CORE-01` | `TASK-CORE-02a` (`W9`) |
+| `plugin/mcp/ui/{__init__,charts_js,live_views_js,metrics_views_js}.py` | Portés (`< 800` L) | `SPEC-CORE-01` | `TASK-CORE-02b` (`W10`) |
+| `plugin/dashboard/providers/metrics_provider.py` | **Supprimé** | `SPEC-CORE-01` | `TASK-CORE-02b` (`W10`) |
+| `plugin/scripts/init_env.py`, `plugin/core/{doctor,overview,registry}.py`, `plugin/hooks/pre_invocation_gravity.py` | Scindés/Portés | `SPEC-CORE-02` | `TASK-CORE-03a` (`W11`) |
+| `plugin/core/{bundle,updater}.py` | Portés (`_shared`) | `SPEC-CORE-02` | `TASK-CORE-03b` (`W12`) |
+| `install.py`, `plugin/scripts/validate.py`, `plugin/config/module.json`, `plugin/hooks.json` | Slimmés/Alignés | `SPEC-CORE-02` | `TASK-CORE-04` (`W13`) |
+| `plugin/dashboard/providers/workflow_provider.py` | **Supprimé** | `SPEC-CORE-02` | `TASK-CORE-04` (`W13`) |
+| `scripts/{audit_ecosystem,audit_checks,ecosystem_install}.py` | Rééquilibrés/Portés | `SPEC-CORE-02` | `TASK-CORE-05` (`W14`) |
+| Vérification Python 3.10+ nu, `sync_shared --check`, `audit_ecosystem --strict`, E2E Tiers 1–5 | Validation finale | `SPEC-GOV-03` | `TASK-E2E-01` (`W16`), `TASK-E2E-02` (`W17`) |
 
 ### 4.2 `gravity-architect` (M2/M4 `W6–W9`)
 | Module / Fichier | Action | `SPEC-*` | `TASK-*` (Vague) |
@@ -108,7 +108,7 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | `plugin/scripts/dashboard_provider.py`, `plugin/config/module.json`, `plugin/evals/{cases.json,run_suite.py}` | Créé `SPI-1`/Alignés | `SPEC-WF-01` | `TASK-WF-04c` (`W12`) |
 | `plugin/hooks/hook_runtime.py` | **Supprimé** | `SPEC-WF-01` | `TASK-WF-04c` (`W12`) |
 
-### 4.4 `gravity-metrics` (M5 `W6–W11`)
+### 4.4 `gravity-metrics` (M5 `W6–W12`)
 | Module / Fichier | Action | `SPEC-*` | `TASK-*` (Vague) |
 |---|---|---|---|
 | `.gitattributes` | Créé (`eol=lf`) | `SPEC-GOV-01` | `TASK-WS-02` *(done)* |
@@ -118,11 +118,12 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | `install.py`, `plugin/scripts/{validate,cli}.py`, `plugin/metrics/{workspace_resolver,__init__}.py` | Slimmés/Portés (`_shared`) | `SPEC-MET-01` | `TASK-MET-03a` (`W9`) |
 | `plugin/mcp/{__init__,server,widget_html,ui/__init__,ui/app_js}.py` | **Supprimés** (lot 1) | `SPEC-MET-01` | `TASK-MET-03b` (`W10`) |
 | `plugin/mcp/ui/{charts,markdown_view,styles}.py`, `plugin/mcp_config.json`, `plugin/metrics/bridge_links.py` | **Supprimés** (lot 2) | `SPEC-MET-01` | `TASK-MET-03c` (`W11`) |
+| `plugin/hooks/hook_runtime.py` | **Supprimé** (`147` L dupliqué) | `SPEC-MET-01` | `TASK-MET-03d` (`W12`) |
 
-### 4.5 `gravity-workshop` (M2 + M4 `W14`)
+### 4.5 `gravity-workshop` (M2 + M4 `W15`)
 | Module / Fichier | Action | `SPEC-*` | `TASK-*` (Vague) |
 |---|---|---|---|
 | `.gitattributes` | Créé (`eol=lf`, `4d5a18b`) | `SPEC-GOV-01` | `TASK-WS-02` *(done)* |
 | `projects.json` v6, `AGENTS.md`, `ECOSYSTEM.md`, `ROADMAP.md`, `tracking/projects/*.md`, `docs/{INDEX,architecture/*,contracts/*,reference/*,workflows/*}.md`, `specs/archive/`, `tasks/archive/` | Assainis & réconciliés (`45a5ee3`) | `SPEC-GOV-01` | `TASK-WS-01` *(done)* |
-| `specs/*.md` (`12`), `tasks/*.md` (`33`), `tasks/archive/` (`2`), `tracking/TRACEABILITY.md`, `docs/workflows/anti-drift-gates.md`, `docs/conception/05` § 4.2 | Traçabilité & plans M2–M6 | `SPEC-GOV-01` | M2 Lot 3 *(refonte/socle)* |
-| `projects.json`, `ECOSYSTEM.md`, `ROADMAP.md`, `tracking/projects/*.md`, `docs/*.md` | Alignement post-M4 | `SPEC-WS-01` | `TASK-WS-03` (`W14`) |
+| `specs/*.md` (`12`), `tasks/*.md` (`35`), `tasks/archive/` (`2`), `tracking/TRACEABILITY.md`, `docs/workflows/anti-drift-gates.md`, `docs/conception/05` § 4.2 | Traçabilité & plans M2–M6 | `SPEC-GOV-01` | M2 Lot 3 *(refonte/socle)* |
+| `projects.json`, `ECOSYSTEM.md`, `ROADMAP.md`, `tracking/projects/*.md`, `docs/*.md` | Alignement post-M4 | `SPEC-WS-01` | `TASK-WS-03` (`W15`) |

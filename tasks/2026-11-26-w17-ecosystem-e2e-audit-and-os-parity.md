@@ -5,11 +5,11 @@
 - **Spec source :** `specs/2026-11-26-spec-gov-03-ecosystem-e2e-and-audit-gate.md`
 - **Acceptance Criteria Covered :** `AC-3`, `AC-4`, `AC-5`, `AC-6`
 - **Date / Statut :** `2026-11-26` — `ready`
-- **Vague :** `16`
+- **Vague :** `17`
 - **Nom de vague :** `M6 Validation — E2E, Ecosystem Audit & OS Parity`
 - **Dépôt cible :** `gravity` (../gravity)
 - **Branche attendue :** `refonte/socle`
-- **Dépendances :** `2026-11-26-w15-ecosystem-bare-stdlib-and-unit-tests`
+- **Dépendances :** `2026-11-26-w16-ecosystem-bare-stdlib-and-unit-tests`
 - **Profil workflow :** `deep`
 
 ---

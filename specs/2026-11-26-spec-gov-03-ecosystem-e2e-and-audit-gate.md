@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-3`, `AC-4`, `AC-5`, `AC-6`
 - **Projets impactés :** `gravity` | `gravity-architect` | `gravity-workflow` | `gravity-metrics` | `gravity-workshop`
-- **Tasks :** [`2026-11-26-w15-ecosystem-bare-stdlib-and-unit-tests.md`](../tasks/2026-11-26-w15-ecosystem-bare-stdlib-and-unit-tests.md), [`2026-11-26-w16-ecosystem-e2e-audit-and-os-parity.md`](../tasks/2026-11-26-w16-ecosystem-e2e-audit-and-os-parity.md)
+- **Tasks :** [`2026-11-26-w16-ecosystem-bare-stdlib-and-unit-tests.md`](../tasks/2026-11-26-w16-ecosystem-bare-stdlib-and-unit-tests.md), [`2026-11-26-w17-ecosystem-e2e-audit-and-os-parity.md`](../tasks/2026-11-26-w17-ecosystem-e2e-audit-and-os-parity.md)
 
 ---
 
@@ -26,12 +26,12 @@
 ## 3. Options & Arbitrage
 | Option | Avantages | Risques / Coût | Verdict |
 |---|---|---|---|
-| **A — Vérification en deux vagues M6 (`W15` Python 3.10+ nu + AST, `W16` E2E Tiers 1–5 + audit strict + parité OS)** | Isole clairement le contrôle stdlib/unitaire du contrôle d'intégration et de parité OS | Aucun risque sur le code produit (0 fichier produit édité) | **Retenue** |
+| **A — Vérification en deux vagues M6 (`W16` Python 3.10+ nu + AST, `W17` E2E Tiers 1–5 + audit strict + parité OS)** | Isole clairement le contrôle stdlib/unitaire du contrôle d'intégration et de parité OS | Aucun risque sur le code produit (0 fichier produit édité) | **Retenue** |
 | B — S'appuyer uniquement sur les tests unitaires locaux | Plus rapide | Ne prouve ni l'absence de dépendance tierce ni la parité Snap/Windows ni l'E2E | Rejetée |
 
 ## 4. Architecture retenue
-- **Lot 1 (`TASK-E2E-01`, `W15`) :** exécution systématique des suites `unittest` en Python 3.10+ isolé sans `site-packages` tiers, balayage AST stdlib, contrôle d'absence de références actives `gravity-studio`/`gravity-bridge` et validation `waves.py --check-waves`.
-- **Lot 2 (`TASK-E2E-02`, `W16`) :** contrôle `sync_shared.py --check`, `audit_ecosystem.py --verify-parallel --strict` et `--check-installed`, validation de la suite E2E Tiers 1–5, contrôles parité Linux/Windows et préparation du dossier de release pour accord humain `Porte 6`.
+- **Lot 1 (`TASK-E2E-01`, `W16`) :** exécution systématique des suites `unittest` en Python 3.10+ isolé sans `site-packages` tiers, balayage AST stdlib, contrôle d'absence de références actives `gravity-studio`/`gravity-bridge` et validation `waves.py --check-waves`.
+- **Lot 2 (`TASK-E2E-02`, `W17`) :** contrôle `sync_shared.py --check`, `audit_ecosystem.py --verify-parallel --strict` et `--check-installed`, validation de la suite E2E Tiers 1–5, contrôles parité Linux/Windows et préparation du dossier de release pour accord humain `Porte 6`.
 
 ## 5. Impacts & Invariants vérifiés
 - Contrôle effectué contre [`tracking/projects/_TEMPLATE.md`](../tracking/projects/_TEMPLATE.md) et [`docs/conception/00-INDEX.md`](../docs/conception/00-INDEX.md).
@@ -41,5 +41,5 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-E2E-01` | `15` | `gravity` *(écosystème)* | [`2026-11-26-w15-ecosystem-bare-stdlib-and-unit-tests.md`](../tasks/2026-11-26-w15-ecosystem-bare-stdlib-and-unit-tests.md) | Exécution 100 % `unittest` en Python 3.10+ nu, analyse AST stdlib, propreté refs legacy |
-| `TASK-E2E-02` | `16` | `gravity` *(écosystème)* | [`2026-11-26-w16-ecosystem-e2e-audit-and-os-parity.md`](../tasks/2026-11-26-w16-ecosystem-e2e-audit-and-os-parity.md) | `sync_shared.py --check`, `audit_ecosystem.py --verify-parallel --strict --check-installed`, E2E Tiers 1–5, parité Linux/Windows & dossier `Porte 6` |
+| `TASK-E2E-01` | `16` | `gravity` *(écosystème)* | [`2026-11-26-w16-ecosystem-bare-stdlib-and-unit-tests.md`](../tasks/2026-11-26-w16-ecosystem-bare-stdlib-and-unit-tests.md) | Exécution 100 % `unittest` en Python 3.10+ nu, analyse AST stdlib, propreté refs legacy |
+| `TASK-E2E-02` | `17` | `gravity` *(écosystème)* | [`2026-11-26-w17-ecosystem-e2e-audit-and-os-parity.md`](../tasks/2026-11-26-w17-ecosystem-e2e-audit-and-os-parity.md) | `sync_shared.py --check`, `audit_ecosystem.py --verify-parallel --strict --check-installed`, E2E Tiers 1–5, parité Linux/Windows & dossier `Porte 6` |

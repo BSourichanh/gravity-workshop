@@ -37,7 +37,7 @@ Corriger les deux bugs critiques de persistance dans `gravity-metrics` : remplac
 - `plugin/metrics/lifecycle.py::state_file_lock (~L23-L275)` — *remplacer `state_file_lock` par `_shared.file_lock` et écritures par `_shared.atomic_io`*
 - `plugin/metrics/store.py::record_session_metrics (~L34-L394)` — *retirer `PendingBridgeJobsError` (`~L34`), porter `update_sealed`/`self_archiving` (`[dev] ~L175-L368`) et émettre `signal_v1` (`SPI-3`)*
 - `plugin/metrics/technical_signals.py::extract_technical_signals (~L1-L192)` — *new file sur `refonte/socle` : portage `[dev] ~L17-L192`*
-- `plugin/config/pricing_catalog.json::2026_nov_standard (~L51-L135)` — *ajouter alias `gemini-pro-orchestrator-neon*` et `gemini-flash-worker-agy*` (`[dev]`)*
+- `plugin/config/pricing_catalog.json::profiles (~L14-L135)` — *ajouter alias `gemini-pro-orchestrator-neon*` et `gemini-flash-worker-agy*` sous `2026_nov_standard` / `2027_standard` (`[dev]`)*
 
 ## Invariants à respecter
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 550` L par module, verrous fail-closed Linux/Windows.

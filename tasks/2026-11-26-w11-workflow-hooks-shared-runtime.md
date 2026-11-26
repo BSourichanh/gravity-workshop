@@ -40,7 +40,7 @@ Migrer tous les hooks restants (`pre_tool_guard.py`, `post_tool_format.py`, `ses
 - `plugin/hooks/policy/evaluator.py::evaluate_tool_call (~L14-L699)` — *remplacer `from hook_runtime import ...` (`~L14`) par `_shared.hook_runtime`*
 
 ## Invariants à respecter
-- Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 750` L par module, fail-closed `EC-2`.
+- Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 750` L par module, fail-closed `EC-2`, permissions exécutables `chmod 0755` préservées sur tous les scripts sous `plugin/hooks/` et `plugin/scripts/` (fix `100644` hérité de `main`).
 
 ## Critères d'acceptation & Vérifications obligatoires
 - [ ] `0` import de `hooks.hook_runtime` dans `plugin/hooks/`.

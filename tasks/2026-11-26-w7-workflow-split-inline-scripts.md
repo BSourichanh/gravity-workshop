@@ -18,7 +18,7 @@
 Décomposer le monolithe WARN `plugin/hooks/policy/inline_scripts.py` (`1 379` L) en 3 modules SRP `< 600` L chacun : `policy/js_eval.py` (`~540` L : scanning/commentaires/évaluation littéraux & templates JS), `policy/stdin_inspect.py` (`~250` L : détection interpréteurs stdin & affectations PowerShell/pipes) et `policy/inline_scripts.py` (`~580` L : extraction & inspection principale).
 
 ## Décisions figées
-- Décision 1 : Préserver les signatures importées par `policy/evaluator.py` (`_extract_inline_spec`, `_inspect_inline_script_code`, `_get_stdin_interpreter_kind`, `_inspect_stdin_payload`, `_extract_piped_literal_payload`).
+- Décision 1 : Préserver les signatures importées par `policy/evaluator.py` et `policy/git_and_fs.py` (en particulier le ré-export explicite de `_extract_inline_spec` dans `inline_scripts.py`, aux côtés de `_inspect_inline_script_code`, `_get_stdin_interpreter_kind`, `_inspect_stdin_payload`, `_extract_piped_literal_payload`).
 - Décision 2 : Aucun import hors stdlib Python 3.10+.
 
 ## Périmètre (`<= 5` fichiers code hors tests/docs)

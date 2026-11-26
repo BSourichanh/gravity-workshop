@@ -5,11 +5,11 @@
 - **Spec source :** `specs/2026-11-26-spec-core-02-cli-decomposition-and-audit.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
 - **Date / Statut :** `2026-11-26` — `ready`
-- **Vague :** `10`
+- **Vague :** `11`
 - **Nom de vague :** `M4 Gravity — CLI & Registry SPI`
 - **Dépôt cible :** `gravity` (../gravity)
 - **Branche attendue :** `refonte/socle`
-- **Dépendances :** `2026-11-26-w9-gravity-dashboard-ui-views`
+- **Dépendances :** `2026-11-26-w10-gravity-dashboard-ui-views`
 - **Profil workflow :** `deep`
 
 ---

@@ -5,11 +5,11 @@
 - **Spec source :** `specs/2026-11-26-spec-core-02-cli-decomposition-and-audit.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
 - **Date / Statut :** `2026-11-26` — `ready`
-- **Vague :** `11`
+- **Vague :** `12`
 - **Nom de vague :** `M4 Gravity — Bundle & Updater`
 - **Dépôt cible :** `gravity` (../gravity)
 - **Branche attendue :** `refonte/socle`
-- **Dépendances :** `2026-11-26-w10-gravity-cli-doctor-overview-hook`
+- **Dépendances :** `2026-11-26-w11-gravity-cli-doctor-overview-hook`
 - **Profil workflow :** `deep`
 
 ---

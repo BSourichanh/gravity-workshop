@@ -5,11 +5,11 @@
 - **Spec source :** `specs/2026-11-26-spec-core-02-cli-decomposition-and-audit.md`
 - **Acceptance Criteria Covered :** `AC-5`, `AC-6`
 - **Date / Statut :** `2026-11-26` — `ready`
-- **Vague :** `13`
+- **Vague :** `14`
 - **Nom de vague :** `M4 Gravity — Ecosystem Audit & Install`
 - **Dépôt cible :** `gravity` (../gravity)
 - **Branche attendue :** `refonte/socle`
-- **Dépendances :** `2026-11-26-w12-gravity-install-validate-and-manifest`
+- **Dépendances :** `2026-11-26-w13-gravity-install-validate-and-manifest`
 - **Profil workflow :** `deep`
 
 ---

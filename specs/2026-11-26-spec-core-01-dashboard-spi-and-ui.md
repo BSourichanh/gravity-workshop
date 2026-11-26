@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-4`, `AC-5`
 - **Projets impactés :** `gravity`
-- **Tasks :** [`2026-11-26-w6-gravity-dashboard-spi-core.md`](../tasks/2026-11-26-w6-gravity-dashboard-spi-core.md), [`2026-11-26-w7-gravity-dashboard-live-and-mcp.md`](../tasks/2026-11-26-w7-gravity-dashboard-live-and-mcp.md), [`2026-11-26-w8-gravity-dashboard-ui-base.md`](../tasks/2026-11-26-w8-gravity-dashboard-ui-base.md), [`2026-11-26-w9-gravity-dashboard-ui-views.md`](../tasks/2026-11-26-w9-gravity-dashboard-ui-views.md)
+- **Tasks :** [`2026-11-26-w6-gravity-dashboard-spi-core.md`](../tasks/2026-11-26-w6-gravity-dashboard-spi-core.md), [`2026-11-26-w7-gravity-dashboard-live-and-mcp.md`](../tasks/2026-11-26-w7-gravity-dashboard-live-and-mcp.md), [`2026-11-26-w8-gravity-retire-bridge-provider.md`](../tasks/2026-11-26-w8-gravity-retire-bridge-provider.md), [`2026-11-26-w9-gravity-dashboard-ui-base.md`](../tasks/2026-11-26-w9-gravity-dashboard-ui-base.md), [`2026-11-26-w10-gravity-dashboard-ui-views.md`](../tasks/2026-11-26-w10-gravity-dashboard-ui-views.md)
 
 ---
 
@@ -26,14 +26,15 @@
 ## 3. Options & Arbitrage
 | Option | Avantages | Risques / Coût | Verdict |
 |---|---|---|---|
-| **A — Dispatcher `SPI-1` générique + UI modulaire en 4 lots `<= 5` fichiers (`W6..W9`)** | Découple totalement `gravity` des compagnons, reste `< 600` L/module (hors exemption `mcp/ui/*.py`) | Exige que chaque compagnon implémente `scripts/dashboard_provider.py` en M4/M5 | **Retenue** |
+| **A — Dispatcher `SPI-1` générique + UI modulaire en 5 lots `<= 5` fichiers (`W6..W10`)** | Découple totalement `gravity` des compagnons, reste `< 600` L/module (hors exemption `mcp/ui/*.py`) | Exige que chaque compagnon implémente `scripts/dashboard_provider.py` en M4/M5 | **Retenue** |
 | B — Conserver les providers compagnons dans `gravity` | Évite les sous-processus | Maintient le couplage inversé et les monolithes `> 800` L | Rejetée |
 
 ## 4. Architecture retenue
-- **`TASK-CORE-01a` (`W6`) :** créer `dashboard/providers/spi.py`, nettoyer `providers/__init__.py` (retirer `open_sqlite_ro`), adapter `core_provider.py`, `generic_provider.py`, `dashboard/api.py` (`"0/8" -> "0/0"`).
-- **`TASK-CORE-01b` (`W7`) :** créer `live_progress.py`, porter `live_provider.py` sur `_shared.transcript_reader` (retirer `_BRIDGE_SNIFF_CACHE`), extraire `mcp/tools_schema.py`, mettre à jour `mcp/server.py` (routage `SPI-1` + `"0/0"`), supprimer `bridge_provider.py`.
-- **`TASK-CORE-02a` (`W8`) :** mettre à jour `mcp/widget_html.py`, `mcp/ui/styles.py`, `mcp/ui/views_js.py` (`"0/0"` + nettoyage `gravity-studio`), `mcp/ui/app_js.py`, supprimer `architect_provider.py`.
-- **`TASK-CORE-02b` (`W9`) :** mettre à jour `mcp/ui/__init__.py`, porter/moduler `charts_js.py`, `live_views_js.py`, `metrics_views_js.py` (`< 800` L cible), supprimer `metrics_provider.py`. *(Suppression finale de `workflow_provider.py` dans `TASK-CORE-04`.)*
+- **`TASK-CORE-01a` (`W6`) :** créer `dashboard/providers/spi.py`, nettoyer `providers/__init__.py` (retirer `open_sqlite_ro`), adapter `core_provider.py`, mettre à jour atomiquement `dashboard/__init__.py` et `dashboard/api.py` (retrait `get_bridge_state` + `"0/8" -> "0/0"`).
+- **`TASK-CORE-01b` (`W7`) :** adapter `generic_provider.py`, créer `live_progress.py`, porter `live_provider.py` sur `_shared.transcript_reader` (retirer `_BRIDGE_SNIFF_CACHE`), extraire `mcp/tools_schema.py`, mettre à jour `mcp/server.py` (routage `SPI-1` + `"0/0"`).
+- **`TASK-CORE-01c` (`W8`) :** supprimer définitivement `dashboard/providers/bridge_provider.py` (`450` L) et nettoyer les assertions `get_bridge_state` associées.
+- **`TASK-CORE-02a` (`W9`) :** mettre à jour `mcp/widget_html.py`, `mcp/ui/styles.py` (`WIDGET_CSS`), `mcp/ui/views_js.py` (`"0/0"` + nettoyage `gravity-studio`), `mcp/ui/app_js.py`, supprimer `architect_provider.py`.
+- **`TASK-CORE-02b` (`W10`) :** mettre à jour `mcp/ui/__init__.py` (`__all__` avec `WIDGET_CSS`), porter/moduler `charts_js.py`, `live_views_js.py`, `metrics_views_js.py` (`< 800` L cible), supprimer `metrics_provider.py`. *(Suppression finale de `workflow_provider.py` dans `TASK-CORE-04`.)*
 
 ## 5. Impacts & Invariants vérifiés
 - Contrôle effectué contre [`tracking/projects/gravity.md`](../tracking/projects/gravity.md) et [`docs/conception/00-INDEX.md`](../docs/conception/00-INDEX.md).
@@ -43,7 +44,8 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-CORE-01a` | `6` | `gravity` | [`2026-11-26-w6-gravity-dashboard-spi-core.md`](../tasks/2026-11-26-w6-gravity-dashboard-spi-core.md) | Créer `providers/spi.py`, adapter `__init__.py`, `core_provider.py`, `generic_provider.py`, `api.py` (`"0/0"`) |
-| `TASK-CORE-01b` | `7` | `gravity` | [`2026-11-26-w7-gravity-dashboard-live-and-mcp.md`](../tasks/2026-11-26-w7-gravity-dashboard-live-and-mcp.md) | `live_provider.py` (`_shared.transcript_reader`), `live_progress.py`, `tools_schema.py`, `mcp/server.py`, retrait `bridge_provider.py` |
-| `TASK-CORE-02a` | `8` | `gravity` | [`2026-11-26-w8-gravity-dashboard-ui-base.md`](../tasks/2026-11-26-w8-gravity-dashboard-ui-base.md) | Mettre à jour `widget_html.py`, `ui/styles.py`, `ui/views_js.py`, `ui/app_js.py`, retirer `architect_provider.py` |
-| `TASK-CORE-02b` | `9` | `gravity` | [`2026-11-26-w9-gravity-dashboard-ui-views.md`](../tasks/2026-11-26-w9-gravity-dashboard-ui-views.md) | Porter `ui/__init__.py`, `charts_js.py`, `live_views_js.py`, `metrics_views_js.py`, retirer `metrics_provider.py` |
+| `TASK-CORE-01a` | `6` | `gravity` | [`2026-11-26-w6-gravity-dashboard-spi-core.md`](../tasks/2026-11-26-w6-gravity-dashboard-spi-core.md) | Créer `providers/spi.py`, adapter `providers/__init__.py`, `core_provider.py`, `dashboard/__init__.py`, `api.py` (`"0/0"`) |
+| `TASK-CORE-01b` | `7` | `gravity` | [`2026-11-26-w7-gravity-dashboard-live-and-mcp.md`](../tasks/2026-11-26-w7-gravity-dashboard-live-and-mcp.md) | `generic_provider.py`, `live_provider.py` (`_shared.transcript_reader`), `live_progress.py`, `tools_schema.py`, `mcp/server.py` |
+| `TASK-CORE-01c` | `8` | `gravity` | [`2026-11-26-w8-gravity-retire-bridge-provider.md`](../tasks/2026-11-26-w8-gravity-retire-bridge-provider.md) | Retirer définitivement `dashboard/providers/bridge_provider.py` |
+| `TASK-CORE-02a` | `9` | `gravity` | [`2026-11-26-w9-gravity-dashboard-ui-base.md`](../tasks/2026-11-26-w9-gravity-dashboard-ui-base.md) | Mettre à jour `widget_html.py`, `ui/styles.py` (`WIDGET_CSS`), `ui/views_js.py`, `ui/app_js.py`, retirer `architect_provider.py` |
+| `TASK-CORE-02b` | `10` | `gravity` | [`2026-11-26-w10-gravity-dashboard-ui-views.md`](../tasks/2026-11-26-w10-gravity-dashboard-ui-views.md) | Porter `ui/__init__.py`, `charts_js.py`, `live_views_js.py`, `metrics_views_js.py`, retirer `metrics_provider.py` |

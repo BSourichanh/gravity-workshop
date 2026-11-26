@@ -40,7 +40,7 @@ Remplacer le monolithe FAIL `gravity-workflow/install.py` (`1 762` L `[main]` / 
 - `plugin/scripts/validators/workspace_validator.py::validate_workspace (~L28-L293)` — *appuyer sur `_shared.validator_core` (`< 300` L)*
 
 ## Invariants à respecter
-- Branche `refonte/socle`, 100 % stdlib Python 3.10+, 11 flags CLI `C11` intacts, `< 350` L par module.
+- Branche `refonte/socle`, 100 % stdlib Python 3.10+, 11 flags CLI `C11` intacts, `< 350` L par module, permissions exécutables `chmod 0755` imposées sur `plugin/scripts/` et `plugin/hooks/` (correction des échecs `100644` hérités de `main` dans `test_install`/`test_validators`).
 
 ## Critères d'acceptation & Vérifications obligatoires
 - [ ] `install.py ~75` L, chaque fichier `validators/*.py < 350` L ; `test_install.py`, `test_uninstall.py`, `test_validators.py` verts.

@@ -33,7 +33,7 @@ Porter sélectivement les améliorations de `archive/pre-refonte-wip` (`ed9e78e`
 - **Exclu :** `dashboard_provider.py` et `config/module.json` (`TASK-ARCH-03b`).
 
 ## Ancres exactes
-- `plugin/core/waves.py::export_wave (~L256-L329)` — *émettre `wave_name` dans `wave_plan_v1` et valider son propagation depuis `io_utils.py`*
+- `plugin/core/waves.py::export_wave (~L256-L329)` — *(porté/durci en W6 / TASK-ARCH-01) émettre `wave_name` dans `wave_plan_v1` et valider sa propagation depuis `io_utils.py`*
 - `plugin/core/git_collector.py::extract_latest_changelog_section (~L106-L448)` — *porter liens directs `CHANGELOG.md` depuis `archive/pre-refonte-wip` (`ed9e78e`)*
 - `plugin/core/renderers.py::_build_project_card_meta_body (~L442-L572)` — *porter rendu lien direct `CHANGELOG.md` depuis `ed9e78e` (`~L472`)*
 - `plugin/scripts/init_workspace.py::init_workspace (~L1-L359)` — *retirer création `archives/` (`ed9e78e`) et adopter `_shared.atomic_io`/`_shared.file_lock` sur `ateliers.json`*

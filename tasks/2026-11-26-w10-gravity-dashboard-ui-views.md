@@ -5,11 +5,11 @@
 - **Spec source :** `specs/2026-11-26-spec-core-01-dashboard-spi-and-ui.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
 - **Date / Statut :** `2026-11-26` — `ready`
-- **Vague :** `9`
+- **Vague :** `10`
 - **Nom de vague :** `M4 Gravity — Dashboard UI Views`
 - **Dépôt cible :** `gravity` (../gravity)
 - **Branche attendue :** `refonte/socle`
-- **Dépendances :** `2026-11-26-w8-gravity-dashboard-ui-base`
+- **Dépendances :** `2026-11-26-w9-gravity-dashboard-ui-base`
 - **Profil workflow :** `standard`
 
 ---
@@ -33,7 +33,7 @@ Porter et adapter les sous-modules UI modulaires de `dev` (`mcp/ui/__init__.py`,
 - **Exclu :** retrait final de `workflow_provider.py` (`TASK-CORE-04`).
 
 ## Ancres exactes
-- `plugin/mcp/ui/__init__.py::build_ui_bundle (~L1-L25)` — *exporter `CHARTS_JS`, `LIVE_VIEWS_JS`, `METRICS_VIEWS_JS`, `VIEWS_JS`, `APP_JS`, `DASHBOARD_CSS`*
+- `plugin/mcp/ui/__init__.py::__all__ (~L1-L9)` — *exporter `CHARTS_JS`, `LIVE_VIEWS_JS`, `METRICS_VIEWS_JS`, `VIEWS_JS`, `APP_JS`, `WIDGET_CSS`*
 - `plugin/mcp/ui/charts_js.py::CHARTS_JS (~L1-L161)` — *new file sur `refonte/socle` : portage `[dev] ~L1-L161` (SVG pure-DOM)*
 - `plugin/mcp/ui/live_views_js.py::LIVE_VIEWS_JS (~L1-L180)` — *new file sur `refonte/socle` : portage `[dev] ~L1-L145` + progression structurée `live_progress`*
 - `plugin/mcp/ui/metrics_views_js.py::METRICS_VIEWS_JS (~L1-L780)` — *new file sur `refonte/socle` : portage `[dev] ~L1-L866` allégé `< 800` L sans `gravity-studio`*

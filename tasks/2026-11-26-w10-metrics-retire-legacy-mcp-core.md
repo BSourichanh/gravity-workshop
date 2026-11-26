@@ -33,10 +33,10 @@ Retirer la première tranche des modules MCP autonomes hérités de `main` (`plu
 - **Exclu :** `plugin/mcp/ui/{charts,markdown_view,styles}.py`, `plugin/mcp_config.json`, `plugin/metrics/bridge_links.py` (`TASK-MET-03c`).
 
 ## Ancres exactes
-- `plugin/mcp/__init__.py::mcp (~L1-L2)` — *suppression du package MCP autonome hérité de `main`*
+- `plugin/mcp/__init__.py (~L1-L2)` — *suppression du package MCP autonome hérité de `main` (`<module>` docstring uniquement)*
 - `plugin/mcp/server.py::handle_jsonrpc_message (~L1-L1154)` — *suppression du serveur MCP autonome (remplacé par `gravity_dashboard` `SPI-1`)*
-- `plugin/mcp/widget_html.py::render_widget (~L1-L39)` — *suppression du générateur HTML MCP autonome*
-- `plugin/mcp/ui/__init__.py::ui (~L1-L14)` — *suppression du sous-package UI MCP autonome*
+- `plugin/mcp/widget_html.py::render_mcp_widget_html (~L7-L39)` — *suppression du générateur HTML MCP autonome*
+- `plugin/mcp/ui/__init__.py::__all__ (~L1-L14)` — *suppression du sous-package UI MCP autonome*
 - `plugin/mcp/ui/app_js.py::APP_JS (~L1-L2278)` — *suppression du monolithe UI JS hérité de `main`*
 
 ## Invariants à respecter

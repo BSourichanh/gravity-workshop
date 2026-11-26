@@ -31,7 +31,7 @@ Créer `shared/gravity_shared/signal_bus.py` (`signal_v1` sous `$GRAVITY_HOME/si
 
 ## Ancres exactes
 - `shared/gravity_shared/signal_bus.py::publish_signal (~L1-L260)` — *new file : `publish_signal`, `read_signal`, `list_topic_signals` (`signal_v1` dans `$GRAVITY_HOME/signals/<topic>/<slug>.json`)*
-- `shared/gravity_shared/validator_core.py::validate_module_contract (~L180-L320)` — *formaliser validation schémas `dashboard` (`SPI-1`), `capture_policy` (`SPI-2`) et `signals` (`SPI-3`)*
+- `shared/gravity_shared/validator_core.py::validate_module_contract (~L180-L320)` — *(créé en W4 / TASK-SHARED-04) formaliser validation schémas `dashboard` (`SPI-1`), `capture_policy` (`SPI-2`) et `signals` (`SPI-3`)*
 
 ## Invariants à respecter
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 350` L pour `signal_bus.py`, `< 650` L pour `validator_core.py`.

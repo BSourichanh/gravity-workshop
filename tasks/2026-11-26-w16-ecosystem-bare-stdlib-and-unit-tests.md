@@ -5,11 +5,11 @@
 - **Spec source :** `specs/2026-11-26-spec-gov-03-ecosystem-e2e-and-audit-gate.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
 - **Date / Statut :** `2026-11-26` — `ready`
-- **Vague :** `15`
+- **Vague :** `16`
 - **Nom de vague :** `M6 Validation — Bare Python 3.10+ & Unit Tests`
 - **Dépôt cible :** `gravity` (../gravity)
 - **Branche attendue :** `refonte/socle`
-- **Dépendances :** `2026-11-26-w14-workshop-post-m4-alignment, 2026-11-26-w12-workflow-spi-evals-and-cleanup, 2026-11-26-w11-metrics-retire-legacy-ui-and-bridge`
+- **Dépendances :** `2026-11-26-w15-workshop-post-m4-alignment, 2026-11-26-w12-workflow-spi-evals-and-cleanup, 2026-11-26-w12-metrics-retire-hook-runtime`
 - **Profil workflow :** `deep`
 
 ---

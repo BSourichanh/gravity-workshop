@@ -5,7 +5,7 @@
 - **Statut :** `validated`
 - **Critères d'acceptation :** `AC-1`, `AC-2`
 - **Projets impactés :** `gravity-workshop`
-- **Tasks :** [`2026-11-26-w14-workshop-post-m4-alignment.md`](../tasks/2026-11-26-w14-workshop-post-m4-alignment.md)
+- **Tasks :** [`2026-11-26-w15-workshop-post-m4-alignment.md`](../tasks/2026-11-26-w15-workshop-post-m4-alignment.md)
 
 ---
 
@@ -24,7 +24,7 @@
 ## 3. Options & Arbitrage
 | Option | Avantages | Risques / Coût | Verdict |
 |---|---|---|---|
-| **A — Lot dédié `TASK-WS-03` (`W14`) après `TASK-CORE-05` & `TASK-ARCH-03b`** | Consolide la vérité terrain post-M4 avec `sync_tracking.py` durci avant M6 | Aucun risque sur le code produit | **Retenue** |
+| **A — Lot dédié `TASK-WS-03` (`W15`) après `TASK-CORE-05` & `TASK-ARCH-03b`** | Consolide la vérité terrain post-M4 avec `sync_tracking.py` durci avant M6 | Aucun risque sur le code produit | **Retenue** |
 | B — Ne pas resynchroniser après M4 | Laisse les blocs `AUTO` et fiches Warm figés à M2 | Risque d'échec `atelier_status.py` / `Porte 3` | Rejetée |
 
 ## 4. Architecture retenue
@@ -38,4 +38,4 @@
 
 | Task ID | Vague | Dépôt cible | Fichier task | Résumé |
 |---|---|---|---|---|
-| `TASK-WS-03` | `14` | `gravity-workshop` | [`2026-11-26-w14-workshop-post-m4-alignment.md`](../tasks/2026-11-26-w14-workshop-post-m4-alignment.md) | Aligner `projects.json`, `ECOSYSTEM.md`, `ROADMAP.md`, `tracking/projects/*.md` et fiches Warm `docs/` sur l'état post-M4 |
+| `TASK-WS-03` | `15` | `gravity-workshop` | [`2026-11-26-w15-workshop-post-m4-alignment.md`](../tasks/2026-11-26-w15-workshop-post-m4-alignment.md) | Aligner `projects.json`, `ECOSYSTEM.md`, `ROADMAP.md`, `tracking/projects/*.md` et fiches Warm `docs/` sur l'état post-M4 |

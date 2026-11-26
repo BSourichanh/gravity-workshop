@@ -5,11 +5,11 @@
 - **Spec source :** `specs/2026-11-26-spec-core-01-dashboard-spi-and-ui.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
 - **Date / Statut :** `2026-11-26` — `ready`
-- **Vague :** `8`
+- **Vague :** `9`
 - **Nom de vague :** `M4 Gravity — Dashboard UI Base`
 - **Dépôt cible :** `gravity` (../gravity)
 - **Branche attendue :** `refonte/socle`
-- **Dépendances :** `2026-11-26-w7-gravity-dashboard-live-and-mcp`
+- **Dépendances :** `2026-11-26-w8-gravity-retire-bridge-provider`
 - **Profil workflow :** `standard`
 
 ---
@@ -34,7 +34,7 @@ Mettre à jour la base UI HTML5 pure-DOM (`mcp/widget_html.py`, `mcp/ui/styles.p
 
 ## Ancres exactes
 - `plugin/mcp/widget_html.py::render_dashboard_html (~L8-L42)` — *assembler les bundles modulaires JS/CSS `< 150` KiB (réf. `[dev] ~L10-L44`)*
-- `plugin/mcp/ui/styles.py::DASHBOARD_CSS (~L1-L420)` — *aligner le design system compact sur `[dev] ~L1-L126`*
+- `plugin/mcp/ui/styles.py::WIDGET_CSS (~L3-L420)` — *aligner le design system compact sur `[dev] ~L5-L126`*
 - `plugin/mcp/ui/views_js.py::VIEWS_JS (~L1-L650)` — *réduire sous `< 800` L depuis `[dev] ~L1-L527`, remplacer `"0/8"` (`~L232`) par `"0/0"` et nettoyer `gravity-studio`*
 - `plugin/mcp/ui/app_js.py::APP_JS (~L1-L450)` — *aligner l'orchestrateur UI sur `[dev] ~L1-L289` sans `gravity-studio`/`bridge`*
 - `plugin/dashboard/providers/architect_provider.py::get_architect_state (~L1-L569)` — *suppression du provider couplé legacy (remplacé par `SPI-1`)*

@@ -18,7 +18,7 @@
 Décomposer le monolithe critique `plugin/metrics/collector.py` (`2 975` L `[main]` / `3 588` L `[dev]`, `FAIL > 1 500` L) en 5 modules SRP strictement `< 750` L chacun : `prompt_classifier.py`, `transcript_index.py` (appuyé sur `_shared.transcript_reader`), `agent_tree.py`, `milestone_analyzer.py` et `collector.py` (façade d'agrégation conservant l'API publique), tout en intégrant les corrections de collecte `[dev]` (cache froid, erreurs ventilées, fenêtre `/gravity` sans `_bridge_links`).
 
 ## Décisions figées
-- Décision 1 : Conserver tous les symboles publics réexportés par `metrics/collector.py` (`collect_run_metrics`, `resolve_conversation_id_in_brain`, `resolve_gravity_window`, `slugify_label`, `suggest_auto_label`, etc.).
+- Décision 1 : Conserver tous les symboles publics et constantes réexportés par la façade `metrics/collector.py` (`collect_run_metrics`, `resolve_conversation_id_in_brain`, `resolve_gravity_window`, `slugify_label`, `suggest_auto_label`, et impérativement `METRICS_MARKER`, `METRICS_OPEN_MARKER`, `slugify_label` importés par `metrics/markdown_report.py:7`).
 - Décision 2 : Supprimer toute dépendance à `.bridge_links` dans `collector.py` et s'appuyer sur `_shared.transcript_reader` dans `transcript_index.py`.
 
 ## Périmètre (`<= 5` fichiers code hors tests/docs)

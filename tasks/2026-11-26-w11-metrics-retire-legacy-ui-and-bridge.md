@@ -30,12 +30,12 @@ Achever la suppression des reliquats hérités de `main` dans `gravity-metrics` 
   - `plugin/metrics/bridge_links.py` *(code supprimé, 5/5)*
   - `tests/test_metrics.py`, `tests/test_bridge_v030.py`, `tests/test_workflow_and_pending_v042.py` *(tests nettoyés de `bridge_links` / `mcp`, non-code)*
   - `CHANGELOG.md` *(entrée `[Unreleased]` en worktree)*
-- **Exclu :** fichiers de `gravity`, `gravity-workflow`, `gravity-architect`, `gravity-workshop`.
+- **Exclu :** fichiers de `gravity`, `gravity-workflow`, `gravity-architect`, `gravity-workshop` ; suppression `plugin/hooks/hook_runtime.py` (`TASK-MET-03d`).
 
 ## Ancres exactes
-- `plugin/mcp/ui/charts.py::render_charts (~L1-L218)` — *suppression finale du module UI hérité de `main`*
-- `plugin/mcp/ui/markdown_view.py::render_markdown_view (~L1-L221)` — *suppression finale du module UI hérité de `main`*
-- `plugin/mcp/ui/styles.py::CSS (~L1-L825)` — *suppression finale du module CSS hérité de `main`*
+- `plugin/mcp/ui/charts.py::CHARTS_JS (~L4-L218)` — *suppression finale du module UI hérité de `main`*
+- `plugin/mcp/ui/markdown_view.py::MARKDOWN_VIEW_JS (~L4-L221)` — *suppression finale du module UI hérité de `main`*
+- `plugin/mcp/ui/styles.py::WIDGET_CSS (~L4-L825)` — *suppression finale du module CSS hérité de `main`*
 - `plugin/mcp_config.json::mcpServers (~L1-L15)` — *suppression du manifeste MCP autonome*
 - `plugin/metrics/bridge_links.py::discover_bridge_links (~L1-L575)` — *suppression du module legacy `bridge_links.py`*
 

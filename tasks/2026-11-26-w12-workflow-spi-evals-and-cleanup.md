@@ -35,7 +35,7 @@ Créer `plugin/scripts/dashboard_provider.py` (`SPI-1`, `< 450` L) exposant l'é
 ## Ancres exactes
 - `plugin/scripts/dashboard_provider.py::get_workflow_view (~L1-L420)` — *new file : fournisseur `SPI-1` CLI (`--view workflow --since-signature --json`, `< 450` L)*
 - `plugin/config/module.json::schema_version (~L1-L40)` — *déclarer `dashboard` (`SPI-1`) et `signals.consumes` (`["session-metrics"]` `SPI-3`)*
-- `plugin/evals/cases.json::cases (~L1-L250)` — *nettoyer références `gravity-studio`/`gravity-bridge` et aligner sur `[dev]`*
+- `plugin/evals/cases.json (~L1-L179)` — *nettoyer références `gravity-studio`/`gravity-bridge` dans le tableau JSON racine et aligner sur `[dev]`*
 - `plugin/evals/run_suite.py::_is_workflow_runtime (~L29-L324)` — *vérifier maintien garde-fou `_is_workflow_runtime()` et `0` ref legacy*
 - `plugin/hooks/hook_runtime.py::read_stdin_text (~L1-L143)` — *suppression du module dupliqué (remplacé par `_shared.hook_runtime`)*
 

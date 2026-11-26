@@ -5,11 +5,11 @@
 - **Spec source :** `specs/2026-11-26-spec-ws-01-workshop-post-m4-alignment.md`
 - **Acceptance Criteria Covered :** `AC-1`, `AC-2`
 - **Date / Statut :** `2026-11-26` — `ready`
-- **Vague :** `14`
+- **Vague :** `15`
 - **Nom de vague :** `M4 Workshop — Post-M4 Alignment`
 - **Dépôt cible :** `gravity-workshop` (../gravity-workshop)
 - **Branche attendue :** `refonte/socle`
-- **Dépendances :** `2026-11-26-w13-gravity-audit-ecosystem-and-install, 2026-11-26-w9-architect-spi-dashboard-and-module`
+- **Dépendances :** `2026-11-26-w14-gravity-audit-ecosystem-and-install, 2026-11-26-w9-architect-spi-dashboard-and-module`
 - **Profil workflow :** `standard`
 
 ---
@@ -28,7 +28,7 @@ Aligner `projects.json` (v6), `ECOSYSTEM.md`, `ROADMAP.md`, `tracking/projects/*
 - **Exclu :** les 4 dépôts de code, `archives/`, `archive/pre-refonte-*`.
 
 ## Ancres exactes
-- `projects.json::projects (~L59-L146)` — *vérifier/aligner `verify_commands`, `shared_ssot`, `refonte_branch` et `schema_version: 6` post-M4*
+- `projects.json::projects (~L63-L147)` — *vérifier/aligner `atelier_id`, `verify_commands`, `shared_ssot`, `refonte_branch` et `schema_version: 6` post-M4*
 
 ## Invariants à respecter
 - Branche `refonte/socle`, UTF-8 sans BOM, LF, zéro chemin absolu machine, 100 % liens relatifs valides.
