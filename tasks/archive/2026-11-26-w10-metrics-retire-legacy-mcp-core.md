@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-MET-01`
 - **Spec source :** `specs/2026-11-26-spec-met-01-metrics-collector-locks-and-spi.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commit `refonte/socle` : `d15cd76`)*
 - **Vague :** `10`
 - **Nom de vague :** `M5 Metrics — Retire Legacy MCP Core`
 - **Dépôt cible :** `gravity-metrics` (../gravity-metrics)
@@ -43,9 +43,9 @@ Retirer la première tranche des modules MCP autonomes hérités de `main` (`plu
 - Branche `refonte/socle`, 0 import vers `plugin/mcp` restant dans `gravity-metrics`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] Les 5 fichiers `plugin/mcp/*` listés et `tests/test_mcp_server.py` supprimés proprement.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] Les 5 fichiers `plugin/mcp/*` listés et `tests/test_mcp_server.py` supprimés proprement.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest discover -s tests -p "test_*.py"
   ```

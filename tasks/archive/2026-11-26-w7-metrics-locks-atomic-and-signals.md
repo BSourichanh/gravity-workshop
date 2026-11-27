@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-MET-01`
 - **Spec source :** `specs/2026-11-26-spec-met-01-metrics-collector-locks-and-spi.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commit `refonte/socle` : `890fcdb`)*
 - **Vague :** `7`
 - **Nom de vague :** `M5 Metrics — Locks, Atomic I/O & Signals`
 - **Dépôt cible :** `gravity-metrics` (../gravity-metrics)
@@ -43,9 +43,9 @@ Corriger les deux bugs critiques de persistance dans `gravity-metrics` : remplac
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 550` L par module, verrous fail-closed Linux/Windows.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `save_history` atomique LF ; `history_lock`/`state_file_lock` fail-closed `TimeoutError` ; `signal_v1` émis dans `$GRAVITY_HOME/signals/session-metrics/`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `save_history` atomique LF ; `history_lock`/`state_file_lock` fail-closed `TimeoutError` ; `signal_v1` émis dans `$GRAVITY_HOME/signals/session-metrics/`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_lifecycle_and_ux_v050.py tests/test_neon_errors_cold_cache.py
   ```

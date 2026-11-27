@@ -26,13 +26,13 @@
 
 ## 4. Tasks & Pistes actives
 <!-- AUTO:START:project-tasks:gravity-metrics -->
-- **Tasks en attente (`tasks/`) :** 7 tasks M5 (`W6–W12`, `SPEC-MET-01`) en cours — voir [`TRACEABILITY.md`](../TRACEABILITY.md).
+- **Tasks en attente (`tasks/`) :** `0` *(7 tasks M5 `W6–W12` `SPEC-MET-01` archivées `done`, `refonte/socle` @ `ab17e65` — voir [`TRACEABILITY.md`](../TRACEABILITY.md))*.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-25-w2-gravity-metrics-cli-and-reports-wording.md`](../../tasks/archive/2026-11-25-w2-gravity-metrics-cli-and-reports-wording.md) (`done`)
-  - [`2026-11-25-w2-gravity-metrics-retire-mcp.md`](../../tasks/archive/2026-11-25-w2-gravity-metrics-retire-mcp.md) (`done`)
-  - [`2026-11-25-w3-gravity-metrics-mcp-update-and-ui.md`](../../tasks/archive/2026-11-25-w3-gravity-metrics-mcp-update-and-ui.md) (`done`)
-  - *(+23 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-26-w12-metrics-retire-hook-runtime.md`](../../tasks/archive/2026-11-26-w12-metrics-retire-hook-runtime.md) (`done`)
+  - [`2026-11-26-w6-metrics-split-collector.md`](../../tasks/archive/2026-11-26-w6-metrics-split-collector.md) (`done`)
+  - *(+31 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-metrics -->
 
 ### Pistes actives
-- **M5 EN COURS (`refonte/socle`) :** split `collector.py` (`< 750 L`), `_shared` (`file_lock` fail-closed, `atomic_io`, `signal_bus` `SPI-3`), `SPI-2` (`PreInvocation` actif), `SessionStart` `"enabled": false`, `SPI-1` `dashboard_provider.py`.
+- **M5 DONE (`refonte/socle` @ `ab17e65`) :** split `collector.py` (`< 750 L`), `_shared` (`file_lock` fail-closed, `atomic_io`, `signal_bus` `SPI-3`), `SPI-2` (`PreInvocation` actif), `SessionStart` `"enabled": false`, `SPI-1` `dashboard_provider.py`.
+- **M6 EN COURS :** validation unitaire Python 3.10+ nu, Tiers E2E 1–5 et `audit_ecosystem.py`.

@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-WF-01`
 - **Spec source :** `specs/2026-11-26-spec-wf-01-workflow-monoliths-and-hooks.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commit `refonte/socle` : `95f3a85`)*
 - **Vague :** `10`
 - **Nom de vague :** `M5 Workflow — Installer & Validators`
 - **Dépôt cible :** `gravity-workflow` (../gravity-workflow)
@@ -43,9 +43,9 @@ Remplacer le monolithe FAIL `gravity-workflow/install.py` (`1 762` L `[main]` / 
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, 11 flags CLI `C11` intacts, `< 350` L par module, permissions exécutables `chmod 0755` imposées sur `plugin/scripts/` et `plugin/hooks/` (correction des échecs `100644` hérités de `main` dans `test_install`/`test_validators`).
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `install.py ~75` L, chaque fichier `validators/*.py < 350` L ; `test_install.py`, `test_uninstall.py`, `test_validators.py` verts.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `install.py ~75` L, chaque fichier `validators/*.py < 350` L ; `test_install.py`, `test_uninstall.py`, `test_validators.py` verts.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_install.py tests/test_uninstall.py tests/test_validators.py
   ```

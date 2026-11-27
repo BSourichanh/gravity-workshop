@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-WF-01`
 - **Spec source :** `specs/2026-11-26-spec-wf-01-workflow-monoliths-and-hooks.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commit `refonte/socle` : `5f52683`)*
 - **Vague :** `9`
 - **Nom de vague :** `M5 Workflow — Worktrees, Swarm & Wave Runner`
 - **Dépôt cible :** `gravity-workflow` (../gravity-workflow)
@@ -43,9 +43,9 @@ Porter `workflows/{patch_apply,swarm_wave,wave_runner}.py` depuis `archive/pre-r
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 650` L par module, repli Snap `~/gravity-worktrees`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] Tous les modules `workflows/*.py` font `< 650` L chacun ; repli Snap `~/gravity-worktrees` vérifié.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] Tous les modules `workflows/*.py` font `< 650` L chacun ; repli Snap `~/gravity-worktrees` vérifié.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_swarm_wave.py tests/test_wave_runner.py
   ```

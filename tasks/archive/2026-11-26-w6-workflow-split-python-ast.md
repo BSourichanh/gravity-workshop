@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-WF-01`
 - **Spec source :** `specs/2026-11-26-spec-wf-01-workflow-monoliths-and-hooks.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commits `refonte/socle` : `17f4ddf`..`7fc618a`)*
 - **Vague :** `6`
 - **Nom de vague :** `M5 Workflow — Split Python AST`
 - **Dépôt cible :** `gravity-workflow` (../gravity-workflow)
@@ -41,9 +41,9 @@ Décomposer le monolithe FAIL `plugin/hooks/policy/python_ast.py` (`1 297` L `[m
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 650` L par module, couverture 17 outils & `PreToolUse` fail-closed intacte.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] Les 4 modules `python_ast*.py` font `< 650` L chacun (`0` FAIL/WARN monolithe).
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] Les 4 modules `python_ast*.py` font `< 650` L chacun (`0` FAIL/WARN monolithe).
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_safety_python_ast.py tests/test_safety_shell.py
   ```

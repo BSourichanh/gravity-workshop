@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-MET-01`
 - **Spec source :** `specs/2026-11-26-spec-met-01-metrics-collector-locks-and-spi.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commit `refonte/socle` : `ba976f8`)*
 - **Vague :** `11`
 - **Nom de vague :** `M5 Metrics — Retire Legacy UI & Bridge`
 - **Dépôt cible :** `gravity-metrics` (../gravity-metrics)
@@ -43,10 +43,10 @@ Achever la suppression des reliquats hérités de `main` dans `gravity-metrics` 
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 750` L sur tous les modules `plugin/*.py`, `validate.py --strict` vert.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `plugin/mcp/`, `plugin/mcp_config.json` et `plugin/metrics/bridge_links.py` totalement supprimés.
-- [ ] `100 %` des tests `gravity-metrics` et `validate.py --strict` passent avec 0 référence `gravity-studio`/`bridge_links` (hors alias historique `*-studio` documenté dans `workspace_resolver.py`).
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `plugin/mcp/`, `plugin/mcp_config.json` et `plugin/metrics/bridge_links.py` totalement supprimés.
+- [x] `100 %` des tests `gravity-metrics` et `validate.py --strict` passent avec 0 référence `gravity-studio`/`bridge_links` (hors alias historique `*-studio` documenté dans `workspace_resolver.py`).
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest discover -s tests -p "test_*.py"
   python3 plugin/scripts/validate.py --strict

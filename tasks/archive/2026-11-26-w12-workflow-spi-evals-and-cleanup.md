@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-WF-01`
 - **Spec source :** `specs/2026-11-26-spec-wf-01-workflow-monoliths-and-hooks.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commits `refonte/socle` : `1563d33`, `7fc618a`)*
 - **Vague :** `12`
 - **Nom de vague :** `M5 Workflow — SPI Provider, Evals & Cleanup`
 - **Dépôt cible :** `gravity-workflow` (../gravity-workflow)
@@ -43,9 +43,9 @@ Créer `plugin/scripts/dashboard_provider.py` (`SPI-1`, `< 450` L) exposant l'é
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 450` L, `validate.py --strict` vert, `SKILL.md <= 160` car., docs EN.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `dashboard_provider.py --view workflow --json` conforme `SPI-1` ; `hooks/hook_runtime.py` supprimé ; `0` hit `gravity-studio`/`gravity-bridge` dans `gravity-workflow`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `dashboard_provider.py --view workflow --json` conforme `SPI-1` ; `hooks/hook_runtime.py` supprimé ; `0` hit `gravity-studio`/`gravity-bridge` dans `gravity-workflow`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest discover -s tests -p "test_*.py"
   python3 plugin/scripts/validate.py --strict

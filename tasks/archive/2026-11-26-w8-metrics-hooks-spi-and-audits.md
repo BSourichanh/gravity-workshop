@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-MET-01`
 - **Spec source :** `specs/2026-11-26-spec-met-01-metrics-collector-locks-and-spi.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commit `refonte/socle` : `ee0e48b`)*
 - **Vague :** `8`
 - **Nom de vague :** `M5 Metrics — Hooks SPI-2 & Provider SPI-1`
 - **Dépôt cible :** `gravity-metrics` (../gravity-metrics)
@@ -44,9 +44,9 @@ Découpler `hooks/pre_invocation_metrics.py` via `SPI-2` (lecture dynamique de `
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 550` L par fichier créé/modifié, isolation `audits/agents/` RO.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `0` regex `/gravity-architect` codée en dur dans `pre_invocation_metrics.py` ; `dashboard_provider.py` conforme `SPI-1`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `0` regex `/gravity-architect` codée en dur dans `pre_invocation_metrics.py` ; `dashboard_provider.py` conforme `SPI-1`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_hook.py tests/test_audits_reader.py
   ```

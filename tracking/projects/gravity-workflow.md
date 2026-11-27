@@ -27,13 +27,13 @@
 
 ## 4. Tasks & Pistes actives
 <!-- AUTO:START:project-tasks:gravity-workflow -->
-- **Tasks en attente (`tasks/`) :** 7 tasks M5 (`W6–W12`, `SPEC-WF-01`) en cours — voir [`TRACEABILITY.md`](../TRACEABILITY.md).
+- **Tasks en attente (`tasks/`) :** `0` *(7 tasks M5 `W6–W12` `SPEC-WF-01` archivées `done`, `refonte/socle` @ `7fc618a` — voir [`TRACEABILITY.md`](../TRACEABILITY.md))*.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-25-w1-gravity-workflow-live-progress.md`](../../tasks/archive/2026-11-25-w1-gravity-workflow-live-progress.md) (`superseded -> TASK-WF-03`)
-  - [`2026-11-25-w1-workflow-fix-untracked-patch.md`](../../tasks/archive/2026-11-25-w1-workflow-fix-untracked-patch.md) (`done`)
-  - [`2026-11-25-w2-workflow-swarm-wave-cli.md`](../../tasks/archive/2026-11-25-w2-workflow-swarm-wave-cli.md) (`done`)
-  - *(+17 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-26-w12-workflow-spi-evals-and-cleanup.md`](../../tasks/archive/2026-11-26-w12-workflow-spi-evals-and-cleanup.md) (`done`)
+  - [`2026-11-26-w6-workflow-split-python-ast.md`](../../tasks/archive/2026-11-26-w6-workflow-split-python-ast.md) (`done`)
+  - *(+25 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-workflow -->
 
 ### Pistes actives
-- **M5 EN COURS (`refonte/socle`) :** split `< 800 L` (`python_ast`, `inline_scripts`, `profile_engine`, `patch_apply`), `_shared` + `SPI-1`/`SPI-3`, `SessionStart` `harness-session-caveman` `"enabled": false`.
+- **M5 DONE (`refonte/socle` @ `7fc618a`) :** split `< 800 L`, `_shared` + `SPI-1`/`SPI-3`, `SessionStart` `"enabled": false` (`PreInvocation`/`PreToolUse`/`PostToolUse`/`Stop` actifs).
+- **M6 EN COURS :** validation unitaire Python 3.10+ nu, Tiers E2E 1–5 et `audit_ecosystem.py`.

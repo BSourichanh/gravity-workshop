@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-MET-01`
 - **Spec source :** `specs/2026-11-26-spec-met-01-metrics-collector-locks-and-spi.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commit `refonte/socle` : `bbd7c19`)*
 - **Vague :** `6`
 - **Nom de vague :** `M5 Metrics — Split Collector`
 - **Dépôt cible :** `gravity-metrics` (../gravity-metrics)
@@ -43,9 +43,9 @@ Décomposer le monolithe critique `plugin/metrics/collector.py` (`2 975` L `[mai
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 750` L par module, zéro import `bridge_links`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] Chacun des 5 modules (`collector.py` + 4 sous-modules) fait `< 750` L (`0` WARN `--strict`).
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] Chacun des 5 modules (`collector.py` + 4 sous-modules) fait `< 750` L (`0` WARN `--strict`).
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_metrics.py tests/test_workflow_precision_v043.py
   ```

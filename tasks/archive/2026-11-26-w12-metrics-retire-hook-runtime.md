@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-MET-01`
 - **Spec source :** `specs/2026-11-26-spec-met-01-metrics-collector-locks-and-spi.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commits `refonte/socle` : `f86a890`, `ab17e65`)*
 - **Vague :** `12`
 - **Nom de vague :** `M5 Metrics — Retire Hook Runtime`
 - **Dépôt cible :** `gravity-metrics` (../gravity-metrics)
@@ -35,10 +35,10 @@ Supprimer définitivement le module utilitaire dupliqué `plugin/hooks/hook_runt
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `0` import de `hooks.hook_runtime`, `validate.py --strict` vert.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `plugin/hooks/hook_runtime.py` supprimé ; `0` occurrence d'import `hook_runtime` hors `_shared.hook_runtime`.
-- [ ] `validate.py --strict` et `100 %` de la suite unitaire `gravity-metrics` verts.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `plugin/hooks/hook_runtime.py` supprimé ; `0` occurrence d'import `hook_runtime` hors `_shared.hook_runtime`.
+- [x] `validate.py --strict` et `100 %` de la suite unitaire `gravity-metrics` verts.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest discover -s tests -p "test_*.py"
   python3 plugin/scripts/validate.py --strict

@@ -13,8 +13,8 @@
 |---|---|---|---|---|---|
 | **Gravity Core + SSOT** (`../gravity`) | `v0.3.0` (`b7995a4`) | `854114e` (`+22`) | `refonte/socle` (`9815d61`, M4 DONE) | `0.3.0` | [`gravity.md`](tracking/projects/gravity.md) |
 | **Gravity Architect** (`../gravity-architect`) | `v0.5.1` (`d1dc3c9`) | `673a582` (`+14`, WIP `ed9e78e`) | `refonte/socle` (`250d5c2`, M4 DONE) | `0.5.1` | [`gravity-architect.md`](tracking/projects/gravity-architect.md) |
-| **Gravity Workflow** (`../gravity-workflow`) | `v0.4.0` (`658d8b9`) | `cab1056` (`+13`) | `refonte/socle` (M5 EN COURS) | `0.4.0` | [`gravity-workflow.md`](tracking/projects/gravity-workflow.md) |
-| **Gravity Metrics** (`../gravity-metrics`) | `v0.5.1` (`773f4c6`) | `94bf14c` (`+16`) | `refonte/socle` (M5 EN COURS) | `0.5.1` | [`gravity-metrics.md`](tracking/projects/gravity-metrics.md) |
+| **Gravity Workflow** (`../gravity-workflow`) | `v0.4.0` (`658d8b9`) | `cab1056` (`+13`) | `refonte/socle` (`7fc618a`, M5 DONE) | `0.4.0` | [`gravity-workflow.md`](tracking/projects/gravity-workflow.md) |
+| **Gravity Metrics** (`../gravity-metrics`) | `v0.5.1` (`773f4c6`) | `94bf14c` (`+16`) | `refonte/socle` (`ab17e65`, M5 DONE) | `0.5.1` | [`gravity-metrics.md`](tracking/projects/gravity-metrics.md) |
 <!-- AUTO:END:ecosystem-projects -->
 
 ## 2. Veille Antigravity
@@ -32,8 +32,8 @@ Impacts : [`IMPACT.md`](tracking/antigravity/IMPACT.md) · Audits : [`agents`](a
 
 <!-- AUTO:START:ecosystem-artifacts -->
 - **Socle normatif (`M1`):** [`00-INDEX.md`](docs/conception/00-INDEX.md) (`12` `SPEC-*` validées dans `specs/`, `gravity_shared` + `SPI-1..4`, directive `SessionStart` `"enabled": false`).
-- **Tasks actives (`tasks/`):** `16` tasks restantes (`14` M5 `gravity-workflow`/`gravity-metrics` `W6–W12`, `2` M6 `W16–W17`, voir [`TRACEABILITY.md`](tracking/TRACEABILITY.md)).
-- **Archives (`specs/archive/`, `tasks/archive/`):** `47` specs et `129` tasks (`110` pré-refonte/M2 + `5` M3 + `14` M4 `done`, voir [`_RECONCILIATION.md`](specs/archive/_RECONCILIATION.md)).
+- **Tasks actives (`tasks/`):** `2` tasks restantes (`2` M6 `W16–W17`, voir [`TRACEABILITY.md`](tracking/TRACEABILITY.md)).
+- **Archives (`specs/archive/`, `tasks/archive/`):** `47` specs et `143` tasks (`110` pré-refonte/M2 + `5` M3 + `14` M4 `done` + `14` M5 `done`, voir [`_RECONCILIATION.md`](specs/archive/_RECONCILIATION.md)).
 <!-- AUTO:END:ecosystem-artifacts -->
 
 ## 4. Hygiène & Feuille de route (`M4–M6`)
@@ -41,11 +41,10 @@ Impacts : [`IMPACT.md`](tracking/antigravity/IMPACT.md) · Audits : [`agents`](a
 ### Alertes
 <!-- AUTO:START:ecosystem-hygiene -->
 - `archive/pre-refonte-dev` (`+22`/`+14`/`+13`/`+16` commits) et `archive/pre-refonte-wip` (`ed9e78e`, `83a8a7e`) figés en référence RO (`R3`).
-- `M3` (`gravity@f870405`) & `M4` (`gravity@9815d61` `188/188` tests, `gravity-architect@250d5c2` `76/76` tests, `TASK-WS-03`) **DONE** sur `refonte/socle`.
-- `M5` EN COURS (`gravity-workflow`, `gravity-metrics`) : split `< 800 L` (`collector.py`, `python_ast.py`, `inline_scripts.py`, `profile_engine.py`, `patch_apply.py`), `_shared`, `SPI-1..3`, `SessionStart` `"enabled": false` (`PreInvocation` actif).
+- `M3` (`gravity@f870405`), `M4` (`gravity@9815d61` `188/188` tests, `gravity-architect@250d5c2` `76/76` tests, `TASK-WS-03`) & `M5` (`gravity-metrics@ab17e65`, `gravity-workflow@7fc618a`) **DONE** sur `refonte/socle`.
+- `M6` EN COURS *(porte de vérification)* : suites unitaires Python 3.10+ nu, Tiers E2E 1–5, parité Linux/Windows, `sync_shared.py --check`, `audit_ecosystem.py --verify-parallel --strict --check-installed`.
 <!-- AUTO:END:ecosystem-hygiene -->
 
 ### Pistes actives (`ROADMAP.md`)
-- **M1–M4 DONE (`refonte/socle`):** conception, gouvernance PM, `gravity_shared` (`SPI-4`), `gravity` (`SPI-1`, CLI/audit `< 750 L`), `gravity-architect` (`waves.py`, `atelier_status.py`, `dashboard_provider.py`), `gravity-workshop` (`TASK-WS-03`).
-- **M5 EN COURS (`SPEC-WF-01`, `SPEC-MET-01`):** refonte modulaire `gravity-workflow` & `gravity-metrics` (`W6–W12`).
-- **M6 Planifié (`SPEC-GOV-03`):** Python 3.10+ nu, Tiers E2E 1–5, `sync_shared.py --check`, `audit_ecosystem.py --verify-parallel --strict --check-installed`.
+- **M1–M5 DONE (`refonte/socle`):** conception, gouvernance PM, `gravity_shared` (`SPI-4`), `gravity` (`SPI-1`), `gravity-architect`, `gravity-workshop` (`TASK-WS-03`), `gravity-workflow` (`7fc618a`), `gravity-metrics` (`ab17e65`).
+- **M6 EN COURS (`SPEC-GOV-03`):** Python 3.10+ nu, Tiers E2E 1–5, `sync_shared.py --check`, `audit_ecosystem.py --verify-parallel --strict --check-installed`.

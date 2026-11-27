@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-MET-01`
 - **Spec source :** `specs/2026-11-26-spec-met-01-metrics-collector-locks-and-spi.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commit `refonte/socle` : `52b3e93`)*
 - **Vague :** `9`
 - **Nom de vague :** `M5 Metrics — Installer, Validator, CLI & Resolver`
 - **Dépôt cible :** `gravity-metrics` (../gravity-metrics)
@@ -43,9 +43,9 @@ Remplacer `gravity-metrics/install.py` (`631` L `[main]` / `767` L `[dev]`) par 
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `install.py ~70` L, `validate.py < 300` L, `SKILL.md <= 160` car., docs EN.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `cli.py` 10 sous-commandes `--json` sans `--bridge-db` ; `metrics/__init__.py` sans `bridge_links`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `cli.py` 10 sous-commandes `--json` sans `--bridge-db` ; `metrics/__init__.py` sans `bridge_links`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_install.py tests/test_validate.py tests/test_technical_and_workspace.py
   ```

@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-WF-01`
 - **Spec source :** `specs/2026-11-26-spec-wf-01-workflow-monoliths-and-hooks.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commit `refonte/socle` : `f5ec293`)*
 - **Vague :** `11`
 - **Nom de vague :** `M5 Workflow — Hooks Shared Runtime`
 - **Dépôt cible :** `gravity-workflow` (../gravity-workflow)
@@ -43,9 +43,9 @@ Migrer tous les hooks restants (`pre_tool_guard.py`, `post_tool_format.py`, `ses
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 750` L par module, fail-closed `EC-2`, permissions exécutables `chmod 0755` préservées sur tous les scripts sous `plugin/hooks/` et `plugin/scripts/` (fix `100644` hérité de `main`).
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `0` import de `hooks.hook_runtime` dans `plugin/hooks/`.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `0` import de `hooks.hook_runtime` dans `plugin/hooks/`.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_hooks_runtime.py tests/test_caveman.py tests/test_safety_shell.py
   ```

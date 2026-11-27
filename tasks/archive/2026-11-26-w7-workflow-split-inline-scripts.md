@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-WF-01`
 - **Spec source :** `specs/2026-11-26-spec-wf-01-workflow-monoliths-and-hooks.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-26` — `done` *(commit `refonte/socle` : `ed3abd8`)*
 - **Vague :** `7`
 - **Nom de vague :** `M5 Workflow — Split Inline Scripts`
 - **Dépôt cible :** `gravity-workflow` (../gravity-workflow)
@@ -39,9 +39,9 @@ Décomposer le monolithe WARN `plugin/hooks/policy/inline_scripts.py` (`1 379` L
 - Branche `refonte/socle`, 100 % stdlib Python 3.10+, `< 600` L par module, fail-closed `EC-2`.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `inline_scripts.py`, `js_eval.py` et `stdin_inspect.py` font `< 600` L chacun.
-- [ ] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `inline_scripts.py`, `js_eval.py` et `stdin_inspect.py` font `< 600` L chacun.
+- [x] Entrée `[Unreleased]` ajoutée dans `CHANGELOG.md` en worktree.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -m unittest tests/test_safety_inline_scripts.py tests/test_safety_paths.py
   ```
