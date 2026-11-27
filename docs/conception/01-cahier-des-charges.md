@@ -133,7 +133,7 @@ Chaque groupe de fonctionnalités (`#1` à `#30`) est rattaché à un identifian
 | Fichier cible | LOC `dev` (`archive/pre-refonte-dev`) | LOC `main` | Statut audit | Plan de décomposition SRP (M3–M5) |
 |---|---|---|---|---|
 | `gravity-metrics/plugin/metrics/collector.py` | **3 588 L** | 2 975 L | **FAIL** (`> 1500`) | Scinder en 5 modules (`< 750` L) : `prompt_classifier.py`, `transcript_index.py` (via `_shared.transcript_reader`), `agent_tree.py`, `milestone_analyzer.py`, `collector.py` (façade d'agrégation). |
-| `gravity-workflow/plugin/hooks/policy/python_ast.py` | **1 976 L** | 1 297 L | **FAIL** (`> 1500`) | Scinder en 4 modules (`< 650` L) : `python_ast_eval.py`, `python_ast_imports.py`, `python_ast_readonly.py`, `python_ast.py` (walkers & entrypoint). |
+| `gravity-workflow/plugin/hooks/policy/python_ast.py` | **1 976 L** | 1 297 L | **FAIL** (`> 1500`) | Scinder en 8 modules (`< 650` L) : `python_ast.py`, `python_ast_eval.py`, `python_ast_imports.py`, `python_ast_readonly.py`, `python_ast_state.py`, `python_ast_flow.py`, `python_ast_cands.py`, `python_ast_calls.py`. |
 | `gravity-workflow/install.py` *(racine)* | **1 877 L** | 1 762 L | **FAIL** (`> 1500`) | Remplacer par lanceur mince (`~70` L) déléguant à `_shared.installer_core` (`DEC-ARCH-01`). |
 | `gravity/plugin/scripts/init_env.py` | **1 420 L** | 864 L | **WARN** (`> 800`) | Scinder en `core/doctor.py` (`< 550` L), `core/overview.py` (`< 400` L), `scripts/init_env.py` (`< 500` L). |
 | `gravity-workflow/plugin/hooks/policy/inline_scripts.py` | **1 379 L** | 1 379 L | **WARN** (`> 800`) | Extraire `policy/js_eval.py` (`~540` L) et `policy/stdin_inspect.py` (`~250` L) ; garder `inline_scripts.py` (`~580` L). |

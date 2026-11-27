@@ -2,12 +2,12 @@
 
 <!-- AUTO:START:project-meta:gravity-workflow -->
 - **Dépôt :** `../gravity-workflow`
-- **Rôle :** Harnais multi-agents, workflows orchestrateurs, garde-fous fail-closed, evals et /caveman
-- **Release (`main`) :** `v0.4.0` (`658d8b9`) — [`CHANGELOG.md`](../../../gravity-workflow/CHANGELOG.md)
+- **Rôle :** Harnais multi-agents, orchestration Swarm/run_workflow, garde-fous fail-closed, evals et /caveman
+- **Release (`main`) :** `v0.4.0` (`39eb9be`) — [`CHANGELOG.md`](../../../gravity-workflow/CHANGELOG.md)
 - **Branche `dev` :** `cab1056` (`+13` vs `main`, +13 post-`v0.4.0`), manifeste `0.4.0`
 - **Installé local :** `0.4.0` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
-- **Dernière synchro :** `2026-11-26`
+- **Dernière synchro :** `2026-11-27`
 <!-- AUTO:END:project-meta:gravity-workflow -->
 
 ---
@@ -15,25 +15,25 @@
 ## 1. Architecture actuelle
 - **Orchestrateur (`plugin/`) :** 9 champs, `module.json` v1 (`workflow`, `ui.mode: "none"`), hooks `PreToolUse`/`PostToolUse`/`Stop` actifs + `SessionStart` `harness-session-caveman` (`"enabled": false` ; `/caveman` & script préservés), 3 profils (`evo`, `--no-verify`), `evals`.
 - **Pipelines (`wave_runner.py`, `review_pipeline.py`, `patch_apply.py`) :** `run_workflow` `parallel` *fail-isolated* en worktrees (`$GRAVITY_HOME/workflow/worktrees/`), skip `Planner` sur `plan_file`, watchdogs `900s`/`360s`, auto-apply `dev` + `try/finally` cleanup.
-- **Garde-fous & install (`hooks/policy/`, `validators/`, `install.py`, `tests/`) :** `PreToolUse` (7 modules), `plugin_validator.py`, `tests/` `< 60s` (`test_fresh_install_and_strict_validation`, `test_rollback_on_validation_failure`).
+- **Garde-fous & install (`hooks/policy/`, `validators/`, `install.py`, `tests/`) :** `PreToolUse` (`8` modules `python_ast*.py < 650 L`, `3` modules `inline_scripts`), `_shared/`, `tests/` (`106/106` + `75/75`).
 
 ## 2. Dernière release (`v0.4.0` — `2026-11-24`)
-- **`v0.4.0` (`658d8b9`) :** `test_unit.py` (`9` suites), `hooks/policy/` (`7` modules), retrait sidecar `4789`, `install --strict` (`11/11`), `44/44` unit ([CHANGELOG](../../../gravity-workflow/CHANGELOG.md)).
+- **`v0.4.0` (`658d8b9`, `main` refonte `39eb9be`) :** `test_unit.py` (`75/75`), `hooks/policy/` modulaire, `_shared/`, `SPI-1`/`SPI-3`, `SessionStart` off ([CHANGELOG](../../../gravity-workflow/CHANGELOG.md)).
 - **`0.3.0` (`c2f5fbc`) :** 3 profils, `$GRAVITY_HOME/workflow`, `evo`, `metrics_signals.py`.
 
 ## 3. Invariants (source unique)
-- **`refonte/socle`** (base `main`, archive `dev` `cab1056` RO) ; **KISS/YAGNI/DRY/SOLID/CUPID** ; **100 % stdlib Python 3.10+** ; `_shared/` SHA-256 (`DEC-ARCH-01`) + `SPI-1` / `SPI-3` ; `"python3"` (`hooks.json`).
+- **`main` post-refonte (`39eb9be`, `archive/pre-refonte-dev` `cab1056` RO) ;** **KISS/YAGNI/DRY/SOLID/CUPID** ; **100 % stdlib 3.10+** ; `_shared/` SHA-256 (`DEC-ARCH-01`) + `SPI-1` / `SPI-3` ; `"python3"` (`hooks.json`).
 - Vérifs : `plugin/scripts/validate.py --strict`, `validate.py --workspace workspace-template --strict`, `plugin/scripts/test_unit.py`, `unittest discover -s tests`.
 
 ## 4. Tasks & Pistes actives
 <!-- AUTO:START:project-tasks:gravity-workflow -->
-- **Tasks en attente (`tasks/`) :** `0` *(7 tasks M5 `W6–W12` `SPEC-WF-01` archivées `done`, `refonte/socle` @ `7fc618a` — voir [`TRACEABILITY.md`](../TRACEABILITY.md))*.
+- **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-26-w12-workflow-spi-evals-and-cleanup.md`](../../tasks/archive/2026-11-26-w12-workflow-spi-evals-and-cleanup.md) (`done`)
-  - [`2026-11-26-w6-workflow-split-python-ast.md`](../../tasks/archive/2026-11-26-w6-workflow-split-python-ast.md) (`done`)
-  - *(+25 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-26-w7-workflow-split-inline-scripts.md`](../../tasks/archive/2026-11-26-w7-workflow-split-inline-scripts.md) (`done`)
+  - [`2026-11-26-w8-workflow-profile-evo-and-signals.md`](../../tasks/archive/2026-11-26-w8-workflow-profile-evo-and-signals.md) (`done`)
+  - [`2026-11-26-w9-workflow-worktrees-swarm-and-runner.md`](../../tasks/archive/2026-11-26-w9-workflow-worktrees-swarm-and-runner.md) (`done`)
+  - *(+24 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-workflow -->
 
 ### Pistes actives
-- **M5 DONE (`refonte/socle` @ `7fc618a`) :** split `< 800 L`, `_shared` + `SPI-1`/`SPI-3`, `SessionStart` `"enabled": false` (`PreInvocation`/`PreToolUse`/`PostToolUse`/`Stop` actifs).
-- **M6 EN COURS :** validation unitaire Python 3.10+ nu, Tiers E2E 1–5 et `audit_ecosystem.py`.
+- **M1–M6 DONE (`main` @ `39eb9be`, réinstallé localement) :** `8` modules `python_ast*.py < 650 L`, `_shared` + `SPI-1`/`SPI-3`, `SessionStart` `"enabled": false`, `106/106` + `75/75` tests (`VICTORY CONFIRMED`).

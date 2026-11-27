@@ -1,6 +1,6 @@
 # Matrice de Traçabilité 1:1 & Règles Anti-Dérive IA (`R2`, `M2–M6`)
 
-> **Branche cible :** `refonte/socle` (`gravity-workshop`, issue de `refonte/conception` @ `e36789a`)  
+> **État Git :** `M1–M6` `DONE` (`VICTORY CONFIRMED`) — `refonte/socle` fusionnée `--ff-only` dans `main` (`gravity-workshop`, issue de `refonte/conception` @ `e36789a`)  
 > **Référentiels :** [`docs/conception/00-INDEX.md`](../docs/conception/00-INDEX.md) · [`01-cahier-des-charges.md`](../docs/conception/01-cahier-des-charges.md) · [`05-gouvernance-pm-et-plan-execution.md`](../docs/conception/05-gouvernance-pm-et-plan-execution.md) · [`docs/workflows/anti-drift-gates.md`](../docs/workflows/anti-drift-gates.md)
 
 ---
@@ -26,16 +26,16 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 |---|---|---|---|---|---|
 | **`R1` / `AC-1`** | Conception 5 projets, userflows, diagrammes, arbitrage `DEC-ARCH-01` (C2) | `00..05.md` (`e36789a`) | `SPEC-GOV-01`, `SPEC-WS-01` | `TASK-WS-01` *(done)*, `TASK-WS-03` *(done)* | `M1` (done), `M2` (done), `M4` (done) |
 | **`R2` / `AC-2`** | Gouvernance PM conventionnelle, anti-dérive IA & traçabilité 1:1 | `01 § 2, § 6.2`, `05 § 1–2, § 4` | `SPEC-GOV-01`, `SPEC-GOV-02`, `SPEC-WS-01` | `TASK-WS-01` *(done)*, `TASK-ARCH-01` *(done)*, `TASK-WS-03` *(done)* | `M2` (done), `M4` (done) |
-| **`R3` / `AC-3`** | Préservation WIP/`dev` (`archive/pre-refonte-*`) & base propre `refonte/socle` | `04 § 1`, `05 § 3`, `00 § 4` | `SPEC-GOV-01`, `SPEC-GOV-03` | `TASK-WS-02` *(done)*, `TASK-E2E-02` | `M1` (done), `M2` (done), `M6` |
-| **`R4` / `AC-4`** | 100 % stdlib Python 3.10+ (0 dépendance) & parité Linux/Windows | `01 § 5.2, § 6.1`, `02 § F6` | `SPEC-SHARED-01..03`, `SPEC-CORE-01..02`, `SPEC-ARCH-01`, `SPEC-WF-01`, `SPEC-MET-01`, `SPEC-GOV-03` | `TASK-SHARED-01..05` *(done)*, `M4` *(done)*, `M5` *(done)*, `TASK-E2E-01`, `TASK-E2E-02` | `M3` (done), `M4` (done), `M5` (done), `M6` |
-| **`AC-5`** | 100 % des suites unitaires des 5 projets passent après dernière modif | `01 § 6.2`, `05 § 4–5` | Toutes les `12` `SPEC-*` | Tous les `TASK-*` (`M3–M5` *done*) + `TASK-E2E-01`, `TASK-E2E-02` | `M3–M5` (done), `M6` |
-| **`AC-6`** | `audit_ecosystem.py --verify-parallel --strict` & `--check-installed` (`0 FAIL`) | `01 § 2.1, § 5.1`, `05 § 2, § 4` | `SPEC-CORE-02`, `SPEC-GOV-03` | `TASK-CORE-05` *(done)*, `TASK-E2E-02` | `M4` (done), `M6` |
-| **`EC-1`** | Audit strict monolithes (`collector`, `python_ast`), SHA-256 & install sync | `01 § 3 EC-1` | `SPEC-CORE-01..02`, `SPEC-WF-01`, `SPEC-MET-01`, `SPEC-GOV-03` | `TASK-CORE-02a..05` *(done)*, `TASK-WF-01a..04c` *(done)*, `TASK-MET-01a..03d` *(done)*, `TASK-E2E-02` | `M4` (done), `M5` (done), `M6` |
+| **`R3` / `AC-3`** | Préservation WIP/`dev` (`archive/pre-refonte-*`) & base propre `refonte/socle` -> `main` | `04 § 1`, `05 § 3`, `00 § 4` | `SPEC-GOV-01`, `SPEC-GOV-03` | `TASK-WS-02` *(done)*, `TASK-E2E-02` *(done)* | `M1` (done), `M2` (done), `M6` (done) |
+| **`R4` / `AC-4`** | 100 % stdlib Python 3.10+ (0 dépendance) & parité Linux/Windows | `01 § 5.2, § 6.1`, `02 § F6` | `SPEC-SHARED-01..03`, `SPEC-CORE-01..02`, `SPEC-ARCH-01`, `SPEC-WF-01`, `SPEC-MET-01`, `SPEC-GOV-03` | `TASK-SHARED-01..05` *(done)*, `M4` *(done)*, `M5` *(done)*, `TASK-E2E-01` *(done)*, `TASK-E2E-02` *(done)* | `M3` (done), `M4` (done), `M5` (done), `M6` (done) |
+| **`AC-5`** | 100 % des suites unitaires des 5 projets passent après dernière modif | `01 § 6.2`, `05 § 4–5` | Toutes les `12` `SPEC-*` | Tous les `TASK-*` (`M3–M6` *done*) | `M3–M6` (done) |
+| **`AC-6`** | `audit_ecosystem.py --verify-parallel --strict` & `--check-installed` (`0 FAIL`) | `01 § 2.1, § 5.1`, `05 § 2, § 4` | `SPEC-CORE-02`, `SPEC-GOV-03` | `TASK-CORE-05` *(done)*, `TASK-E2E-02` *(done)* | `M4` (done), `M6` (done) |
+| **`EC-1`** | Audit strict monolithes (`collector`, `python_ast`), SHA-256 & install sync | `01 § 3 EC-1` | `SPEC-CORE-01..02`, `SPEC-WF-01`, `SPEC-MET-01`, `SPEC-GOV-03` | `TASK-CORE-02a..05` *(done)*, `TASK-WF-01a..04c` *(done)*, `TASK-MET-01a..03d` *(done)*, `TASK-E2E-02` *(done)* | `M4` (done), `M5` (done), `M6` (done) |
 | **`EC-2`** | `PreToolUse` fail-closed (`force_ask` exit `0` sur stdin vide/invalide/erreur) | `01 § 3 EC-2` | `SPEC-SHARED-01`, `SPEC-WF-01` | `TASK-SHARED-01` *(done)*, `TASK-WF-01a/b` *(done)*, `TASK-WF-04b` *(done)* | `M3` (done), `M5` (done) |
 | **`EC-3`** | `waves.py` fail-closed (`<= 5`, `max 1/repo/wave`, DAG, `::`/`~L`, `Spec source`) | `01 § 3 EC-3` | `SPEC-GOV-02`, `SPEC-ARCH-01` | `TASK-ARCH-01` *(done)*, `TASK-ARCH-03a` *(done)* | `M2`/`M4` (done) |
 | **`EC-4`** | `bundle.py --import` validation ZIP 100 % en mémoire avant écriture | `01 § 3 EC-4` | `SPEC-SHARED-01`, `SPEC-CORE-02` | `TASK-SHARED-01` *(done)*, `TASK-CORE-03b` *(done)* | `M3` (done), `M4` (done) |
 | **`EC-5`** | `PreInvocation` `/gravity-architect` (0-token) & `metrics` (`capture_policy` `SPI-2`) | `01 § 3 EC-5` | `SPEC-ARCH-01`, `SPEC-MET-01` | `TASK-ARCH-02` *(done)*, `TASK-ARCH-03b` *(done)*, `TASK-MET-02` *(done)* | `M4` (done), `M5` (done) |
-| **`EC-6`** | Confinement Snap `/snap/bin/agy` (worktrees `~/gravity-worktrees`, tmp non caché) | `01 § 3 EC-6` | `SPEC-SHARED-02`, `SPEC-CORE-02`, `SPEC-WF-01`, `SPEC-GOV-03` | `TASK-SHARED-04` *(done)*, `TASK-CORE-04..05` *(done)*, `TASK-WF-03` *(done)*, `TASK-E2E-02` | `M3–M5` (done), `M6` |
+| **`EC-6`** | Confinement Snap `/snap/bin/agy` (worktrees `~/gravity-worktrees`, tmp non caché) | `01 § 3 EC-6` | `SPEC-SHARED-02`, `SPEC-CORE-02`, `SPEC-WF-01`, `SPEC-GOV-03` | `TASK-SHARED-04` *(done)*, `TASK-CORE-04..05` *(done)*, `TASK-WF-03` *(done)*, `TASK-E2E-02` *(done)* | `M3–M6` (done) |
 
 ---
 
@@ -56,7 +56,7 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | **`SPI-1`** | Dashboard Provider SPI (`spi.py` -> `*/scripts/dashboard_provider.py`) | `SPEC-SHARED-03`, `SPEC-CORE-01`, `SPEC-ARCH-01`, `SPEC-WF-01`, `SPEC-MET-01` | `TASK-SHARED-05` *(done)*, `TASK-CORE-01a/b/c` *(done)*, `TASK-ARCH-03b` *(done)*, `TASK-WF-04c` *(done)*, `TASK-MET-02` *(done)* |
 | **`SPI-2`** | `capture_policy` dans `module.json` -> `core/modules.json` -> `pre_invocation_metrics` | `SPEC-SHARED-03`, `SPEC-CORE-02`, `SPEC-ARCH-01`, `SPEC-MET-01` | `TASK-SHARED-05` *(done)*, `TASK-CORE-03a` *(done)*, `TASK-ARCH-03b` *(done)*, `TASK-MET-02` *(done)* |
 | **`SPI-3`** | Bus `signal_v1` (`$GRAVITY_HOME/signals/session-metrics/<slug>.json`) | `SPEC-SHARED-03`, `SPEC-WF-01`, `SPEC-MET-01` | `TASK-SHARED-05` *(done)*, `TASK-MET-01b` *(done)*, `TASK-MET-02` *(done)*, `TASK-WF-02` *(done)*, `TASK-WF-04c` *(done)* |
-| **`SPI-4`** | SSOT `gravity/shared/gravity_shared/` -> `*/plugin/_shared/` + `plugin/.shared_manifest.json` | `SPEC-SHARED-01..03`, `SPEC-CORE-02` | `TASK-SHARED-01..05` *(done)*, `TASK-CORE-05` *(done)*, `TASK-E2E-02` |
+| **`SPI-4`** | SSOT `gravity/shared/gravity_shared/` -> `*/plugin/_shared/` + `plugin/.shared_manifest.json` | `SPEC-SHARED-01..03`, `SPEC-CORE-02` | `TASK-SHARED-01..05` *(done)*, `TASK-CORE-05` *(done)*, `TASK-E2E-02` *(done)* |
 
 ---
 
@@ -84,7 +84,7 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | `install.py`, `plugin/scripts/validate.py`, `plugin/config/module.json`, `plugin/hooks.json` | Slimmés/Alignés | `SPEC-CORE-02` | `TASK-CORE-04` (`W13` *done*) |
 | `plugin/dashboard/providers/workflow_provider.py` | **Supprimé** | `SPEC-CORE-02` | `TASK-CORE-04` (`W13` *done*) |
 | `scripts/{audit_ecosystem,audit_checks,ecosystem_install}.py` | Rééquilibrés/Portés | `SPEC-CORE-02` | `TASK-CORE-05` (`W14` *done*) |
-| Vérification Python 3.10+ nu, `sync_shared --check`, `audit_ecosystem --strict`, E2E Tiers 1–5 | Validation finale | `SPEC-GOV-03` | `TASK-E2E-01` (`W16`), `TASK-E2E-02` (`W17`) |
+| Vérification Python 3.10+ nu, `sync_shared --check`, `audit_ecosystem --strict`, E2E Tiers 1–5 | Validation finale *(done)* | `SPEC-GOV-03` | `TASK-E2E-01` (`W16` *done*), `TASK-E2E-02` (`W17` *done*) |
 
 ### 4.2 `gravity-architect` (M2/M4 `W6–W9`)
 | Module / Fichier | Action | `SPEC-*` | `TASK-*` (Vague) |
@@ -95,11 +95,11 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | `plugin/core/{waves,git_collector,renderers}.py`, `plugin/scripts/{init_workspace,sync_tracking}.py` | `wave_name`, WIP `ed9e78e`, `_shared` | `SPEC-ARCH-01` | `TASK-ARCH-03a` (`W8` *done*) |
 | `plugin/scripts/dashboard_provider.py`, `plugin/config/module.json` | Créé (`SPI-1`) + `SPI-2` | `SPEC-ARCH-01` | `TASK-ARCH-03b` (`W9` *done*) |
 
-### 4.3 `gravity-workflow` (M5 `W6–W12`, `7fc618a` *done*)
+### 4.3 `gravity-workflow` (M5 `W6–W12`, `1cb32d6` *done*)
 | Module / Fichier | Action | `SPEC-*` | `TASK-*` (Vague) |
 |---|---|---|---|
 | `.gitattributes` | Créé (`eol=lf`) | `SPEC-GOV-01` | `TASK-WS-02` *(done)* |
-| `plugin/hooks/policy/{python_ast,python_ast_eval,python_ast_imports,python_ast_readonly}.py` | Scindés (`< 650` L) | `SPEC-WF-01` | `TASK-WF-01a` (`W6` *done*) |
+| `plugin/hooks/policy/{python_ast,python_ast_eval,python_ast_imports,python_ast_readonly,python_ast_state,python_ast_flow,python_ast_cands,python_ast_calls}.py` | Scindés (`8` modules `< 650` L) | `SPEC-WF-01` | `TASK-WF-01a` (`W6` *done*) |
 | `plugin/hooks/policy/{inline_scripts,js_eval,stdin_inspect}.py` | Scindés (`< 600` L) | `SPEC-WF-01` | `TASK-WF-01b` (`W7` *done*) |
 | `plugin/observability/{profile_engine,evo_engine,metrics_signals,state_writer}.py`, `plugin/hooks/stop_session_logger.py` | Scindés/`SPI-3`/`"0/0"`/`_shared` | `SPEC-WF-01` | `TASK-WF-02` (`W8` *done*) |
 | `plugin/workflows/{worktree_ops,patch_apply,swarm_wave,wave_runner,review_pipeline}.py` | Scindés/Portés (Snap `EC-6`) | `SPEC-WF-01` | `TASK-WF-03` (`W9` *done*) |

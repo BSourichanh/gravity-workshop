@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-GOV-03`
 - **Spec source :** `specs/2026-11-26-spec-gov-03-ecosystem-e2e-and-audit-gate.md`
 - **Acceptance Criteria Covered :** `AC-3`, `AC-4`, `AC-5`, `AC-6`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-27` — `done`
 - **Vague :** `17`
 - **Nom de vague :** `M6 Validation — E2E, Ecosystem Audit & OS Parity`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -32,10 +32,10 @@ Exécuter la porte finale de validation M6 : `sync_shared.py --check`, `audit_ec
 - `0 FAIL`, `0` monolithe, `0` divergence `--check-installed`, `0` divergence SHA-256 `sync_shared.py --check`, `git fsck --no-dangling` exit `0` sur les 5 dépôts.
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `sync_shared.py --check` exit `0`.
-- [ ] `audit_ecosystem.py --verify-parallel --strict` et `--check-installed` exit `0` (`0 FAIL`, `0 WARN`).
-- [ ] E2E Tiers 1–4 + Tier 5 adversarial `100 %` PASS ; parité Linux (Snap `agy`) & Windows prouvée.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `sync_shared.py --check` exit `0`.
+- [x] `audit_ecosystem.py --verify-parallel --strict` et `--check-installed` exit `0` (`0 FAIL`, `0 WARN`).
+- [x] E2E Tiers 1–4 + Tier 5 adversarial `100 %` PASS ; parité Linux (Snap `agy`) & Windows prouvée.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 scripts/sync_shared.py --check
   python3 scripts/audit_ecosystem.py --verify-parallel --strict

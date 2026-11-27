@@ -245,7 +245,7 @@ flowchart TB
 
 1. **Fail-closed asymétrique maîtrisé :** `PreToolUse` retourne `force_ask` (jamais `allow` ni code de sortie non nul) sur toute anomalie (`EC-2`), tandis que `PreInvocation`, `SessionStart` *(désactivés `"enabled": false`)*, `PostToolUse` et `Stop` retournent `{}` sortie `0` en erreur afin de ne jamais bloquer le tour conversationnel.
 2. **Auto-clarté obligatoire :** même lorsque Caveman (`lite`/`full`/`ultra`) est actif via `/caveman` (`SessionStart` désactivé `"enabled": false`), les alertes `PreToolUse`, demandes de confirmation irréversible et phases `/grill-me` / `ask_question` basculent automatiquement en prose complète claire.
-3. **Décomposition sous `< 800` L :** `python_ast.py` (`1 976` L FAIL -> 4 modules `< 650` L) et `inline_scripts.py` (`1 379` L -> `js_eval.py` + `stdin_inspect.py` + `inline_scripts.py`) conservent 100 % de la couverture AST des 17 outils.
+3. **Décomposition sous `< 800` L :** `python_ast.py` (`1 976` L FAIL -> 8 modules `< 650` L : `python_ast`, `_eval`, `_imports`, `_readonly`, `_state`, `_flow`, `_cands`, `_calls`) et `inline_scripts.py` (`1 379` L -> `js_eval.py` + `stdin_inspect.py` + `inline_scripts.py`) conservent 100 % de la couverture AST des 17 outils.
 
 ---
 

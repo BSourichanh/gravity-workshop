@@ -38,7 +38,7 @@ Inventaire des hooks Antigravity des 4 plugins et socle `_shared.hook_runtime`.
 ## Détail `PreToolUse` (`gravity-workflow`)
 - **Surface interceptée (17 outils) :** `run_command`, `execute_command`, `bash`, `shell`, `run_workflow`, `write_to_file`, `write_file`, `replace_file_content`, `edit_file`, `multi_replace_file_content`, `view_file`, `read_file`, `grep_search`, `search_files`, `list_dir`, `find_by_name`, `call_mcp_tool`.
 - **Fail-closed (`EC-2`) :** stdin vide, timeout `hook_runtime`, JSON invalide ou exception retournent `{"decision": "force_ask", ...}`, exit `0`.
-- **Moteur `hooks/policy/` :** `evaluator.py::evaluate_tool_call` délègue à `shell_parser.py`, `inline_scripts.py` (split `< 600` L en M5), `python_ast.py` (split `< 650` L en M5), `git_and_fs.py`, `paths.py`.
+- **Moteur `hooks/policy/` :** `evaluator.py::evaluate_tool_call` délègue à `shell_parser.py`, `inline_scripts.py` + `js_eval.py`/`stdin_inspect.py` (`< 600` L), `python_ast*.py` (`8` modules `< 650` L), `git_and_fs.py`, `paths.py`.
 
 ## Contrats transverses (`DEC-ARCH-01` & `SPI-2`)
 - **Socle `_shared.hook_runtime` (M3) :** lecture bornée stdin avec timeout threadé et émission JSON uniforme sur les 4 plugins.

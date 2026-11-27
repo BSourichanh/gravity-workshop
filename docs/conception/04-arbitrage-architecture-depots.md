@@ -161,7 +161,7 @@ Deux sous-variantes existent dans une approche purement « 5 dépôts sans contr
 │   │   ├── _shared/                      # Projection vendue RO vérifiée SHA-256
 │   │   ├── config/module.json            # Déclare SPI-1 dashboard provider + signals
 │   │   ├── hooks/                        # pre_tool_guard.py, post_tool_format.py, session_start_caveman.py (hooks.json enabled: false), stop_session_logger.py
-│   │   │   └── policy/                   # evaluator.py, python_ast*.py (4 modules <800L), inline_scripts.py + js_eval.py + stdin_inspect.py
+│   │   │   └── policy/                   # evaluator.py, python_ast*.py (8 modules <650L), inline_scripts.py + js_eval.py + stdin_inspect.py
 │   │   ├── observability/                # profile_engine.py (<650L), evo_engine.py (<450L), state_writer.py, metrics_signals.py (SPI-3)
 │   │   ├── workflows/                    # swarm_wave.py, wave_runner.py, review_pipeline.py, patch_apply.py (<550L), worktree_ops.py (<350L)
 │   │   ├── scripts/                      # validate.py (<300L), init_workspace.py, dashboard_provider.py (SPI-1)

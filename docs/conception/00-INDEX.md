@@ -1,8 +1,8 @@
 # 00 — Index maître du dossier de conception Gravity (M1)
 
-> **Document :** `docs/conception/00-INDEX.md` · **Statut :** Référentiel maître (Milestone M1)  
+> **Document :** `docs/conception/00-INDEX.md` · **Statut :** Référentiel maître (`M1–M6 DONE`, `VICTORY CONFIRMED` — fusionné `--ff-only` dans `main`)  
 > **Portée :** 5 projets Gravity (`gravity`, `gravity-workflow`, `gravity-metrics`, `gravity-architect`, `gravity-workshop`)  
-> **Branche d'élaboration :** `refonte/conception` (`gravity-workshop`, issue de `c8ece1b`)
+> **Origine :** `refonte/conception` (`gravity-workshop`, `e36789a`) -> `refonte/socle` -> `main` (`c4e3db5`)
 
 ---
 

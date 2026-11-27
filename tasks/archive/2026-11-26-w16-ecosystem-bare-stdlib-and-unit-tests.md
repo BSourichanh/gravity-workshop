@@ -4,7 +4,7 @@
 - **Spec ID :** `SPEC-GOV-03`
 - **Spec source :** `specs/2026-11-26-spec-gov-03-ecosystem-e2e-and-audit-gate.md`
 - **Acceptance Criteria Covered :** `AC-4`, `AC-5`
-- **Date / Statut :** `2026-11-26` — `ready`
+- **Date / Statut :** `2026-11-27` — `done`
 - **Vague :** `16`
 - **Nom de vague :** `M6 Validation — Bare Python 3.10+ & Unit Tests`
 - **Dépôt cible :** `gravity` (../gravity)
@@ -32,10 +32,10 @@ Exécuter `100 %` des suites unitaires des 5 projets refondus dans un environnem
 - 0 dépendance tierce à l'exécution et aux tests (`AC-4`), 100 % `unittest` PASS (`AC-5`), branches `archive/pre-refonte-*` intouchées (`AC-3`).
 
 ## Critères d'acceptation & Vérifications obligatoires
-- [ ] `100 %` PASS de `unittest` sur `gravity`, `gravity-architect`, `gravity-workflow`, `gravity-metrics` en environnement Python 3.10+ nu.
-- [ ] Analyse AST stdlib 100 % verte (`0` import tiers hors garde-fou `_is_workflow_runtime()`).
-- [ ] `0` référence active `gravity-studio`/`gravity-bridge` hors archives Cold et classement historique documenté `workspace_resolver.py`.
-- [ ] Commandes passées avec 0 erreur :
+- [x] `100 %` PASS de `unittest` sur `gravity`, `gravity-architect`, `gravity-workflow`, `gravity-metrics` en environnement Python 3.10+ nu.
+- [x] Analyse AST stdlib 100 % verte (`0` import tiers hors garde-fou `_is_workflow_runtime()`).
+- [x] `0` référence active `gravity-studio`/`gravity-bridge` hors archives Cold et classement historique documenté `workspace_resolver.py`.
+- [x] Commandes passées avec 0 erreur :
   ```bash
   python3 -I -m unittest discover -s tests -p "test_*.py"
   ```
