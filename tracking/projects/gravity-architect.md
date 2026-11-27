@@ -3,9 +3,9 @@
 <!-- AUTO:START:project-meta:gravity-architect -->
 - **Dépôt :** `../gravity-architect`
 - **Rôle :** Conception, intégrité écosystème, stockage Hot/Warm/Cold, validation DAG/Spec waves.py et veille
-- **Release (`main`) :** `v0.5.1` (`9a77eac`) — [`CHANGELOG.md`](../../../gravity-architect/CHANGELOG.md)
-- **Branche `dev` :** `04c823a` (`+18` vs `main`, +25 post-`v0.5.1`), manifeste `0.5.1`
-- **Installé local :** `0.5.1` *(aligné)*
+- **Release (`main`) :** `v0.6.0` (`67dd3b5`) — [`CHANGELOG.md`](../../../gravity-architect/CHANGELOG.md)
+- **Branche `dev` :** alignée sur `main` (`67dd3b5`), manifeste `0.6.0`
+- **Installé local :** `0.6.0` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
 - **Dernière synchro :** `2026-11-27`
 <!-- AUTO:END:project-meta:gravity-architect -->
@@ -17,9 +17,9 @@
 - **Moteur (`core/`) :** `{waves,io_utils,delta,watches,git_collector,renderers}.py` (`<= 625 L`), `Spec ID`/`Spec source == validated`, `wave_name`, liens directs `CHANGELOG.md` (0 `archives/`), `_shared.{atomic_io,file_lock}`.
 - **Scripts & SPI (`scripts/`) :** `init_workspace.py`, `atelier_status.py` (`AUD-05-09`), `sync_tracking.py` (244 L), `dashboard_provider.py` (`SPI-1` `--view health`), `validate.py` (242 L), `78/78` tests.
 
-## 2. Dernière release (`v0.5.1` — `2026-11-24`)
-- **`v0.5.1` (`d1dc3c9`, `main` refonte `903857c`) :** découpage SRP `plugin/core/`, `waves.py`, `SPI-1`/`SPI-2`, `_shared/`, `77/77` tests ([CHANGELOG](../../../gravity-architect/CHANGELOG.md)).
-- **`0.5.0` / `0.4.0` :** garde-fou dépôt produit, D4, `audits/code/`, `/gravity-architect audit`.
+## 2. Dernière release (`v0.6.0` — `2026-11-27`)
+- **`v0.6.0` (`67dd3b5`, `main`):** `_shared/` (`SPI-4`), `SPI-1` (`architect`/`health`), `SPI-2`, `waves.py`, `AUD-05-09`, `SPEC-ARCH-02`/`SPEC-DOC-02`, `78/78` tests ([CHANGELOG](../../../gravity-architect/CHANGELOG.md)).
+- **`v0.5.1` (`d1dc3c9`):** `--strict` CLI, `plugin/core/`, `77/77` tests.
 
 ## 3. Invariants (source unique)
 - **`main` post-refonte (`903857c`, `archive/pre-refonte-dev` `673a582` / WIP `ed9e78e` RO) ;** **100 % stdlib Python 3.10+** ; `_shared/` SHA-256 (`DEC-ARCH-01`) ; `Spec ID`/`Spec source == validated` dans `waves.py`.
@@ -36,4 +36,4 @@
 <!-- AUTO:END:project-tasks:gravity-architect -->
 
 ### Pistes actives
-- **Post-M6 (`dev` @ `04c823a`, réinstallé) :** `SPEC-ARCH-02` (`health`, `_shared.atomic_io`, `waves.py` `Task ID`, `EXEC_SCRIPTS`) & `SPEC-DOC-02` (retrait `handoff`, templates `dev`) livrées ; `78/78` tests PASS.
+- **Aligné `main` (`v0.6.0` @ `67dd3b5`, réinstallé) :** `SPEC-ARCH-02` & `SPEC-DOC-02` livrées sur `main` et taguées `v0.6.0` ; `78/78` tests PASS.
