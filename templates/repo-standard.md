@@ -1,6 +1,6 @@
-# Standard des dépôts Gravity & Modèle Hot / Cold
+# Standard des dépôts Gravity & Modèle 3 Couches (Hot / Warm / Cold)
 
-Ce document définit le standard structurel uniforme applicable aux 4 plugins de l'écosystème Gravity (`gravity`, `gravity-architect`, `gravity-workflow`, `gravity-metrics`) pilotés depuis l'atelier **`BSourichanh/gravity-workshop`** (`gravity-workshop`), ainsi que les budgets de taille du modèle **Hot / Cold**.
+Ce document définit le standard structurel uniforme applicable aux 4 plugins de l'écosystème Gravity (`gravity`, `gravity-architect`, `gravity-workflow`, `gravity-metrics`) pilotés depuis l'atelier **`BSourichanh/gravity-workshop`** (`gravity-workshop`), ainsi que les budgets de taille du modèle **Hot / Warm / Cold**.
 
 ---
 
@@ -23,8 +23,8 @@ Tout dépôt produit suivi doit respecter ces invariants structurels et de forma
    - `CHANGELOG.md` au format *Keep a Changelog* (`## [X.Y.Z] - YYYY-MM-DD`).
    - `README.md` racine à jour et aligné avec `plugin/README.md`.
 5. **Outillage & portabilité :**
-   - **100 % bibliothèque standard Python 3** dans `plugin/`, `install.py` et `tests/`.
-   - `"python3"` conservé dans les manifests source (`hooks.json`, `mcp_config.json`, `sidecar.json`) ; adaptation Windows uniquement sur copie installée via `install.py`.
+   - **100 % bibliothèque standard Python 3.10+** dans `plugin/`, `scripts/`, `install.py` et `tests/`.
+   - `"python3"` conservé dans les manifests source (`hooks.json`, `mcp_config.json`) ; adaptation Windows uniquement sur copie installée via `install.py`.
    - `install.py` cross-platform (avec `--uninstall` intégré ou `uninstall.py`).
    - `plugin/scripts/validate.py` supportant `--strict`, plus suite `tests/` (`unittest`).
    - `.gitattributes` (fins de ligne `eol=lf`) et `.gitignore`.
@@ -44,7 +44,7 @@ Tout dépôt produit suivi doit respecter ces invariants structurels et de forma
 
 ---
 
-## 3. Architecture Hot / Cold & Budgets tokens
+## 3. Architecture 3 Couches (Hot / Warm / Cold) & Budgets tokens
 
 Pour limiter le coût en tokens à chaque session, les fichiers de l'atelier **`gravity-workshop`** sont strictement partitionnés :
 
@@ -55,4 +55,5 @@ Pour limiter le coût en tokens à chaque session, les fichiers de l'atelier **`
 | **Hot** | `tracking/projects/<id>.md` | **≤ 3 500 octets** | État actuel + dernière release uniquement + invariants source unique |
 | **Hot** | `tracking/antigravity/IMPACT.md` | **≤ 6 000 octets** | Synthèse des nouveautés Antigravity impactant Gravity |
 | **Hot** | `specs/*.md`, `tasks/*.md` | Concis | Sujets et briefs en cours |
-| **Cold** | `archives/BLUEPRINT-v0.1.md`, `archives/changelogs/`, `specs/archive/`, `tasks/archive/`, `tracking/antigravity/releases/` | Non borné | Historique complet et archives brutes (jamais chargés sans besoin explicite) |
+| **Warm** | `docs/**/*.md` *(hors `docs/conception/`)* | **≤ 4 000 octets** / fiche | Index, architecture, contrats `SPI`, workflows et symboles (à la demande) |
+| **Cold** | `audits/`, `archives/`, `specs/archive/`, `tasks/archive/`, `tracking/antigravity/releases/` | Non borné | Historique complet, audits et archives brutes (jamais chargés sans besoin explicite) |

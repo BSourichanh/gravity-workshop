@@ -4,7 +4,7 @@
 - **Dépôt :** `../gravity-metrics`
 - **Rôle :** Collecte métriques Antigravity, coûts/tokens, signaux session-metrics (SPI-3) et lecteur RO audits/agents/
 - **Release (`main`) :** `v0.5.1` (`98d9bc5`) — [`CHANGELOG.md`](../../../gravity-metrics/CHANGELOG.md)
-- **Branche `dev` :** `aa5b2b6` (`+19` vs `main`, +29 post-`v0.5.1`), manifeste `0.5.1`
+- **Branche `dev` :** `a5bbc12` (`+21` vs `main`, +31 post-`v0.5.1`), manifeste `0.5.1`
 - **Installé local :** `0.5.1` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
 - **Dernière synchro :** `2026-11-27`
@@ -28,11 +28,11 @@
 <!-- AUTO:START:project-tasks:gravity-metrics -->
 - **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-26-w9-metrics-install-validate-cli-resolver.md`](../../tasks/archive/2026-11-26-w9-metrics-install-validate-cli-resolver.md) (`done`)
-  - [`2026-11-27-w1-metrics-remove-lifecycle-cleanup.md`](../../tasks/archive/2026-11-27-w1-metrics-remove-lifecycle-cleanup.md) (`2026-11-27` — done`)
+  - [`2026-11-27-w1-metrics-spi-health-and-live-meta.md`](../../tasks/archive/2026-11-27-w1-metrics-spi-health-and-live-meta.md) (`2026-11-27` — done`)
   - [`2026-11-27-w2-metrics-dashboard-provider-pending-remove.md`](../../tasks/archive/2026-11-27-w2-metrics-dashboard-provider-pending-remove.md) (`2026-11-27` — done`)
-  - *(+32 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-27-w4-metrics-docs-and-manifests.md`](../../tasks/archive/2026-11-27-w4-metrics-docs-and-manifests.md) (`2026-11-27` — done`)
+  - *(+34 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-metrics -->
 
 ### Pistes actives
-- **Post-M6 (`main` @ `031f11c`, réinstallé) :** `SPEC-MET-06` (`detail_slug`, `purge_lifecycle_state`, `--purge-state`/`--if-exists`, `dashboard_provider.py` filtrage `list_pending_sessions` & orphelins) ; `85/85` tests PASS.
+- **Post-M6 (`dev` @ `a5bbc12`, réinstallé) :** `SPEC-ARCH-02` (`SPI-1` `health`/`live-meta`, nettoyage `collector.py`) & `SPEC-DOC-02` (manifestes & docs `evo`, `CHANGELOG`) livrées ; `87/87` tests PASS.

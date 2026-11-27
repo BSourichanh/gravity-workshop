@@ -16,7 +16,7 @@ files:
 Interface fail-closed entre planification (`gravity-architect/core/waves.py`) et exécution isolée (`gravity-workflow` / `/swarm`).
 **Hors-périmètre :** guide pas-à-pas du chef de projet ([lifecycle-4-phases.md](../workflows/lifecycle-4-phases.md)).
 
-## Pipeline `specs/` → `tasks/` → `wave_plan_v1` → Worktrees (`refonte/socle`)
+## Pipeline `specs/` → `tasks/` → `wave_plan_v1` → Worktrees (`dev`)
 
 ```mermaid
 flowchart LR
@@ -25,7 +25,7 @@ flowchart LR
   CHECK -->|export_wave| PLAN["JSON wave_plan_v1"]
   PLAN -->|défaut: swarm| SWARM["swarm_wave.py prepare -> /swarm -> apply -> cleanup"]
   PLAN -->|opt-in: run_workflow| RUNNER["wave_runner.py + worktree_ops.py + patch_apply.py"]
-  SWARM --> WT["git worktree isolé -> diff vérifié -> refonte/socle"]
+  SWARM --> WT["git worktree isolé -> diff vérifié -> dev"]
   RUNNER --> WT
 ```
 
@@ -43,6 +43,6 @@ flowchart LR
 - Champs JSON : `schema_version` (`"wave_plan_v1"`), `workspace`, `wave`, `wave_name`, `tasks[]` (`id`, `title`, `repo_id`, `repo_root`, `expected_branch`, `profile` `quick|standard|deep`, `plan_file`, `target_files`, `status`, `spec_id`).
 
 ## Exécution isolée (`gravity-workflow`)
-- **Mode défaut (`swarm_wave.py`, porté M5) :** `prepare` vérifie `expected_branch` (`refonte/socle`), crée worktrees détachés (`$GRAVITY_HOME/workflow/worktrees/` ou `~/gravity-worktrees` sous Snap `/snap/bin/agy`, `EC-6`), génère briefs `<= 700` car. ; `diff` + `apply` via `apply_verified_patch` ; `cleanup`.
+- **Mode défaut (`swarm_wave.py`, porté M5) :** `prepare` vérifie `expected_branch` (`dev`), crée worktrees détachés (`$GRAVITY_HOME/workflow/worktrees/` ou `~/gravity-worktrees` sous Snap `/snap/bin/agy`, `EC-6`), génère briefs `<= 700` car. ; `diff` + `apply` via `apply_verified_patch` ; `cleanup`.
 - **Mode opt-in (`wave_runner.py`) :** exécution `run_workflow` parallèle *fail-isolated*, skip `Planner` si `plan_file` présent, mise à jour vraie progression `live_state.json`.
 - **Invariant absolu :** builders, reviewers et workers `swarm` n'exécutent jamais `git commit`, `git push` ni `git tag`.

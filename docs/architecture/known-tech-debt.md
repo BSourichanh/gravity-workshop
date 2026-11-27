@@ -21,8 +21,8 @@ Faiblesses identifiées avant refonte et résorbées sur `main` (`DEC-ARCH-01`, 
 **Hors-périmètre :** backlog archivé (`specs/archive/2026-11-23-backlog-idees-v0.3.md`).
 
 ## 1. Couplages inversés -> Résorbés (`SPI-1..SPI-3`)
-- **Providers codés en dur dans Core (`SPI-1`) :** `architect_provider.py`, `metrics_provider.py`, `workflow_provider.py`, `bridge_provider.py` supprimés ; `spi.py` délègue aux `*/scripts/dashboard_provider.py` des 3 compagnons (`shell=False`).
-- **Bus `signals` (`SPI-3`) :** `_shared.signal_bus` actif (`$GRAVITY_HOME/signals/session-metrics/<slug>.json`, enveloppe `signal_v1`, repli transitoire RO `history.jsonl` conservé).
+- **Providers codés en dur dans Core (`SPI-1`) :** `architect_provider.py`, `metrics_provider.py`, `workflow_provider.py`, `bridge_provider.py` supprimés ; `spi.py` délègue aux `*/scripts/dashboard_provider.py` des 3 compagnons (`shell=False`, vues métier + `health`/`live-meta`).
+- **Bus `signals` (`SPI-3`) :** `_shared.signal_bus` actif (`$GRAVITY_HOME/signals/session-metrics/<slug>.json`, enveloppe `signal_v1`, `SPI-3` pur sans repli `history.jsonl`).
 - **Hook `PreInvocation` (`SPI-2`) :** `pre_invocation_metrics.py` lit dynamiquement `capture_policy` dans `core/modules.json` (zéro regex `/gravity-architect`).
 
 ## 2. Duplications -> Unifiées (`gravity_shared` `SPI-4`)
@@ -41,6 +41,6 @@ Faiblesses identifiées avant refonte et résorbées sur `main` (`DEC-ARCH-01`, 
 | `../gravity-workflow/plugin/observability/profile_engine.py` | `1 278 L` | `profile_engine.py` + `evo_engine.py` |
 
 ## 4. Points d'attention résiduels (hors périmètre M1–M6)
-- **Corrigés en M4–M6 :** écriture atomique + verrou fail-closed `history.py`, `"0/0"` `live_progress`, repli Snap `/snap/bin/agy`, `SessionStart` `"enabled": false`, compatibilité Python 3.10 strict (`0` PEP 701), retrait refs actives `gravity-studio`/`gravity-bridge`.
+- **Corrigés en M4–M6 & post-M6 :** écriture atomique + verrou fail-closed `history.py`, `"0/0"` `live_progress`, repli Snap `/snap/bin/agy`, `SessionStart` `"enabled": false`, compatibilité Python 3.10 strict (`0` PEP 701), retrait refs `gravity-studio`/`gravity-bridge`, découplage `SPI-1` `health` (`doctor`/`overview`) et `live-meta` (`live_provider`).
 - **Ouverts pour la suite :** ajout CI GitHub Actions (runners Linux + Windows) et outillage linter JS/tests DOM pour `plugin/mcp/ui/*_js.py`.
 - **Isolation règles/hooks :** garder `gravity-workshop` ouvert en mono-workspace (`Porte 3`) pour `defaultRulesBudget` (`20k`).

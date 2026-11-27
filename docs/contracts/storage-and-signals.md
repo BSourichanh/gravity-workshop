@@ -31,14 +31,14 @@ Arborescence centralisée hors workspace cible, primitives partagées `gravity_s
 
 | Chemin sous `$GRAVITY_HOME` | Producteur | Consommateurs | Rôle / Contrainte |
 |---|---|---|---|
-| `core/modules.json` | `gravity` (`init_env.py` / `registry.py`) | Dashboard, `metrics_actions`, `SPI-1`, `SPI-2` | Inventaire atomique (`module.json` v1 + `dashboard` + `capture_policy`) |
+| `core/modules.json` | `gravity` (`init_env.py` / `registry.py`) | Dashboard, `metrics_actions`, `SPI-1`, `SPI-2` | Inventaire atomique (`module.json` v1 + `dashboard` `health`/`live-meta` + `capture_policy`) |
 | `core/sources.json` | `installer_core` (4 dépôts), `updater.py` | `gravity` (`/gravity update`) | Provenance dépôts Git locaux |
-| `architect/ateliers.json` | `gravity-architect` (`init_workspace`, `sync_tracking`) | `gravity-architect` `SPI-1` provider | Registre MRU (max 20 ateliers) |
-| `signals/session-metrics/<slug>.json` | `gravity-metrics` (`_shared.signal_bus`) | `gravity-workflow` (`metrics_signals.py`) | Enveloppe `signal_v1` (`SPI-3`, repli transitoire RO `history.jsonl`) |
-| `metrics/data/history.jsonl` | `gravity-metrics` (`cli.py`, `history.py`) | `gravity-metrics` `SPI-1` provider | Historique JSONL atomique + verrou fail-closed |
-| `metrics/session_meta.json` | `gravity-metrics` (`session_start_metrics.py`, hook off) | `gravity-metrics` (`lifecycle.py`) | Métadonnées session (hors worktrees) |
-| `workflow/live_workspaces.json` | `gravity-workflow` (`state_writer.py`) | `gravity-workflow` `SPI-1`, `gravity` live | Index des workspaces actifs |
-| `workflow/workspaces/<slug>/live_state.json` | `gravity-workflow` (`state_writer.py`) | `gravity-workflow` `SPI-1`, `gravity` live | État temps réel (`progress: "0/0"`, `wave_name`, `tasks[]`) |
+| `architect/ateliers.json` | `gravity-architect` (`init_workspace`, `sync_tracking`) | `gravity-architect` `SPI-1` (`architect`, `health`) | Registre MRU (max 20 ateliers) |
+| `signals/session-metrics/<slug>.json` | `gravity-metrics` (`_shared.signal_bus`) | `gravity-workflow` (`metrics_signals.py`) | Enveloppe `signal_v1` (`SPI-3` pur, 0 repli `history.jsonl`) |
+| `metrics/data/history.jsonl` | `gravity-metrics` (`cli.py`, `history.py`) | `gravity-metrics` `SPI-1` (`metrics`, `session-detail`, `live-meta`) | Historique JSONL atomique + verrou fail-closed |
+| `metrics/session_meta.json` | `gravity-metrics` (`session_start_metrics.py`, hook off) | `gravity-metrics` (`lifecycle.py`, `SPI-1` `live-meta`) | Métadonnées session (hors worktrees) |
+| `workflow/live_workspaces.json` | `gravity-workflow` (`state_writer.py`) | `gravity-workflow` `SPI-1` (`workflow`, `health`), `gravity` live | Index des workspaces actifs |
+| `workflow/workspaces/<slug>/live_state.json` | `gravity-workflow` (`state_writer.py`) | `gravity-workflow` `SPI-1` (`workflow`), `gravity` live | État temps réel (`progress: "0/0"`, `wave_name`, `tasks[]`) |
 | `workflow/workspaces/<slug>/runs.jsonl` | `gravity-workflow` (`stop_session_logger.py`) | `evo_engine.py`, `gravity-metrics` | Journal des fins de tours (`Stop`) |
 
 ## Primitives d'intégrité (`gravity_shared`, M3)

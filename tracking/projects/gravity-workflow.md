@@ -4,7 +4,7 @@
 - **Dépôt :** `../gravity-workflow`
 - **Rôle :** Harnais multi-agents, orchestration Swarm/run_workflow, garde-fous fail-closed, evals et /caveman
 - **Release (`main`) :** `v0.4.0` (`b3b1b89`) — [`CHANGELOG.md`](../../../gravity-workflow/CHANGELOG.md)
-- **Branche `dev` :** `9d38947` (`+15` vs `main`, +31 post-`v0.4.0`), manifeste `0.4.0`
+- **Branche `dev` :** `5fcc74a` (`+17` vs `main`, +33 post-`v0.4.0`), manifeste `0.4.0`
 - **Installé local :** `0.4.0` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
 - **Dernière synchro :** `2026-11-27`
@@ -15,7 +15,7 @@
 ## 1. Architecture actuelle
 - **Orchestrateur (`plugin/`) :** 9 champs, `module.json` v1 (`workflow`, `ui.mode: "none"`), hooks `PreToolUse`/`PostToolUse`/`Stop` actifs + `SessionStart` `harness-session-caveman` (`"enabled": false` ; `/caveman` & script préservés), 3 profils (`evo`, `--no-verify`), `evals`.
 - **Pipelines (`wave_runner.py`, `review_pipeline.py`, `patch_apply.py`) :** `run_workflow` `parallel` *fail-isolated* en worktrees (`$GRAVITY_HOME/workflow/worktrees/`), skip `Planner` sur `plan_file`, watchdogs `900s`/`360s`, auto-apply `dev` + `try/finally` cleanup.
-- **Garde-fous & install (`hooks/policy/`, `validators/`, `install.py`, `tests/`) :** `PreToolUse` (`8` modules `python_ast*.py < 650 L`, `3` modules `inline_scripts`), `_shared/`, `tests/` (`106/106` + `75/75`).
+- **Garde-fous & install (`hooks/policy/`, `validators/`, `install.py`, `tests/`) :** `PreToolUse` (`8` modules `python_ast*.py < 650 L`, `3` modules `inline_scripts`), `_shared/`, `tests/` (`111/111` + `80/80`).
 
 ## 2. Dernière release (`v0.4.0` — `2026-11-24`)
 - **`v0.4.0` (`658d8b9`, `main` refonte `39eb9be`) :** `test_unit.py` (`75/75`), `hooks/policy/` modulaire, `_shared/`, `SPI-1`/`SPI-3`, `SessionStart` off ([CHANGELOG](../../../gravity-workflow/CHANGELOG.md)).
@@ -29,11 +29,11 @@
 <!-- AUTO:START:project-tasks:gravity-workflow -->
 - **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-26-w8-workflow-profile-evo-and-signals.md`](../../tasks/archive/2026-11-26-w8-workflow-profile-evo-and-signals.md) (`done`)
-  - [`2026-11-26-w9-workflow-worktrees-swarm-and-runner.md`](../../tasks/archive/2026-11-26-w9-workflow-worktrees-swarm-and-runner.md) (`done`)
+  - [`2026-11-27-w1-workflow-spi-health-and-p1.md`](../../tasks/archive/2026-11-27-w1-workflow-spi-health-and-p1.md) (`2026-11-27` — done`)
   - [`2026-11-27-w3-workflow-hexagonal-ddd-rules.md`](../../tasks/archive/2026-11-27-w3-workflow-hexagonal-ddd-rules.md) (`2026-11-27` — done`)
-  - *(+25 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-27-w4-workflow-docs-alignment.md`](../../tasks/archive/2026-11-27-w4-workflow-docs-alignment.md) (`2026-11-27` — done`)
+  - *(+27 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-workflow -->
 
 ### Pistes actives
-- **Post-M6 (`main` @ `a9186e3`, réinstallé) :** `SPEC-DOC-01` (`06-engineering-principles.md` `model_decision`, `AGENTS.md` templates, `planner.md`, docs) ; `106/106` + `75/75` tests, `SessionStart` `"enabled": false`.
+- **Post-M6 (`dev` @ `5fcc74a`, réinstallé) :** `SPEC-ARCH-02` (`SPI-1` `health`, branche fail-closed, `_shared.atomic_io`) & `SPEC-DOC-02` (alignement `docs/` 16 modules `policy/`, `SPI-3`) livrées ; `111/111` + `80/80` tests PASS.

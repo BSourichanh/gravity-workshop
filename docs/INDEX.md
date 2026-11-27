@@ -55,6 +55,8 @@ flowchart TD
   STOR --> HOOKS[hooks-and-safety]
   STOR --> WAVE[wave-execution-contract]
   WAVE --> LIFE[lifecycle-4-phases]
+  WAVE --> GATES[anti-drift-gates]
+  LIFE --> GATES
   REG --> SYM[symbol-map]
   WAVE --> SYM
 ```

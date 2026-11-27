@@ -15,3 +15,4 @@ Ce dossier appartient à la **couche Cold** de [`gravity-workshop`](../../AGENTS
 | # | Date | Périmètre (Dépôt / Branches / Commits) | Constats (`P0` / `P1` / `P2`) | Verdict | Rapport |
 |---|---|---|---|---|---|
 | **01** | `2026-11-24` | Écosystème (`gravity`, `architect`, `bridge`, `metrics`, `workflow`, `gravity-studio`) — branches `dev` | `5` P0 / `3` P1 / `1` P2 | `FAIL` | [`2026-11-24-audit-code-ecosystem.md`](2026-11-24-audit-code-ecosystem.md) |
+| **02** | `2026-11-27` | Écosystème (`gravity-workshop` `main`, `gravity`, `gravity-architect`, `gravity-workflow`, `gravity-metrics` — branches `dev`) | `0` P0 / `6` P1 / `8` P2 | `WARN` | [`2026-11-27-audit-code-ecosystem.md`](2026-11-27-audit-code-ecosystem.md) |

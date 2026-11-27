@@ -42,7 +42,8 @@ Validé par `../gravity/plugin/core/registry.py::validate_module_contract` lors 
 - **Façade lecture seule :** `../gravity/plugin/dashboard/api.py::build_initial_summary` (`0/0` par défaut hors vague active, plafond payload `450_000` B via `providers/__init__.py::enforce_payload_budget`, fast-path `unchanged_response`).
 - **UI HTML5 pure DOM :** `../gravity/plugin/mcp/widget_html.py::render_dashboard_html` (`< 150` KiB, zéro `innerHTML`, zéro URL HTTP externe, 4 onglets cœur + onglets OCP modules).
 
-## Routage SPI des providers (`DEC-ARCH-01` M4)
+## Routage SPI des providers (`DEC-ARCH-01` M4 / `SPEC-ARCH-02`)
 - **État livré M4 (`TASK-CORE-01`) :** `dashboard/providers/spi.py` résout les modules depuis `core/modules.json` et appelle `<plugin_dir>/scripts/dashboard_provider.py` (`shell=False`, timeout `15s`) pour les domaines compagnons (`architect`, `workflow`, `metrics`), ou `generic_provider.py` en repli statique.
-- **Actions Metrics (`gravity_metrics_action`) :** validation regex stricte de `target` puis appel `cli.py --json` (`shell=False`, timeout `20s`).
-- **Confinement audits (`gravity_read_audit`) :** lecture strictement confinée à `<atelier>/audits/agents/` (zéro symlink/jonction, zéro accès à `audits/code/`).
+- **Vues `health` & `live-meta` (`SPI-1`) :** `core/{doctor,overview}.py` interroge `--view health` (`architect`, `workflow`, `metrics`, timeout `15s`, repli générique si absent) ; `live_provider.py` consomme `--view live-meta` (`metrics`) pour enrichir le Live.
+- **Actions Metrics (`gravity_metrics_action`) :** `api.run_metrics_cli_action` valide `action` et `target` (regex stricte) puis délègue via `SPI-1` à `scripts/dashboard_provider.py --action <action> --json` (`shell=False`, timeout `15s`).
+- **Confinement audits (`gravity_read_audit`) :** lecture RO via `SPI-1` (`view="audit-detail"`) strictement confinée à `<atelier>/audits/agents/` (zéro symlink/jonction, zéro accès à `audits/code/`).

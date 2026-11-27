@@ -33,13 +33,13 @@ Index direct des fonctions critiques pour cibler `read_file` et les ancres `task
 ## `../gravity` (Core & SSOT `gravity_shared`)
 - `shared/gravity_shared/` : `atomic_io.py`, `file_lock.py`, `path_safety.py`, `hook_runtime.py`, `transcript_reader.py`, `installer_core.py`, `validator_core.py`, `signal_bus.py` -> projetés dans `*/plugin/_shared/`.
 - `plugin/core/` : `registry.py` (`resolve_gravity_home`, `resolve_module_home`, `validate_module_contract`, `discover_modules`, `write_modules_registry`), `bundle.py`, `updater.py`, `doctor.py`, `overview.py`.
-- `plugin/mcp/server.py` : `_handle_open_gravity_dashboard`, `handle_jsonrpc_message`, `main` ; `tools_schema.py` ; `plugin/mcp/ui/` : `widget_html.py`, `app_js.py`, `views_js.py`, `live_views_js.py`, `metrics_views_js.py`, `charts_js.py`.
+- `plugin/mcp/` : `server.py` (`_handle_open_gravity_dashboard`, `handle_jsonrpc_message`, `main`), `tools_schema.py`, `widget_html.py` ; `ui/` : `app_js.py`, `views_js.py`, `live_views_js.py`, `metrics_views_js.py`, `charts_js.py`, `styles.py`.
 - `plugin/dashboard/` : `api.py::build_initial_summary`, `providers/__init__.py` (`unchanged_response`, `enforce_payload_budget`), `providers/spi.py`, `core_provider.py`, `generic_provider.py`, `live_provider.py`, `live_progress.py`.
 - `scripts/` : `sync_shared.py`, `ecosystem_install.py::orchestrate`, `audit_ecosystem.py`, `audit_checks.py`.
 
 ## `../gravity-architect`
-- `plugin/core/` : `io_utils.py::parse_artifact_file`, `waves.py` (`is_non_code_file`, `validate_waves`, `export_wave`, `main`), `delta.py` (`compute_delta_with_state`, `evaluate_hot_budgets`), `watches.py` (`parse_antigravity_changelog`, `collect_watches`), `git_collector.py`, `renderers.py`.
-- `plugin/scripts/` : `sync_tracking.py::run_sync`, `init_workspace.py::init_workspace`, `atelier_status.py`, `dashboard_provider.py` (`SPI-1`).
+- `plugin/core/` : `io_utils.py::parse_artifact_file`, `waves.py` (`is_non_code_file`, `validate_waves`, `export_wave`, `main`), `delta.py` (`compute_delta_with_state`, `evaluate_hot_budgets`), `watches.py` (`parse_antigravity_changelog`, `collect_watches`), `discovery.py`, `git_collector.py`, `renderers.py`.
+- `plugin/hooks/` : `pre_invocation_architect.py` ; `plugin/scripts/` : `sync_tracking.py::run_sync`, `init_workspace.py::init_workspace`, `atelier_status.py`, `validate.py`, `dashboard_provider.py` (`SPI-1`).
 
 ## `../gravity-metrics`
 - `plugin/metrics/` : `collector.py`, `prompt_classifier.py`, `transcript_index.py`, `agent_tree.py`, `milestone_analyzer.py`, `pricing.py`, `history.py`, `lifecycle.py`, `store.py`, `technical_signals.py`, `audits_reader.py`, `workspace_resolver.py`.
