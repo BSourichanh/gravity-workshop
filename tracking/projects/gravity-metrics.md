@@ -3,8 +3,8 @@
 <!-- AUTO:START:project-meta:gravity-metrics -->
 - **Dépôt :** `../gravity-metrics`
 - **Rôle :** Collecte métriques Antigravity, coûts/tokens, signaux session-metrics (SPI-3) et lecteur RO audits/agents/
-- **Release (`main`) :** `v0.5.1` (`917085b`) — [`CHANGELOG.md`](../../../gravity-metrics/CHANGELOG.md)
-- **Branche `dev` :** `94bf14c` (`+16` vs `main`, +16 post-`v0.5.1`), manifeste `0.5.1`
+- **Release (`main`) :** `v0.5.1` (`98d9bc5`) — [`CHANGELOG.md`](../../../gravity-metrics/CHANGELOG.md)
+- **Branche `dev` :** `aa5b2b6` (`+19` vs `main`, +29 post-`v0.5.1`), manifeste `0.5.1`
 - **Installé local :** `0.5.1` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
 - **Dernière synchro :** `2026-11-27`
@@ -28,11 +28,11 @@
 <!-- AUTO:START:project-tasks:gravity-metrics -->
 - **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-26-w7-metrics-locks-atomic-and-signals.md`](../../tasks/archive/2026-11-26-w7-metrics-locks-atomic-and-signals.md) (`done`)
-  - [`2026-11-26-w8-metrics-hooks-spi-and-audits.md`](../../tasks/archive/2026-11-26-w8-metrics-hooks-spi-and-audits.md) (`done`)
   - [`2026-11-26-w9-metrics-install-validate-cli-resolver.md`](../../tasks/archive/2026-11-26-w9-metrics-install-validate-cli-resolver.md) (`done`)
-  - *(+30 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-27-w1-metrics-remove-lifecycle-cleanup.md`](../../tasks/archive/2026-11-27-w1-metrics-remove-lifecycle-cleanup.md) (`2026-11-27` — done`)
+  - [`2026-11-27-w2-metrics-dashboard-provider-pending-remove.md`](../../tasks/archive/2026-11-27-w2-metrics-dashboard-provider-pending-remove.md) (`2026-11-27` — done`)
+  - *(+32 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-metrics -->
 
 ### Pistes actives
-- **M1–M6 DONE (`main` @ `917085b`, réinstallé localement) :** split `collector.py` (`5` modules), `_shared` (`file_lock` fail-closed, `signal_bus` `SPI-3`), `SPI-1`/`SPI-2`, `SessionStart` `"enabled": false`, `81/81` tests (`VICTORY CONFIRMED`).
+- **Post-M6 (`main` @ `031f11c`, réinstallé) :** `SPEC-MET-06` (`detail_slug`, `purge_lifecycle_state`, `--purge-state`/`--if-exists`, `dashboard_provider.py` filtrage `list_pending_sessions` & orphelins) ; `85/85` tests PASS.

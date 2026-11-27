@@ -12,10 +12,10 @@
 <!-- AUTO:START:ecosystem-projects -->
 | Projet | Release (`main`) | Branche `dev` | Installé local | WIP | Fiche |
 |---|---|---|---|---|---|
-| **Gravity Core** (`../gravity`) | `v0.3.0` (`d7ce83c`) | `0.3.0` (+22 vs `main`, +22 post-tag) | `0.3.0` *(aligné)* | **Propre** | [`gravity.md`](tracking/projects/gravity.md) |
-| **Gravity Architect** (`../gravity-architect`) | `v0.5.1` (`903857c`) | `0.5.1` (+14 vs `main`, +14 post-tag) | `0.5.1` *(aligné)* | **Propre** | [`gravity-architect.md`](tracking/projects/gravity-architect.md) |
-| **Gravity Workflow** (`../gravity-workflow`) | `v0.4.0` (`39eb9be`) | `0.4.0` (+13 vs `main`, +13 post-tag) | `0.4.0` *(aligné)* | **Propre** | [`gravity-workflow.md`](tracking/projects/gravity-workflow.md) |
-| **Gravity Metrics** (`../gravity-metrics`) | `v0.5.1` (`917085b`) | `0.5.1` (+16 vs `main`, +16 post-tag) | `0.5.1` *(aligné)* | **Propre** | [`gravity-metrics.md`](tracking/projects/gravity-metrics.md) |
+| **Gravity Core** (`../gravity`) | `v0.3.0` (`cfde38e`) | `0.3.0` (+25 vs `main`, +44 post-tag) | `0.3.0` *(aligné)* | **Propre** | [`gravity.md`](tracking/projects/gravity.md) |
+| **Gravity Architect** (`../gravity-architect`) | `v0.5.1` (`9a77eac`) | `0.5.1` (+16 vs `main`, +23 post-tag) | `0.5.1` *(aligné)* | **Propre** | [`gravity-architect.md`](tracking/projects/gravity-architect.md) |
+| **Gravity Workflow** (`../gravity-workflow`) | `v0.4.0` (`b3b1b89`) | `0.4.0` (+15 vs `main`, +31 post-tag) | `0.4.0` *(aligné)* | **Propre** | [`gravity-workflow.md`](tracking/projects/gravity-workflow.md) |
+| **Gravity Metrics** (`../gravity-metrics`) | `v0.5.1` (`98d9bc5`) | `0.5.1` (+19 vs `main`, +29 post-tag) | `0.5.1` *(aligné)* | **Propre** | [`gravity-metrics.md`](tracking/projects/gravity-metrics.md) |
 <!-- AUTO:END:ecosystem-projects -->
 
 ## 2. Veille Antigravity
@@ -36,27 +36,23 @@ Impacts : [`IMPACT.md`](tracking/antigravity/IMPACT.md) · Audits : [`agents`](a
 
 <!-- AUTO:START:ecosystem-artifacts -->
 - **Spécifications actives (`specs/`) :** aucune *(modèle : [`specs/_TEMPLATE.md`](specs/_TEMPLATE.md))*.
-- **Spécifications archivées (`specs/archive/`) :** 59 *(ex. [`2026-11-26-spec-ws-01-workshop-post-m4-alignment.md`](specs/archive/2026-11-26-spec-ws-01-workshop-post-m4-alignment.md))*
+- **Spécifications archivées (`specs/archive/`) :** 61 *(ex. [`2026-11-27-hexagonal-ddd-documentation.md`](specs/archive/2026-11-27-hexagonal-ddd-documentation.md))*
 - **Tasks en attente (`tasks/`) :** aucune *(modèle : [`tasks/_TEMPLATE.md`](tasks/_TEMPLATE.md))*.
-- **Tasks archivées (`tasks/archive/`) :** 145 *(dernière : [`2026-11-26-w9-workflow-worktrees-swarm-and-runner.md`](tasks/archive/2026-11-26-w9-workflow-worktrees-swarm-and-runner.md))*
+- **Tasks archivées (`tasks/archive/`) :** 152 *(dernière : [`2026-11-27-w3-workshop-hexagonal-ddd-docs.md`](tasks/archive/2026-11-27-w3-workshop-hexagonal-ddd-docs.md))*
 <!-- AUTO:END:ecosystem-artifacts -->
 
 ## 4. Hygiène & Feuille de route (`M4–M6`)
 
 ### Alertes
 <!-- AUTO:START:ecosystem-hygiene -->
-- `gravity` : `dev` a 22 commit(s) d'avance sur `main` (`v0.3.0`).
-- `gravity` : `main` a 19 commit(s) absent(s) de `dev`.
-- `gravity` : 22 commit(s) non tagué(s) sur `dev` après `v0.3.0` (`[Unreleased]`).
-- `gravity-architect` : `dev` a 14 commit(s) d'avance sur `main` (`v0.5.1`).
-- `gravity-architect` : `main` a 7 commit(s) absent(s) de `dev`.
-- `gravity-architect` : 14 commit(s) non tagué(s) sur `dev` après `v0.5.1` (`[Unreleased]`).
-- `gravity-workflow` : `dev` a 13 commit(s) d'avance sur `main` (`v0.4.0`).
-- `gravity-workflow` : `main` a 16 commit(s) absent(s) de `dev`.
-- `gravity-workflow` : 13 commit(s) non tagué(s) sur `dev` après `v0.4.0` (`[Unreleased]`).
-- `gravity-metrics` : `dev` a 16 commit(s) d'avance sur `main` (`v0.5.1`).
-- `gravity-metrics` : `main` a 10 commit(s) absent(s) de `dev`.
-- `gravity-metrics` : 16 commit(s) non tagué(s) sur `dev` après `v0.5.1` (`[Unreleased]`).
+- `gravity` : `dev` a 25 commit(s) d'avance sur `main` (`v0.3.0`).
+- `gravity` : 44 commit(s) non tagué(s) sur `dev` après `v0.3.0` (`[Unreleased]`).
+- `gravity-architect` : `dev` a 16 commit(s) d'avance sur `main` (`v0.5.1`).
+- `gravity-architect` : 23 commit(s) non tagué(s) sur `dev` après `v0.5.1` (`[Unreleased]`).
+- `gravity-workflow` : `dev` a 15 commit(s) d'avance sur `main` (`v0.4.0`).
+- `gravity-workflow` : 31 commit(s) non tagué(s) sur `dev` après `v0.4.0` (`[Unreleased]`).
+- `gravity-metrics` : `dev` a 19 commit(s) d'avance sur `main` (`v0.5.1`).
+- `gravity-metrics` : 29 commit(s) non tagué(s) sur `dev` après `v0.5.1` (`[Unreleased]`).
 <!-- AUTO:END:ecosystem-hygiene -->
 
 ### Pistes actives (`ROADMAP.md`)

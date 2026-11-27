@@ -14,8 +14,8 @@ files:
 
 # Index Documentaire Warm (`docs/`)
 
-Point d'entrée sémantique IA de l'atelier `gravity-workshop` (architecture transverse, contrats et dettes connues).
-**Conception M1 (`DEC-ARCH-01`) :** [`conception/00-INDEX.md`](conception/00-INDEX.md) (cahier des charges, userflows, diagrammes, arbitrage Option C2, plan `M2–M6`).
+Point d'entrée IA de `gravity-workshop` (architecture transverse, contrats et dettes).
+**Conception M1 (`DEC-ARCH-01`) :** [`conception/00-INDEX.md`](conception/00-INDEX.md) (cahier des charges, userflows, Option C2, plan `M2–M6`).
 **Hors-périmètre :** guides utilisateurs publics des plugins (`../<repo>/README.md`, `../gravity/docs/`, `../gravity-workflow/docs/`).
 
 ## Chargement progressif (économie de tokens)
@@ -29,10 +29,11 @@ Point d'entrée sémantique IA de l'atelier `gravity-workshop` (architecture tra
 | Intention / Besoin | `id` | `domain` | `ssot` | Fiche |
 |---|---|---|---|---|
 | Topologie 5 dépôts + `gravity_shared` (`DEC-ARCH-01`) | `ecosystem-topology` | `architecture` | `true` | [ecosystem-topology.md](architecture/ecosystem-topology.md) |
+| Bounded Contexts, ports `SPI` & DDD/Hexagonal | `hexagonal-and-ddd` | `architecture` | `true` | [hexagonal-and-ddd.md](architecture/hexagonal-and-ddd.md) |
 | Registre `module.json`, MCP App & `SPI-1` | `module-registry-and-ui` | `architecture` | `false` | [module-registry-and-ui.md](architecture/module-registry-and-ui.md) |
 | Dettes techniques, monolithes & couplages | `known-tech-debt` | `architecture` | `true` | [known-tech-debt.md](architecture/known-tech-debt.md) |
 | `$GRAVITY_HOME`, `gravity_shared` & signaux `SPI-3` | `storage-and-signals` | `contracts` | `true` | [storage-and-signals.md](contracts/storage-and-signals.md) |
-| Hooks `PreInvocation`/`PreToolUse`/`PostToolUse`/`Stop` (`SessionStart` off) | `hooks-and-safety` | `contracts` | `false` | [hooks-and-safety.md](contracts/hooks-and-safety.md) |
+| Hooks `PreInvocation`..`Stop` (`SessionStart` off) | `hooks-and-safety` | `contracts` | `false` | [hooks-and-safety.md](contracts/hooks-and-safety.md) |
 | Pipeline `specs/` → `tasks/` → `wave_plan_v1` → Swarm | `wave-execution-contract` | `contracts` | `true` | [wave-execution-contract.md](contracts/wave-execution-contract.md) |
 | Cycle 4 phases, RO strict & séquencement validation | `lifecycle-4-phases` | `workflows` | `true` | [lifecycle-4-phases.md](workflows/lifecycle-4-phases.md) |
 | Les 6 portes fail-closed anti-dérive IA (`R2`) | `anti-drift-gates` | `workflows` | `true` | [anti-drift-gates.md](workflows/anti-drift-gates.md) |
@@ -47,6 +48,7 @@ Point d'entrée sémantique IA de l'atelier `gravity-workshop` (architecture tra
 flowchart TD
   IDX[docs-index] --> TOPO[ecosystem-topology]
   IDX --> STD[documentation-standard]
+  TOPO --> HEX[hexagonal-and-ddd]
   TOPO --> REG[module-registry-and-ui]
   TOPO --> STOR[storage-and-signals]
   REG --> DEBT[known-tech-debt]

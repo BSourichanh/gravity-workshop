@@ -28,6 +28,9 @@ Tout dépôt produit suivi doit respecter ces invariants structurels et de forma
    - `install.py` cross-platform (avec `--uninstall` intégré ou `uninstall.py`).
    - `plugin/scripts/validate.py` supportant `--strict`, plus suite `tests/` (`unittest`).
    - `.gitattributes` (fins de ligne `eol=lf`) et `.gitignore`.
+6. **Architecture pragmatique (Hexagonal / DDD proportionné) :**
+   - Isoler explicitement domaine, ports (`SPI`, contrats JSON) et adapteurs (`CLI`, `MCP`, hooks, stockage `$GRAVITY_HOME`) lorsque la richesse métier ou plusieurs adapteurs I/O le justifient.
+   - **S'abstenir sur les scripts simples (KISS/YAGNI) :** aucune abstraction ni hiérarchie d'interfaces spéculative sur les utilitaires linéaires ou wrappers minces.
 
 ---
 

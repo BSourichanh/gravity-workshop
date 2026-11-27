@@ -21,7 +21,7 @@ files:
 # Topologie de l'Écosystème Gravity (`DEC-ARCH-01`)
 
 Vue système des 4 plugins 100 % stdlib Python 3.10+ et de l'atelier privé `gravity-workshop` (Option C2 retenue en M1).
-**Hors-périmètre :** détails `module.json`/`SPI-1` ([module-registry-and-ui.md](module-registry-and-ui.md)) et cycle 4 phases ([lifecycle-4-phases.md](../workflows/lifecycle-4-phases.md)).
+**Hors-périmètre :** cartographie DDD/hexagonale ([hexagonal-and-ddd.md](hexagonal-and-ddd.md)), détails `module.json`/`SPI-1` ([module-registry-and-ui.md](module-registry-and-ui.md)) et cycle 4 phases ([lifecycle-4-phases.md](../workflows/lifecycle-4-phases.md)).
 
 ## Partition des 5 dépôts (`main` post-refonte `M1–M6`)
 
@@ -53,3 +53,4 @@ flowchart LR
 - **Atelier vs Produits :** aucune spec transverse ni feuille de route écosystème dans les 4 dépôts produits ; toute conception vit dans `gravity-workshop` (`public_mode: false`).
 - **Zéro fichier workspace cible :** les 4 plugins stockent leur état sous `$GRAVITY_HOME/<subdir>/` (`core`, `architect`, `workflow`, `metrics`, `signals`).
 - **Zéro dépendance externe :** `plugin/`, `shared/`, `install.py` et `tests/` sont strictement en bibliothèque standard Python 3.10+ (Linux et Windows).
+- **Lecture DDD / Hexagonale ([hexagonal-and-ddd.md](hexagonal-and-ddd.md)) :** 4 *Bounded Contexts* produits + atelier privé, *Shared Kernel* `gravity_shared`, ports `SPI-1..4` (`module.json`, `dashboard_provider.py`, `capture_policy`, `signal_v1`), adapteurs CLI / MCP / hooks et stockage `$GRAVITY_HOME`.

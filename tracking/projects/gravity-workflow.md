@@ -3,8 +3,8 @@
 <!-- AUTO:START:project-meta:gravity-workflow -->
 - **Dépôt :** `../gravity-workflow`
 - **Rôle :** Harnais multi-agents, orchestration Swarm/run_workflow, garde-fous fail-closed, evals et /caveman
-- **Release (`main`) :** `v0.4.0` (`39eb9be`) — [`CHANGELOG.md`](../../../gravity-workflow/CHANGELOG.md)
-- **Branche `dev` :** `cab1056` (`+13` vs `main`, +13 post-`v0.4.0`), manifeste `0.4.0`
+- **Release (`main`) :** `v0.4.0` (`b3b1b89`) — [`CHANGELOG.md`](../../../gravity-workflow/CHANGELOG.md)
+- **Branche `dev` :** `9d38947` (`+15` vs `main`, +31 post-`v0.4.0`), manifeste `0.4.0`
 - **Installé local :** `0.4.0` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
 - **Dernière synchro :** `2026-11-27`
@@ -29,11 +29,11 @@
 <!-- AUTO:START:project-tasks:gravity-workflow -->
 - **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-26-w7-workflow-split-inline-scripts.md`](../../tasks/archive/2026-11-26-w7-workflow-split-inline-scripts.md) (`done`)
   - [`2026-11-26-w8-workflow-profile-evo-and-signals.md`](../../tasks/archive/2026-11-26-w8-workflow-profile-evo-and-signals.md) (`done`)
   - [`2026-11-26-w9-workflow-worktrees-swarm-and-runner.md`](../../tasks/archive/2026-11-26-w9-workflow-worktrees-swarm-and-runner.md) (`done`)
-  - *(+24 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-27-w3-workflow-hexagonal-ddd-rules.md`](../../tasks/archive/2026-11-27-w3-workflow-hexagonal-ddd-rules.md) (`2026-11-27` — done`)
+  - *(+25 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-workflow -->
 
 ### Pistes actives
-- **M1–M6 DONE (`main` @ `39eb9be`, réinstallé localement) :** `8` modules `python_ast*.py < 650 L`, `_shared` + `SPI-1`/`SPI-3`, `SessionStart` `"enabled": false`, `106/106` + `75/75` tests (`VICTORY CONFIRMED`).
+- **Post-M6 (`main` @ `a9186e3`, réinstallé) :** `SPEC-DOC-01` (`06-engineering-principles.md` `model_decision`, `AGENTS.md` templates, `planner.md`, docs) ; `106/106` + `75/75` tests, `SessionStart` `"enabled": false`.

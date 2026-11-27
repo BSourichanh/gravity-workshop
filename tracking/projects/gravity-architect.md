@@ -3,8 +3,8 @@
 <!-- AUTO:START:project-meta:gravity-architect -->
 - **Dépôt :** `../gravity-architect`
 - **Rôle :** Conception, intégrité écosystème, stockage Hot/Warm/Cold, validation DAG/Spec waves.py et veille
-- **Release (`main`) :** `v0.5.1` (`903857c`) — [`CHANGELOG.md`](../../../gravity-architect/CHANGELOG.md)
-- **Branche `dev` :** `673a582` (`+14` vs `main`, +14 post-`v0.5.1`), manifeste `0.5.1`
+- **Release (`main`) :** `v0.5.1` (`9a77eac`) — [`CHANGELOG.md`](../../../gravity-architect/CHANGELOG.md)
+- **Branche `dev` :** `ca37891` (`+16` vs `main`, +23 post-`v0.5.1`), manifeste `0.5.1`
 - **Installé local :** `0.5.1` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
 - **Dernière synchro :** `2026-11-27`
@@ -29,11 +29,11 @@
 <!-- AUTO:START:project-tasks:gravity-architect -->
 - **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-26-w7-architect-install-validate-and-hook.md`](../../tasks/archive/2026-11-26-w7-architect-install-validate-and-hook.md) (`done`)
   - [`2026-11-26-w8-architect-core-wip-and-locks.md`](../../tasks/archive/2026-11-26-w8-architect-core-wip-and-locks.md) (`done`)
   - [`2026-11-26-w9-architect-spi-dashboard-and-module.md`](../../tasks/archive/2026-11-26-w9-architect-spi-dashboard-and-module.md) (`done`)
-  - *(+18 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-27-w3-architect-hexagonal-ddd-templates.md`](../../tasks/archive/2026-11-27-w3-architect-hexagonal-ddd-templates.md) (`2026-11-27` — done`)
+  - *(+19 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-architect -->
 
 ### Pistes actives
-- **M1–M6 DONE (`main` @ `903857c`, réinstallé localement) :** `77/77` tests unitaires, `waves.py --check-waves` & `atelier_status` OK, `SPI-1`/`SPI-2` actifs (`VICTORY CONFIRMED`).
+- **Post-M6 (`main` @ `4053ef5`, réinstallé) :** `SPEC-DOC-01` (gabarits `spec-template.md` / `audit-code-template.md` Hexagonal/DDD alignés atelier) ; `77/77` tests, `waves.py` & `SPI-1`/`SPI-2` OK.

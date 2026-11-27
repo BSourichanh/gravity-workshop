@@ -3,8 +3,8 @@
 <!-- AUTO:START:project-meta:gravity -->
 - **Dépôt :** `../gravity`
 - **Rôle :** Plugin Core, SSOT gravity_shared/ (SPI-4), registre modules ($GRAVITY_HOME) et MCP App unifiée (SPI-1)
-- **Release (`main`) :** `v0.3.0` (`d7ce83c`) — [`CHANGELOG.md`](../../../gravity/CHANGELOG.md)
-- **Branche `dev` :** `854114e` (`+22` vs `main`, +22 post-`v0.3.0`), manifeste `0.3.0`
+- **Release (`main`) :** `v0.3.0` (`cfde38e`) — [`CHANGELOG.md`](../../../gravity/CHANGELOG.md)
+- **Branche `dev` :** `ea80514` (`+25` vs `main`, +44 post-`v0.3.0`), manifeste `0.3.0`
 - **Installé local :** `0.3.0` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
 - **Dernière synchro :** `2026-11-27`
@@ -15,7 +15,7 @@
 ## 1. Architecture actuelle
 - **Core (`plugin/`) :** 9 champs, `module.json` v1 (`SPI-1`), `hooks.json` (`PreInvocation`), `core/{doctor,overview,registry,bundle,updater}.py`, `_shared/` + `.shared_manifest.json`, 10 outils MCP, stdlib Python 3.10+.
 - **Cockpit/SPI/Export (`dashboard/`, `mcp/`) :** `providers/{spi,core,generic,live}_provider.py` + `live_progress.py` (`"0/0"`, 0 legacy providers), `mcp/ui/*` (`< 150 KiB`, 0 `innerHTML`), `bundle.py` (`EC-4`).
-- **CLI & audit (`scripts/`) :** `init_env.py` (324 L), `validate.py` (323 L), `{sync_shared,ecosystem_install,audit_ecosystem,audit_checks}.py` (`<= 742 L`), `191/191` tests PASS.
+- **CLI & audit (`scripts/`) :** `init_env.py` (324 L), `validate.py` (323 L), `{sync_shared,ecosystem_install,audit_ecosystem,audit_checks}.py` (`<= 742 L`), `docs/` (incl. Hexagonal/DDD), `192/192` tests PASS.
 
 ## 2. Dernière release (`v0.3.0` — `2026-11-24`)
 - **`v0.3.0` (`b7995a4`, `main` refonte `d7ce83c`) :** `open_gravity_dashboard` `SPI-1`, `_shared/` SSOT, `audit_ecosystem` `--verify-parallel --strict` `12/12`, `191/191` tests ([CHANGELOG](../../../gravity/CHANGELOG.md)).
@@ -29,11 +29,11 @@
 <!-- AUTO:START:project-tasks:gravity -->
 - **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-26-w7-gravity-dashboard-live-and-mcp.md`](../../tasks/archive/2026-11-26-w7-gravity-dashboard-live-and-mcp.md) (`done`)
-  - [`2026-11-26-w8-gravity-retire-bridge-provider.md`](../../tasks/archive/2026-11-26-w8-gravity-retire-bridge-provider.md) (`done`)
   - [`2026-11-26-w9-gravity-dashboard-ui-base.md`](../../tasks/archive/2026-11-26-w9-gravity-dashboard-ui-base.md) (`done`)
-  - *(+49 plus anciennes dans `tasks/archive/`)*
+  - [`2026-11-27-w1-gravity-dashboard-remove-ui-and-ctx.md`](../../tasks/archive/2026-11-27-w1-gravity-dashboard-remove-ui-and-ctx.md) (`2026-11-27` — done`)
+  - [`2026-11-27-w3-gravity-hexagonal-ddd-docs.md`](../../tasks/archive/2026-11-27-w3-gravity-hexagonal-ddd-docs.md) (`2026-11-27` — done`)
+  - *(+51 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity -->
 
 ### Pistes actives
-- **M1–M6 DONE (`main` @ `d7ce83c`, réinstallé localement) :** `191/191` tests unitaires, `444/444` E2E, `12/12` `audit_ecosystem --verify-parallel --strict`, `4/4` `--check-installed` (`VICTORY CONFIRMED`).
+- **Post-M6 (`main` @ `b21477e`, réinstallé) :** `SPEC-MET-06` (`brain_dir` SPI-1, UI orphelins/`Supprimer`) & `SPEC-DOC-01` (Hexagonal/DDD docs) ; `192/192` tests, `12/12` `audit_ecosystem --strict`, `4/4` `OK+INST`.
