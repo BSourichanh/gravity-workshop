@@ -8,61 +8,60 @@
   "releases_per_surface": 5,
   "fetch_status": "skipped",
   "fetch_error": null,
-  "synced_at": "2026-11-26T09:11:51+01:00",
+  "synced_at": "2026-12-04T11:23:42+01:00",
   "surfaces": {
     "app": {
       "heading": "Antigravity App",
-      "latest_version": "v2.35.2",
+      "latest_version": "v2.38.0",
       "versions": [
+        "v2.38.0",
+        "v2.37.0",
+        "v2.36.0",
         "v2.35.2",
-        "v2.35.1",
-        "v2.35.0",
-        "v2.34.0",
-        "v2.33.0"
+        "v2.35.1"
       ],
       "release_titles": {
+        "v2.38.0": "Continuing automations, account privacy toggle, and context quota indicator",
+        "v2.37.0": "Model selector upgrade prompts and drag-in links and conversations",
+        "v2.36.0": "Floating composer in maximized panels, Auto mode edits, and voice context",
         "v2.35.2": "Switch models while a turn is running",
-        "v2.35.1": "Resume conversations after restart, auto-opening plugin panels, and compressed diagnostic uploads",
-        "v2.35.0": "Unlimited conversation history, Conversation Management API, and HTML artifact search",
-        "v2.34.0": "Gemini 4 Neon, MCP Apps, and more",
-        "v2.33.0": "Connect over SSH and GitHub pull request integration"
+        "v2.35.1": "Resume conversations after restart, auto-opening plugin panels, and compressed diagnostic uploads"
       },
       "release_digests": {
+        "v2.38.0": [
+          "Updated Cmd+F on macOS and Ctrl+F on Windows and Linux inside Settings to focus the search box and select any existing query so you can start typing immediately.",
+          "Updated Workspace and Gemini Enterprise SaaS licenses to display your owning organization's name in Settings under Account and in the license picker instead of internal project ID…",
+          "Enabled the updated permissions interface in Antigravity for Gemini Enterprise organizations configured with an administrator permission preset, capped at the administrator's conf…",
+          "Updated plugin theme previews to save as an overlay without overwriting your regular theme, so disabling or uninstalling the plugin restores your previous appearance.",
+          "Fixed an issue where only the Windows installer was signed while installed app files remained unsigned, which could cause security software to block Antigravity on Windows.",
+          "Fixed an issue where Edit and View menu commands such as Reload, Copy, Paste, and Select All could target an embedded MCP App instead of the main Antigravity window.",
+          "Fixed an issue where browser permission notifications showed a generic title and selecting them opened a subagent view where you could not approve or deny the request instead of f…",
+          "Fixed an issue where sandboxed commands failed to start when a file permission rule used a relative path such as .env or .git/."
+        ],
+        "v2.37.0": [
+          "Updated the model selector to group models that are not included in your current plan under an upgrade prompt and show your current plan with an upgrade button in its footer. This…",
+          "Updated the View Usage panel in the model selector to highlight any quota with 20% or less remaining, and to show an upgrade option when a quota is running low on plans that have…",
+          "Stopped suggesting plugins on the home screen or offering to add them from chat when an organization administrator disables the Marketplace, and updated plugin suggestions in chat…",
+          "Fixed an issue where the agent's reply could stay hidden inside the collapsed Worked for section when an MCP App appeared at the end of the same turn.",
+          "Fixed an issue where an Always allow rule that your organization's administrator had blocked could be restored during a turn and approve an action without asking.",
+          "Fixed an issue where a plugin that needs sign-in showed no sign-in button and no explanation when its authorization link was missing. The plugin page now shows a notice with a Try…",
+          "Fixed an issue where the Swarm panel could get stuck on Reconnecting in long-running swarms with hundreds of members."
+        ],
+        "v2.36.0": [
+          "Added discovery for custom skills stored in `~/.agents/skills`, with skills in `~/.gemini` taking precedence if two skills share the same name.",
+          "Kept disabled plugin and Marketplace controls visible in Customizations as grayed-out options with an explanation tooltip when an organization administrator turns them off, while…",
+          "Organized app logo menu actions on Windows and Linux into dedicated File and Zoom submenus.",
+          "Updated the Installed tab in Customizations to display up to 16 plugins initially and reveal all remaining installed plugins at once when you select See more.",
+          "Rendered LaTeX mathematical equations in subagent replies inside the main conversation thread instead of displaying raw TeX markup.",
+          "Requested offline access during OAuth sign-in for MCP servers that support it, allowing refresh tokens to be issued automatically and reducing repeated sign-in prompts.",
+          "Displayed a standalone info icon with a hover tooltip for models with descriptions in the model selector even when they do not have a status badge.",
+          "Fixed an issue where selecting the same model for both Orchestrator planner and executor fell back to a different default model instead of running as a single agent on the chosen…"
+        ],
         "v2.35.2": [
           "Fixed an issue where the model selector was locked while a turn was running, preventing you from switching models before sending a /btw side question or follow-up message. The sel…"
         ],
         "v2.35.1": [
           "Updated plugin panel links in live agent replies to open their view automatically in the side panel."
-        ],
-        "v2.35.0": [
-          "Agents, scripts, plugins, and automations can now use the built-in Conversation Management API and conversations skill to create, list, inspect, rename, pin, star, archive, tag, g…",
-          "You can now search inside full-page HTML artifacts with Cmd+F (Ctrl+F on Windows and Linux), complete with match highlighting and navigation.",
-          "Opening large swarms in the Swarm board is now much faster with on-demand message paging, incremental board updates, and reduced background polling while hidden.",
-          "ClickUp, Midpage Legal Research, and Descrybe Legal Engine partner plugins are now available in the Marketplace.",
-          "Updated the official Gemini API Marketplace plugin to v2.8.0 with Gemini 4 Neon usage and migration guidance.",
-          "The queued messages card now names any active background tasks or subagents holding delivery after a turn ends, so you can see why a message is waiting or choose Send Now.",
-          "Consecutive parallel subagent launches now collapse into a single expandable row, and adjacent Worked for sections with no intervening output merge automatically.",
-          "The model and permissions selectors in the message box now lock with explanatory tooltips while a turn is running so changes are not mistaken as taking effect mid-turn."
-        ],
-        "v2.34.0": [
-          "Gemini 4 Neon and Orchestrator (Neon) are now available for eligible paid consumer plans, and Gemini 4 Neon is available with Gemini API keys and Application Default Credentials.…",
-          "You can now start a side question directly from selected output in the integrated terminal using Cmd+E (Ctrl+E on Windows and Linux) or the selection popup.",
-          "Selecting a skill pill in a conversation now opens its skill definition file in the side panel.",
-          "Added Clerk, Docusign, and TestMu AI partner plugins to the Marketplace.",
-          "The Installed tab in Customizations now shows the first two bundles above a See more toggle so your plugins stay near the top.",
-          "Sign out buttons for plugin accounts and plugin MCP servers now show a loading indicator while sign-out finishes.",
-          "The model selector effort submenu now includes a Thinking effort header with a tooltip explaining latency and quota tradeoffs.",
-          "Fixed an issue where closing Antigravity on Windows while an update was staged could corrupt the installation, and ensured background processes shut down before installing updates."
-        ],
-        "v2.33.0": [
-          "Finished /btw side-question answers now include an Insert into main conversation action, and you can start a side question from selected subagent text or promote a subagent tab to…",
-          "Business and enterprise accounts can now use /swarm and open UI plugin panels from the side panel, Overview, New Tab, and title bar when allowed by organization admin settings.",
-          "Added Cloudflare, Grafana Cloud, SonarQube, incident.io, Better Stack, Tavily, and Levels.fyi to the partner plugin marketplace, and updated the Gemini API plugin and 15 partner p…",
-          "You can now open and play audio and video files up to 200 MB in the side panel instead of hitting a 20 MB limit, and attach .amr voice recordings in Gemini conversations.",
-          "Messages sent immediately while the agent is working now appear as sent without pulsing and keep the turn above them steady on delivery. Agent response actions are now left-aligne…",
-          "Device management policies in admin\\_settings.json can now lock sign-in and project settings, enforce permission ceilings, disable remote control, and restrict plugins or marketpl…",
-          "If you use remote agents, editing env-setup.sh now shows Saved setup routine with an Open in settings link, project setup scripts are labeled Environment, and multiple open window…",
-          "Fixed an issue where the Continue button on the Terms of Service dialog could be pushed off screen in shorter windows and where the Creating a Project tip overlapped the welcome d…"
         ]
       },
       "release_count": 5
@@ -137,22 +136,28 @@
     },
     "ide-extensions": {
       "heading": "IDE Extensions",
-      "latest_version": "v1.13.0",
+      "latest_version": "v1.14.0",
       "versions": [
+        "v1.14.0",
         "v1.13.0",
         "v1.12.0",
         "v1.11.0",
-        "v1.10.0",
-        "v1.9.0"
+        "v1.10.0"
       ],
       "release_titles": {
+        "v1.14.0": "Download Logs for Support, chat link detection, Ctrl+Enter send option, subagent grouping, and conversation scrolling fixes",
         "v1.13.0": "Keybinding scheme selector, standardized shortcuts, voice dictation, file attachments, and inline diff fixes",
         "v1.12.0": "Background update checks, instant startup, remote sign-in port forwarding, and Windows recovery fixes",
         "v1.11.0": "Clickable terminal context pills, status bar and editor menus, scoped diff review commands, and multi-window sign-in sync",
-        "v1.10.0": "Agent editor comments, status bar sign-in indicator and Sign Out command, automatic backend recovery, and sidecar startup caching",
-        "v1.9.0": "Inline diff hunk keyboard shortcuts, unified telemetry settings, Cloud Workstations ambient authentication, and server auto-recovery"
+        "v1.10.0": "Agent editor comments, status bar sign-in indicator and Sign Out command, automatic backend recovery, and sidecar startup caching"
       },
       "release_digests": {
+        "v1.14.0": [
+          "Subagent Launch Grouping: Added a single collapsible row that groups consecutive subagent launches in the conversation.",
+          "Model Selection Persistence: Fixed the model selector showing **No Model Selected** after temporary connection errors.",
+          "Math Rendering: Fixed labeled equations failing to render, shell variables displaying as math, and equations in subagent replies showing raw.",
+          "MCP Server Search: Fixed MCP server search results showing stale matches from earlier queries while typing."
+        ],
         "v1.13.0": [
           "Keybinding Scheme Selector: Added a **Shortcuts** settings page with **VS Code Default** and **Antigravity (AGY) Style** schemes and a native shortcuts link.",
           "Standardized Commands & Shortcuts: Added keyboard shortcuts for conversation search, settings, model selection, history navigation, and canceling generation under consistent comma…",
@@ -180,9 +185,6 @@
           "Improved warm startup speed and multi-window binary management by caching verified backend binary and release-channel metadata in `~/.gemini/bin/agy.version.json`, coordinating co…",
           "Fixed multi-window startup failures when a fixed `antigravity.serverPort` is configured by detecting when the port is already bound on `127.0.0.1`, automatically falling back to a…",
           "Fixed the Antigravity panel rendering blank in VS Code Web (`code serve-web`) and custom-domain Cloud Developer Environments by validating `*.vscode-cdn.net` webview origins again…"
-        ],
-        "v1.9.0": [
-          "Added keyboard shortcuts (`Alt+Enter` on Windows and Linux or `Option+Enter` on macOS to accept, and `Alt+Shift+Enter` or `Option+Shift+Enter` to reject) for the focused inline di…"
         ]
       },
       "release_count": 5
@@ -252,22 +254,29 @@
     },
     "ide": {
       "heading": "Antigravity IDE",
-      "latest_version": "v2.8.0",
+      "latest_version": "v2.9.0",
       "versions": [
+        "v2.9.0",
         "v2.8.0",
         "v2.7.0",
         "v2.6.0",
-        "v2.5.5",
-        "v2.5.2"
+        "v2.5.5"
       ],
       "release_titles": {
+        "v2.9.0": "Keybinding scheme selector, standardized shortcuts, voice dictation, file attachments, and inline diff fixes",
         "v2.8.0": "Background update checks, instant startup, remote sign-in port forwarding, and Windows recovery fixes",
         "v2.7.0": "Clickable terminal context pills, quick-access menus, clearer diff review commands, and multi-window sign-in sync",
         "v2.6.0": "Gemini 4 Argon, Refreshed Agent Interface, and Inline Diff Shortcuts",
-        "v2.5.5": "Windows Media Attachments and Chat Responsiveness Improvements",
-        "v2.5.2": "Queued Messages, File Attachments, and Performance Improvements"
+        "v2.5.5": "Windows Media Attachments and Chat Responsiveness Improvements"
       },
       "release_digests": {
+        "v2.9.0": [
+          "Keybinding Scheme Selector: Added a **Shortcuts** settings page with **VS Code Default** and **Antigravity (AGY) Style** schemes and a native shortcuts link.",
+          "Standardized Commands & Shortcuts: Added keyboard shortcuts for conversation search, settings, model selection, history navigation, and canceling generation under consistent comma…",
+          "Skill Pill Navigation: Updated skill pills so clicking a pill opens its definition file directly.",
+          "Integration Sign-In Links: Fixed authentication links for extensions and MCP servers failing to open in the system browser.",
+          "Subscription Selection Recovery: Fixed an issue where refreshing models could get stuck instead of reopening subscription selection."
+        ],
         "v2.8.0": [
           "Increased the default backend startup readiness timeout from 30 to 60 seconds to improve startup reliability on Windows.",
           "Fixed background recovery loops attempting doomed restarts during Windows desktop logoff or system shutdown.",
@@ -284,10 +293,6 @@
         ],
         "v2.5.5": [
           "Fixed an issue where the agent failed when attaching images or media files on Windows machines."
-        ],
-        "v2.5.2": [
-          "Added a new built-in Antigravity Guide skill to provide helpful guidance when users ask about Antigravity.",
-          "Improved the model selector dropdown to choose thinking levels per-model (Low, Medium, High)."
         ]
       },
       "release_count": 5

@@ -2,7 +2,7 @@
 id: symbol-map
 layer: warm
 domain: reference
-scope: [gravity, gravity-architect, gravity-workflow, gravity-metrics]
+scope: [gravity, gravity-architect, gravity-workflow, gravity-metrics, gravity-ui]
 ssot: false
 depends_on: [module-registry-and-ui, wave-execution-contract]
 files:
@@ -10,7 +10,6 @@ files:
   - ../gravity/plugin/core/registry.py
   - ../gravity/plugin/mcp/server.py
   - ../gravity/plugin/dashboard/api.py
-  - ../gravity/plugin/dashboard/providers/spi.py
   - ../gravity/plugin/scripts/init_env.py
   - ../gravity/scripts/ecosystem_install.py
   - ../gravity/scripts/audit_ecosystem.py
@@ -24,30 +23,34 @@ files:
   - ../gravity-workflow/plugin/hooks/policy/evaluator.py
   - ../gravity-workflow/plugin/observability/profile_engine.py
   - ../gravity-workflow/plugin/workflows/review_pipeline.py
+  - ../gravity-ui/plugin/mcp/server.py
+  - ../gravity-ui/plugin/proxy/loopback_proxy.py
 ---
 
-# Carte des Symboles & Points d'Entrée (`main` post-refonte `M1–M6`)
+# Carte des Symboles & Points d'Entrée (`main` & `dev`)
 
-Index direct des fonctions critiques pour cibler `read_file` et les ancres `tasks/`.
+Index direct des symboles pour cibler `read_file` et `tasks/`.
 
 ## `../gravity` (Core & SSOT `gravity_shared`)
-- `shared/gravity_shared/` : `atomic_io.py`, `file_lock.py`, `path_safety.py`, `hook_runtime.py`, `transcript_reader.py`, `installer_core.py`, `validator_core.py`, `signal_bus.py` -> projetés dans `*/plugin/_shared/`.
-- `plugin/core/` : `registry.py` (`resolve_gravity_home`, `resolve_module_home`, `validate_module_contract`, `discover_modules`, `write_modules_registry`), `bundle.py`, `updater.py`, `doctor.py`, `overview.py`.
-- `plugin/mcp/` : `server.py` (`_handle_open_gravity_dashboard`, `handle_jsonrpc_message`, `main`), `tools_schema.py`, `widget_html.py` ; `ui/` : `app_js.py`, `views_js.py`, `live_views_js.py`, `metrics_views_js.py`, `charts_js.py`, `styles.py`.
-- `plugin/dashboard/` : `api.py::build_initial_summary`, `providers/__init__.py` (`unchanged_response`, `enforce_payload_budget`), `providers/spi.py`, `core_provider.py`, `generic_provider.py`, `live_provider.py`, `live_progress.py`.
-- `scripts/` : `sync_shared.py`, `ecosystem_install.py::orchestrate`, `audit_ecosystem.py`, `audit_checks.py`.
+- `shared/gravity_shared/` : `{atomic_io,file_lock,path_safety,hook_runtime,transcript_reader,installer_core,validator_core,signal_bus,diaulos_reader,token_efficiency,metrics_captures}.py` -> `*/plugin/_shared/`.
+- `plugin/core/` : `registry.py` (`discover_modules`, `validate_module_contract`, `write_modules_registry`), `{bundle,updater,doctor,overview}.py`.
+- `plugin/mcp/` : `server.py` (`handle_jsonrpc_message`, `main`), `tools_schema.py`, `widget_html.py`, `ui/{app,views,live_views,metrics_views,charts}_js.py`, `ui/styles.py`.
+- `plugin/dashboard/` : `api.py::build_initial_summary`, `providers/{__init__,spi,core,generic,live}_provider.py`, `live_{progress,phases,sessions}.py`.
+- `scripts/` : `{sync_shared,audit_ecosystem,audit_checks}.py`, `ecosystem_install.py::orchestrate`.
 
 ## `../gravity-architect`
-- `plugin/core/` : `io_utils.py::parse_artifact_file`, `waves.py` (`is_non_code_file`, `validate_waves`, `export_wave`, `main`), `delta.py` (`compute_delta_with_state`, `evaluate_hot_budgets`), `watches.py` (`parse_antigravity_changelog`, `collect_watches`), `discovery.py`, `git_collector.py`, `renderers.py`.
-- `plugin/hooks/` : `pre_invocation_architect.py` ; `plugin/scripts/` : `sync_tracking.py::run_sync`, `init_workspace.py::init_workspace`, `atelier_status.py`, `validate.py`, `dashboard_provider.py` (`SPI-1`).
+- `plugin/core/` : `io_utils.py::parse_artifact_file`, `waves.py` (`validate_waves`, `export_wave`, `main`), `delta.py::compute_delta_with_state`, `watches.py::collect_watches`, `code_graph.py` (`build_python_graph`, `compute_blast_radius`), `{discovery,git_collector,renderers}.py`.
+- `plugin/hooks/pre_invocation_architect.py` · `plugin/scripts/` : `{sync_tracking,init_workspace,atelier_status,code_graph_audit,waves,validate,dashboard_provider}.py`.
 
 ## `../gravity-metrics`
-- `plugin/metrics/` : `collector.py`, `prompt_classifier.py`, `transcript_index.py`, `agent_tree.py`, `milestone_analyzer.py`, `pricing.py`, `history.py`, `lifecycle.py`, `store.py`, `technical_signals.py`, `audits_reader.py`, `workspace_resolver.py`.
-- `plugin/hooks/` : `session_start_metrics.py` *(off)*, `pre_invocation_metrics.py` (`SPI-2` `capture_policy`).
-- `plugin/scripts/` : `cli.py` (`build_parser`, `main`), `dashboard_provider.py` (`SPI-1`).
+- `plugin/metrics/` : `{collector,prompt_classifier,transcript_index,agent_tree,milestone_analyzer,pricing,history,lifecycle,store,purge,provider_cache,continuous_phases,diaulos_metrics,technical_signals,audits_reader,workspace_resolver}.py`.
+- `plugin/hooks/` : `session_start_metrics.py` *(off)*, `pre_invocation_metrics.py` (`SPI-2`), `stop_auto_record.py` · `plugin/scripts/` : `{cli,dashboard_provider}.py`.
 
 ## `../gravity-workflow`
-- `plugin/hooks/` : `pre_tool_guard.py::main`, `policy/evaluator.py::evaluate_tool_call`, `python_ast*.py` (`python_ast`, `_eval`, `_imports`, `_readonly`, `_state`, `_flow`, `_cands`, `_calls`), `inline_scripts.py` + `js_eval.py`/`stdin_inspect.py`.
-- `plugin/observability/` : `profile_engine.py`, `evo_engine.py`, `state_writer.py`, `metrics_signals.py` (`SPI-3`).
-- `plugin/workflows/` : `swarm_wave.py`, `wave_runner.py`, `review_pipeline.py`, `worktree_ops.py`, `patch_apply.py`.
-- `plugin/scripts/` : `dashboard_provider.py` (`SPI-1`).
+- `plugin/hooks/` : `pre_tool_guard.py::main`, `policy/evaluator.py::evaluate_tool_call`, `python_ast{,_eval,_imports,_readonly,_state,_flow,_cands,_calls}.py`, `{inline_scripts,js_eval,stdin_inspect}.py`.
+- `plugin/observability/` : `{profile_engine,evo_engine,state_writer,metrics_signals}.py` · `workflows/` : `{swarm_wave,wave_runner,review_pipeline,worktree_ops,patch_apply,context_pack}.py`.
+
+## `../gravity-ui`
+- `plugin/core/` : `{models,url_policy,session_store,overlay_bundle}.py` (`[UX-PIN]` v2, anti-SSRF, `$GRAVITY_HOME/ui/`).
+- `plugin/mcp/` : `server.py` (`GravityUiMcpServer`), `tools_schema.py`, `ui/{cibler_ui_js,studio_js,studio_html,styles}.py`.
+- `plugin/proxy/` : `{loopback_proxy,html_injector}.py` · `plugin/scripts/` : `{cli,dashboard_provider,validate}.py`.

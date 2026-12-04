@@ -146,6 +146,28 @@
         "python -m unittest discover -s tests -p \"test_*.py\""
       ],
       "role": "Collecte métriques Antigravity, coûts/tokens, signaux session-metrics (SPI-3) et lecteur RO audits/agents/"
+    },
+    {
+      "id": "gravity-ui",
+      "name": "Gravity UI",
+      "path": "../gravity-ui",
+      "preset": "antigravity-plugin",
+      "plugin_manifest": "plugin/plugin.json",
+      "validator_script": "plugin/scripts/validate.py",
+      "changelog": "CHANGELOG.md",
+      "agents_file": "AGENTS.md",
+      "main_branch": "main",
+      "default_dev_branch": "dev",
+      "refonte_branch": "dev",
+      "runtime_ignore_paths": [".agents/", ".agents"],
+      "verify_commands": [
+        "python3 ../gravity/scripts/sync_shared.py --check --repos gravity-ui",
+        "python plugin/scripts/validate.py --strict",
+        "agy plugin validate ./plugin --strict",
+        "python -m unittest discover -s tests -p \"test_*.py\""
+      ],
+      "shared_sync_note": "scripts/sync_shared.py --check active after TASK-UI-06 (initial projection in TASK-UI-01)",
+      "role": "Studio UI/UX MCP App (aux_pane/global), Cibler UI SSOT [UX-PIN] v2 et reverse-proxy loopback sécurisé"
     }
   ]
 }

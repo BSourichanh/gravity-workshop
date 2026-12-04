@@ -38,9 +38,9 @@ Validé par `../gravity/plugin/core/registry.py::validate_module_contract` lors 
 
 ## Serveur MCP stdio & UI SEP-1865
 
-- **Serveur JSON-RPC 2.0 :** `../gravity/plugin/mcp/server.py` (stdio, 10 outils : `open_gravity_dashboard` visible modèle+app + `9` outils `visibility: ["app"]` à `0` token LLM).
-- **Façade lecture seule :** `../gravity/plugin/dashboard/api.py::build_initial_summary` (`0/0` par défaut hors vague active, plafond payload `450_000` B via `providers/__init__.py::enforce_payload_budget`, fast-path `unchanged_response`).
-- **UI HTML5 pure DOM :** `../gravity/plugin/mcp/widget_html.py::render_dashboard_html` (`< 150` KiB, zéro `innerHTML`, zéro URL HTTP externe, 4 onglets cœur + onglets OCP modules).
+- **Serveur JSON-RPC 2.0 :** `../gravity/plugin/mcp/server.py` (stdio, `11` outils : `open_gravity_dashboard` visible modèle+app + `10` outils `visibility: ["app"]` à `0` token LLM, dont `gravity_read_markdown_file`).
+- **Façade lecture seule :** `../gravity/plugin/dashboard/api.py::build_initial_summary` (`0/0` par défaut hors vague active, plafond payload `450_000` B via `providers/__init__.py::enforce_payload_budget`, `include_pending=False` SPI, fast-path `unchanged_response`).
+- **UI HTML5 pure DOM :** `../gravity/plugin/mcp/widget_html.py::render_dashboard_html` (brut sans minifieur `~195 Ko < 512 Ko`, zéro `innerHTML`, zéro URL HTTP externe, `4` onglets cœur + onglets OCP modules).
 
 ## Routage SPI des providers (`DEC-ARCH-01` M4 / `SPEC-ARCH-02`)
 - **État livré M4 (`TASK-CORE-01`) :** `dashboard/providers/spi.py` résout les modules depuis `core/modules.json` et appelle `<plugin_dir>/scripts/dashboard_provider.py` (`shell=False`, timeout `15s`) pour les domaines compagnons (`architect`, `workflow`, `metrics`), ou `generic_provider.py` en repli statique.

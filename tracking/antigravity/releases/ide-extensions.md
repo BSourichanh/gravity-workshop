@@ -1,15 +1,63 @@
 # IDE Extensions — Extrait officiel des dernières releases
 
 - **Source officielle :** https://antigravity.google/docs/changelog.md
-- **Synchronisé le :** `2026-11-22T00:09:01+01:00`
-- **Dernière version :** `v1.13.0`
-- **Versions archivées (5) :** v1.13.0, v1.12.0, v1.11.0, v1.10.0, v1.9.0
+- **Synchronisé le :** `2026-12-04T11:23:13+01:00`
+- **Dernière version :** `v1.14.0`
+- **Versions archivées (5) :** v1.14.0, v1.13.0, v1.12.0, v1.11.0, v1.10.0
 
 ---
 
 VS CodeVisual StudioJetBrainsZedXcodeEclipse
 
 [Extension docs→](/docs/ide/extensions/vscode)
+
+### [v1.14.0](/docs/ide/extensions/vscode "View Visual Studio Code extension docs")
+
+Latest
+
+November 30, 2026
+
+### Download Logs for Support, chat link detection, Ctrl+Enter send option, subagent grouping, and conversation scrolling fixes
+
+Introduces a **Download Logs for Support** command, adds automatic link detection and an optional Ctrl+Enter send shortcut in chat, groups subagent launches, and resolves scrolling, queued message, inline diff, and rendering issues.
+
+**Improvements:**
+
+*   Download Logs for Support: Added an **Antigravity: Download Logs for Support** command that saves a redacted diagnostics archive locally, including chat interface logs.
+*   Chat Link Detection: Added automatic linking of URLs typed or pasted into the chat input and shown in sent messages.
+*   Send Message Shortcut: Added an optional setting to send messages with `Ctrl+Enter` / `Cmd+Enter` so `Enter` inserts a new line.
+*   Older Message Loading: Added loading and error indicators, with a retry option, when loading earlier messages in long conversations.
+*   Subagent Launch Grouping: Added a single collapsible row that groups consecutive subagent launches in the conversation.
+*   Queued Message Status: Updated the queued messages card to show what a waiting message is blocked on, such as running tasks.
+
+**Fixes:**
+
+*   Provide Feedback Reliability: Fixed **Provide Feedback** sending a report without opening the feedback form while the extension reconnected.
+*   Inline Diff Syntax Highlighting: Fixed inline diff reviews breaking syntax highlighting when agent edits touched multi-line comment or docstring boundaries.
+*   Editor Comment Delivery: Fixed editor comments for the agent being dropped when the chat panel was opened after creating them.
+*   Middle-Click Links: Fixed middle-clicking links and conversation pills in chat doing nothing.
+*   Model Selection Persistence: Fixed the model selector showing **No Model Selected** after temporary connection errors.
+*   Step Checklist Visibility: Fixed the agent's step checklist flickering or disappearing during long turns.
+*   Conversation Scrolling: Fixed the conversation bouncing back down when scrolling up past the start of a long agent response.
+*   Scroll Position After Approval: Fixed the conversation jumping after approving a command or permission request.
+*   Input Method Typing: Fixed keys being ignored in the chat input after typing with an input method editor.
+*   Quote Navigation: Fixed clicking quoted-text chips not jumping to the original passage in long conversations or math content.
+*   Failed Response Cleanup: Fixed failed partial responses lingering after automatic retries and canceled responses continuing to animate.
+*   Pasted Mention Links: Fixed the chat breaking when pasting prompts containing mention links escaped by external Markdown tools.
+*   File Change Actions Layout: Fixed **Accept all** and **Reject all** buttons and file counts clipping in narrow sidebars.
+*   Screen Reader Accessibility: Fixed duplicate link announcements and added screen reader announcements when copying content.
+*   Stopped Follow-Up Recovery: Fixed follow-up messages being lost when generation was stopped right after sending them.
+*   Queued Message Send Now: Fixed sending a queued message immediately clearing the chat input.
+*   Permission Prompt Selections: Fixed permission prompts resetting a chosen scope or edited details after a connection refresh.
+*   Question Card Formatting: Fixed text containing dollar signs in agent questions rendering as math formulas.
+*   Math Rendering: Fixed labeled equations failing to render, shell variables displaying as math, and equations in subagent replies showing raw.
+*   Voice Dictation Endings: Fixed the last spoken words being cut off when sending or stopping dictation immediately after speaking.
+*   Code Copy Formatting: Fixed blank lines being dropped when copying from code blocks and raw Markdown views.
+*   MCP Server Search: Fixed MCP server search results showing stale matches from earlier queries while typing.
+*   Chat Header Menu: Fixed the chat header showing extra source control controls and missing **Settings** in its overflow menu.
+*   Addressed other minor user interface issues.
+
+---
 
 Model launch·November 18, 2026
 
@@ -22,8 +70,6 @@ Gemini 4 Neon is now available on Google AI Ultra, Google AI Pro, and Gemini Ent
 ---
 
 ### [v1.13.0](/docs/ide/extensions/vscode "View Visual Studio Code extension docs")
-
-Latest
 
 November 16, 2026
 
@@ -164,28 +210,3 @@ Introduces inline editor and diff commenting to queue feedback for the agent, ad
 *   Fixed multi-window startup failures when a fixed `antigravity.serverPort` is configured by detecting when the port is already bound on `127.0.0.1`, automatically falling back to an available ephemeral port for additional windows, and displaying a notification with an **Open Settings** action.
 *   Fixed the Antigravity panel rendering blank in VS Code Web (`code serve-web`) and custom-domain Cloud Developer Environments by validating `*.vscode-cdn.net` webview origins against trusted top-level frames, populating `AGY_ALLOWED_DOMAINS` from the workstation environment (`$WEB_HOST`), and propagating `cde=true` for all Cloud Developer Environment sessions.
 *   Fixed clicking file pills for binary files (such as images and PDFs) failing with a binary file error by opening them with VS Code's default viewer, fixed symlinked directory pills so they reveal in the Explorer view, and removed duplicate trailing spaces when inserting context pills or terminal snippets.
-
----
-
-### [v1.9.0](/docs/ide/extensions/vscode "View Visual Studio Code extension docs")
-
-October 19, 2026
-
-### Inline diff hunk keyboard shortcuts, unified telemetry settings, Cloud Workstations ambient authentication, and server auto-recovery
-
-Introduces keyboard shortcuts for accepting or rejecting focused inline diff hunks, unifies telemetry controls in Account settings, adds seamless ambient authentication in Google Cloud Workstations and Google Cloud Shell, and enables opt-in automatic language server crash recovery and liveness probing alongside inline diff and chat reconnection fixes.
-
-**Improvements:**
-
-*   Added keyboard shortcuts (`Alt+Enter` on Windows and Linux or `Option+Enter` on macOS to accept, and `Alt+Shift+Enter` or `Option+Shift+Enter` to reject) for the focused inline diff change (`antigravity.inlineDiff.acceptFocusedHunk` and `antigravity.inlineDiff.rejectFocusedHunk`), with automatic fallback to accepting or rejecting all changes in the active side-by-side diff tab.
-*   Updated the **Enable Telemetry** toggle in **Settings > Account** to serve as the unified control for both conversation trajectory uploads and extension usage metrics, added the **Antigravity: Manage Data Sharing & Telemetry** (`antigravity.openTelemetrySettings`) command, and deprecated the legacy `antigravity.enableTelemetry` VS Code setting with a one-time **Open Account settings** migration notice.
-*   Added seamless ambient authentication in Google Cloud Workstations and Google Cloud Shell via the Cloud Developer Environments companion extension (`google.cloud-developer-environments-auth`), enabling zero-click language server startup and direct webview routing to license and project selection while falling back to interactive terminal login when ambient credentials are unavailable.
-*   Added opt-in automatic language server crash recovery (`antigravity.autoRecover`, up to 3 restarts within 10 minutes with jittered backoff and cached binary reuse) and periodic `/healthz` liveness heartbeat probing (`antigravity.heartbeatIntervalMs`, defaulting to 15 seconds with OS sleep and suspend drift detection) to automatically detect and restart hung or crashed background server processes.
-
-**Fixes:**
-
-*   Fixed `Cmd+L` / `Ctrl+L` closing the Antigravity chat panel when pressed inside the integrated terminal by restricting the toggle-close keybinding (`antigravity.toggleChatFocus`) to when neither the editor nor the terminal has focus (`!editorTextFocus && !terminalFocus`).
-*   Fixed switching conversations, starting a new conversation, or reloading the chat webview unexpectedly auto-accepting open inline diff reviews, preserving pending diff decisions so they are restored when returning to the conversation.
-*   Fixed follow-up or revert agent edits that result in zero diff hunks leaving editor tabs marked dirty or keeping stale file entries in the **Changes Overview** bar during inline diff reviews.
-*   Fixed reconnecting after a connection interruption clearing the active conversation and opening a blank chat prompt instead of resuming the current conversation unless **Start New Chat** is explicitly selected.
-*   Fixed duplicated titles, repeated ellipses during language server installation progress, and ambiguous headings in VS Code notification toasts.

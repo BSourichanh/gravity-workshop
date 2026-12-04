@@ -14,5 +14,10 @@ Référentiel complet : [`docs/conception/05-gouvernance-pm-et-plan-execution.md
 | **M6 — Validation finale & Clôture `main`** | `530/530` tests unitaires Python 3.10+ nu, `444/444` E2E Tiers 1–4 + Tier 5 adversarial (`_e2e_suite/`), parité Linux/Windows, `sync_shared --check`, `audit_ecosystem --verify-parallel --strict` (`12/12`), `--check-installed` (`4/4` `OK+INST`), merge `--ff-only` `refonte/socle -> main` & réinstall locale. | **DONE (`VICTORY CONFIRMED`)** (`gravity@d7ce83c`, `workflow@39eb9be`, `metrics@917085b`, `architect@903857c`, `workshop@c4e3db5`) |
 
 ## Règles de transition Git (`R3`)
-- `archive/pre-refonte-dev`, `archive/pre-refonte-wip`, `archive/pre-refonte-main` restent immuables en référence lecture seule.
 - `refonte/socle` a été fusionnée `--ff-only` dans `main` sur les 5 dépôts sur accord humain explicite (`Porte 6`), et les 4 plugins ont été réinstallés localement (`~/.gemini/config/plugins/`).
+
+## Backlog d'idées (post-M6)
+- **`gravity-ui` *(Phase 1 Conception — `SPEC-UI-01` `draft`)* :**
+  - **Dossier de conception :** [`docs/conception/gravity-ui/00-INDEX.md`](docs/conception/gravity-ui/00-INDEX.md) (`00..04`) · **Spécification :** [`SPEC-UI-01`](specs/2026-12-04-gravity-ui-module.md) (`draft`).
+  - **Architecture retenue (`DEC-UI-01..05`) :** 5e dépôt plugin autonome `../gravity-ui` (`DEC-ARCH-01`, `ui.mode: "mcp-app"`, `_shared` SHA-256, `$GRAVITY_HOME/ui/`), hybride **MCP App `aux_pane`** (`sendMessage` / `updateModelContext` / persistance eager) + **reverse-proxy loopback stdlib `127.0.0.1:<P>`** monté à `/` (mode navigateur synchronisé) + **SSOT JS `Cibler UI`** réutilisable en artefact `generative_ui`.
+  - **Périmètre v1 :** prototypes `srcdoc` & apps `localhost`, multi-viewports (`Fluide`, `1280`, `768`, `375`, `aux_pane 420/760`), switch thème/scénarios, marqueurs `#1..#N`, inspecteur visuel léger + contraste WCAG 2.1, format `[UX-PIN]` v2 hybride (`+ Styles` opt-in), `SPI-1` (`dashboard_provider.py`) & `SPI-2` (`capture_policy`). *(Backlog v2 : historique versions & comparaison A/B.)*

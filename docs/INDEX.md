@@ -14,9 +14,9 @@ files:
 
 # Index Documentaire Warm (`docs/`)
 
-Point d'entrée IA de `gravity-workshop` (architecture transverse, contrats et dettes).
-**Conception M1 (`DEC-ARCH-01`) :** [`conception/00-INDEX.md`](conception/00-INDEX.md) (cahier des charges, userflows, Option C2, plan `M2–M6`).
-**Hors-périmètre :** guides utilisateurs publics des plugins (`../<repo>/README.md`, `../gravity/docs/`, `../gravity-workflow/docs/`).
+Point d'entrée IA de `gravity-workshop` (architecture, contrats, dettes).
+**Conception :** [M1 `DEC-ARCH-01`](conception/00-INDEX.md) (`M2–M6`) · [`gravity-ui`](conception/gravity-ui/00-INDEX.md) (`SPEC-UI-01` `done`).
+**Hors-périmètre :** guides publics (`../<repo>/README.md`, `../gravity/docs/`).
 
 ## Chargement progressif (économie de tokens)
 

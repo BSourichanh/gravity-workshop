@@ -1,15 +1,56 @@
 # Antigravity IDE — Extrait officiel des dernières releases
 
 - **Source officielle :** https://antigravity.google/docs/changelog.md
-- **Synchronisé le :** `2026-11-22T00:09:01+01:00`
-- **Dernière version :** `v2.8.0`
-- **Versions archivées (5) :** v2.8.0, v2.7.0, v2.6.0, v2.5.5, v2.5.2
+- **Synchronisé le :** `2026-12-04T11:23:13+01:00`
+- **Dernière version :** `v2.9.0`
+- **Versions archivées (5) :** v2.9.0, v2.8.0, v2.7.0, v2.6.0, v2.5.5
+
+---
+
+### [v2.9.0](/releases?tab=ide&version=2.9.0 "View release 2.9.0")
+
+Latest
+
+November 25, 2026
+
+### Keybinding scheme selector, standardized shortcuts, voice dictation, file attachments, and inline diff fixes
+
+This release adds a keybinding scheme selector in **Shortcuts** settings with standardized commands and shortcuts, microphone voice dictation in the Agent panel, and Explorer file attachment actions. It also resolves image download, inline diff, authentication, voice capture, and layout issues.
+
+**Improvements:**
+
+*   Keybinding Scheme Selector: Added a **Shortcuts** settings page with **VS Code Default** and **Antigravity (AGY) Style** schemes and a native shortcuts link.
+*   Standardized Commands & Shortcuts: Added keyboard shortcuts for conversation search, settings, model selection, history navigation, and canceling generation under consistent command titles.
+*   Voice Dictation Support: Added microphone capture support in the chat input for dictating prompts directly inside the Agent panel.
+*   Context Menu Attachment: Added **Antigravity: Add to Antigravity Chat** to Explorer menus, editor tabs, and `Ctrl+L` / `Cmd+L` without a selection.
+*   Proxy Certificate Fallback: Added fallback support for standard Node.js trusted certificate environment variables during sign-in and proxy connections.
+*   Turn Navigation Shortcuts: Added keyboard shortcuts (`Ctrl+Alt+[` / `Ctrl+Alt+]` or `Cmd+Option+[` / `Cmd+Option+]`) to jump between conversation prompts.
+*   Skill Pill Navigation: Updated skill pills so clicking a pill opens its definition file directly.
+
+**Fixes:**
+
+*   Chat File Drag-and-Drop: Fixed dragging and dropping local files, folders, and remote workspace items into chat.
+*   Image & Diagram Downloads: Fixed downloading agent-generated images and diagrams from the chat preview modal.
+*   Editor Find Shortcuts: Fixed `Alt+Enter` and `Option+Enter` shortcuts in the Find widget and terminal being intercepted during active chats.
+*   Startup Connection Reliability: Fixed an issue where premature startup failure screens could appear while loading.
+*   External File Reverts: Fixed inline diff reviews staying active and causing save conflicts after reverting files externally.
+*   Background Inline Diffs: Fixed files with deletions opening as unsaved tabs when auto-opening edited files is disabled.
+*   Auto-Open Edited Files: Fixed newly edited files not opening automatically when the auto-open files setting is enabled.
+*   Integration Sign-In Links: Fixed authentication links for extensions and MCP servers failing to open in the system browser.
+*   Subscription Selection Recovery: Fixed an issue where refreshing models could get stuck instead of reopening subscription selection.
+*   Offline Sign-In Persistence: Fixed an issue where transient offline startups could sign out saved sessions.
+*   Follow-Up Message Delivery: Fixed follow-up messages in new workspace conversations queuing instead of sending immediately.
+*   Narrow Sidebar Layout: Fixed header controls, greeting text, and the chat input clipping in narrow sidebars.
+*   Mention Menu Positioning: Fixed `@` and `/` suggestion menus clipping off-screen in top-docked new-conversation panels.
+*   Question Input Drafts: Fixed custom text entered in single-select prompts clearing when switching between options.
+*   Voice Permission Timeouts: Fixed voice capture freezing indefinitely when microphone permission prompts remain pending.
+*   Voice Shortcut Focus: Fixed the voice dictation shortcut targeting the wrong input when comment boxes or side panes are open.
+*   Screen Reader Accessibility: Fixed UI freezes on Markdown dividers and restored native link announcements for inline entities.
+*   Addressed other minor user interface issues.
 
 ---
 
 ### [v2.8.0](/releases?tab=ide&version=2.8.0 "View release 2.8.0")
-
-Latest
 
 November 19, 2026
 
@@ -138,27 +179,3 @@ Bug fixes addressing media attachment failures on Windows and improving message 
 
 *   Fixed an issue where the agent failed when attaching images or media files on Windows machines.
 *   Improved responsiveness and reduced hanging issues when sending messages to the agent.
-
----
-
-### [v2.5.2](/releases?tab=ide&version=2.5.2 "View release 2.5.2")
-
-August 12, 2026
-
-### Queued Messages, File Attachments, and Performance Improvements
-
-Support for queued messages, plain text, PDF, and markdown file attachments, model thinking level selector, and major conversation performance improvements.
-
-**Improvements:**
-
-*   Improved the ask questions panel: clearer option selection, and continue now only activates once you've answered the current question.
-*   Added support for queued messages, including settings to configure execution behavior, a "Send Now" option, and an improved input card layout.
-*   Added support for attaching and rendering plain text (.txt), pdf (.pdf) and markdown (.md) files in conversations.
-*   Added a new built-in Antigravity Guide skill to provide helpful guidance when users ask about Antigravity.
-*   Improved the model selector dropdown to choose thinking levels per-model (Low, Medium, High).
-*   Updated icons for built-in slash commands and redesigned mentions/slash commands menu alignment in the chat input box.
-
-**Fixes:**
-
-*   Opening long conversations is now dramatically faster.
-*   Reduced typing lag while the agent streams responses.

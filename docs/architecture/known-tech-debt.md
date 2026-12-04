@@ -29,11 +29,11 @@ Faiblesses identifiées avant refonte et résorbées sur `main` (`DEC-ARCH-01`, 
 - **Installeurs & validateurs (~8 683 LOC) :** `4 × install.py` (~70–99 L) + `4 × validate.py` (< 350 L) délégués à `gravity/shared/gravity_shared/{installer_core,validator_core}.py`, projetés dans `*/plugin/_shared/` (SHA-256 via `sync_shared.py --check`).
 - **Primitives & transcripts :** `atomic_io`, `file_lock` (fail-closed `TimeoutError`), `path_safety` (parité `is_junction` NTFS), `hook_runtime`, `transcript_reader` unifiés (`0` stub `hook_runtime.py` dupliqué).
 
-## 3. Monolithes résorbés (`0` fichier `plugin/` `> 800` L, max `731` L)
+## 3. Monolithes résorbés (`0` fichier `plugin/` `> 800` L, max `798` L)
 
 | Fichier pré-refonte (`archive/pre-refonte-dev`) | Avant | Livré sur `main` (`<= 800` L) |
 |---|---|---|
-| `../gravity-metrics/plugin/metrics/collector.py` | `3 588 L` | `5` modules (`collector`, `prompt_classifier`, `transcript_index`, `agent_tree`, `milestone_analyzer`, max `711 L`) |
+| `../gravity-metrics/plugin/metrics/collector.py` | `3 588 L` | `5` modules (`collector`, `prompt_classifier`, `transcript_index`, `agent_tree`, `milestone_analyzer`, max `794 L`) |
 | `../gravity-workflow/plugin/hooks/policy/python_ast.py` | `1 976 L` | `8` modules (`python_ast{,_eval,_imports,_readonly,_state,_flow,_cands,_calls}.py`, `< 650 L`) |
 | `../gravity-workflow/install.py` *(racine)* | `1 877 L` | Lanceur mince (`~75 L`) + `_shared.installer_core` |
 | `../gravity/plugin/scripts/init_env.py` | `1 420 L` | `init_env.py` + `core/doctor.py` + `core/overview.py` |
@@ -41,6 +41,6 @@ Faiblesses identifiées avant refonte et résorbées sur `main` (`DEC-ARCH-01`, 
 | `../gravity-workflow/plugin/observability/profile_engine.py` | `1 278 L` | `profile_engine.py` + `evo_engine.py` |
 
 ## 4. Points d'attention résiduels (hors périmètre M1–M6)
-- **Corrigés en M4–M6 & post-M6 :** écriture atomique + verrou fail-closed `history.py`, `"0/0"` `live_progress`, repli Snap `/snap/bin/agy`, `SessionStart` `"enabled": false`, compatibilité Python 3.10 strict (`0` PEP 701), retrait refs `gravity-studio`/`gravity-bridge`, découplage `SPI-1` `health` (`doctor`/`overview`) et `live-meta` (`live_provider`).
-- **Ouverts pour la suite :** ajout CI GitHub Actions (runners Linux + Windows) et outillage linter JS/tests DOM pour `plugin/mcp/ui/*_js.py`.
-- **Isolation règles/hooks :** garder `gravity-workshop` ouvert en mono-workspace (`Porte 3`) pour `defaultRulesBudget` (`20k`).
+- **Corrigés post-M6 (`SPEC-AUD-01`, `SPEC-UX-04`, `SPEC-AUD-02`) :** `P0` `xargs printenv`/wrappers & globs `*`/`?`/`**`/`[...]` (`paths.py`), `HTMLCollection`, HTML brut sans minifieur (`195 Ko <= 512 Ko`), `include_pending=False` SPI (`28,8 ms` / `595 ms`), `diaulos` persisté, `cache_hit_rate_pct`, `purge --workspace`, confinement `store.py`, `_shared/metrics_captures.py` & timeouts scripts.
+- **Ouverts (`P2` Audit #04) :** découpage `< 750` L (`live_progress` `789 L`, `live_provider` `785 L`, `milestone_analyzer` `794 L`, `dashboard_provider` `794 L`, `shell_parser` `798 L`), cycles `evo_engine`/`inline_scripts`, résidus `_shared`/Metrics (`CODE-04-15..18`).
+- **Isolation règles/hooks :** garder `gravity-workshop` ouvert en mono-workspace pour `defaultRulesBudget` (`20k`).

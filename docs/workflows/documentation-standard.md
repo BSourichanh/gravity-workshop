@@ -25,7 +25,7 @@ Convention d'organisation, de budgets et de source unique de vérité (SSOT) pou
 
 | Couche | Dossiers / Fichiers | Budget maximal | Rôle pour l'IA |
 |---|---|---|---|
-| **Hot** | `AGENTS.md` | `<= 2 500 o` | Charte chef de projet, posture RO, mono-workspace (`Porte 3`) |
+| **Hot** | `AGENTS.md` | `<= 2 500 o` | Charte chef de projet, posture RO, mono-workspace |
 | **Hot** | `ECOSYSTEM.md` | `<= 6 000 o` | Tableau de bord synthétique, alertes, pistes actives |
 | **Hot** | `tracking/projects/*.md` | `<= 3 500 o` | État courant + dernière release + invariants par dépôt |
 | **Hot** | `tracking/antigravity/IMPACT.md` | `<= 6 000 o` | Impacts plateforme Antigravity |
@@ -45,7 +45,7 @@ Chaque fiche Warm débute par ce frontmatter minimal :
 - `depends_on` : liste d'`id` de fiches Warm prérequises.
 - `files` : chemins relatifs à la racine de l'atelier (`../<repo>/...` ou locaux).
 
-## Règles de rédaction & traçabilité (`Porte 1`)
+## Règles de rédaction & traçabilité
 - **Isolation `AGENTS.md` (`always_on`) :** garder `AGENTS.md` minimal (`<= 2 500 o`) ; procédures détaillées en Warm (`docs/`) et conception en `docs/conception/`.
 - **Gabarits obligatoires :** toute spec déclare `Spec ID`, `Statut` (`draft|validated|superseded`), `Critères d'acceptation` et table `TASK-*` ([`specs/_TEMPLATE.md`](../../specs/_TEMPLATE.md)) ; toute task déclare `Task ID`, `Spec ID`, `Spec source`, `Acceptance Criteria Covered` et `## Ancres exactes` ([`tasks/_TEMPLATE.md`](../../tasks/_TEMPLATE.md)).
 - **Zéro chemin machine :** aucun chemin absolu système ou utilisateur ; UTF-8 sans BOM, LF (`\n`), liens Markdown relatifs valides, 0 reliquat legacy.

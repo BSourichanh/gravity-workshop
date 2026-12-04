@@ -4,10 +4,10 @@
 - **Dépôt :** `../gravity-workflow`
 - **Rôle :** Harnais multi-agents, orchestration Swarm/run_workflow, garde-fous fail-closed, evals et /caveman
 - **Release (`main`) :** `v0.5.0` (`9d847de`) — [`CHANGELOG.md`](../../../gravity-workflow/CHANGELOG.md)
-- **Branche `dev` :** `216be2d` (`+1` vs `main`, +1 post-`v0.5.0`), manifeste `0.5.0`
+- **Branche `dev` :** `7429466` (`+12` vs `main`, +12 post-`v0.5.0`), manifeste `0.5.0`
 - **Installé local :** `0.5.0` *(aligné)*
 - **WIP en cours :** Propre (`0` fichier)
-- **Dernière synchro :** `2026-11-27`
+- **Dernière synchro :** `2026-12-04`
 <!-- AUTO:END:project-meta:gravity-workflow -->
 
 ---
@@ -22,18 +22,18 @@
 - **`v0.4.0` (`658d8b9`):** `hooks/policy/` modulaire, `test_unit.py` (`75/75`), retrait sidecar.
 
 ## 3. Invariants (source unique)
-- **`main` post-refonte (`39eb9be`, `archive/pre-refonte-dev` `cab1056` RO) ;** **KISS/YAGNI/DRY/SOLID/CUPID** ; **100 % stdlib 3.10+** ; `_shared/` SHA-256 (`DEC-ARCH-01`) + `SPI-1` / `SPI-3` ; `"python3"` (`hooks.json`).
+- **`main` post-refonte (`39eb9be`) ;** **KISS/YAGNI/DRY/SOLID/CUPID** ; **100 % stdlib 3.10+** ; `_shared/` SHA-256 (`DEC-ARCH-01`) + `SPI-1` / `SPI-3` ; `"python3"` (`hooks.json`).
 - Vérifs : `plugin/scripts/validate.py --strict`, `validate.py --workspace workspace-template --strict`, `plugin/scripts/test_unit.py`, `unittest discover -s tests`.
 
 ## 4. Tasks & Pistes actives
 <!-- AUTO:START:project-tasks:gravity-workflow -->
 - **Tasks en attente (`tasks/`) :** aucune.
 - **Tasks archivées (`tasks/archive/`) :**
-  - [`2026-11-27-w1-workflow-spi-health-and-p1.md`](../../tasks/archive/2026-11-27-w1-workflow-spi-health-and-p1.md) (`2026-11-27` — done`)
-  - [`2026-11-27-w3-workflow-hexagonal-ddd-rules.md`](../../tasks/archive/2026-11-27-w3-workflow-hexagonal-ddd-rules.md) (`2026-11-27` — done`)
-  - [`2026-11-27-w4-workflow-docs-alignment.md`](../../tasks/archive/2026-11-27-w4-workflow-docs-alignment.md) (`2026-11-27` — done`)
-  - *(+28 plus anciennes dans `tasks/archive/`)*
+  - [`2026-12-03-w1-workflow-paths-expanduser-guard.md`](../../tasks/archive/2026-12-03-w1-workflow-paths-expanduser-guard.md) (`done`)
+  - [`2026-12-03-w2-workflow-guard-perf-and-hygiene.md`](../../tasks/archive/2026-12-03-w2-workflow-guard-perf-and-hygiene.md) (`done`)
+  - [`2026-12-04-w1-workflow-security-p0-and-worktree-isolation.md`](../../tasks/archive/2026-12-04-w1-workflow-security-p0-and-worktree-isolation.md) (`done`)
+  - *(+36 plus anciennes dans `tasks/archive/`)*
 <!-- AUTO:END:project-tasks:gravity-workflow -->
 
 ### Pistes actives
-- **Sur `dev` (`216be2d`, +1 post-`v0.5.0`, réinstallé) :** `TASK-UX-02` (`capture_policy` `SPI-2` `/gravity-workflow`) intégrée ; `113/113` + `82/82` tests PASS. Release `main` sur accord humain.
+- **Sur `dev` (`7429466`, réinstallé) :** `SPEC-AUD-02` (`TASK-AUD-07` : `P0` `xargs printenv` + wrappers `exec`/`nice`/`timeout`/`stdbuf`, globs `*`/`?`/`**`/`[...]`/`..` dans `paths.py`, court-circuit worktree `state_writer`, `145/145` tests PASS) + `SPEC-WF-03`/`UX-11`. Attente accord humain pour release `main`.

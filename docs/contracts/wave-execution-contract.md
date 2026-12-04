@@ -11,7 +11,7 @@ files:
   - ../gravity-workflow/plugin/workflows/review_pipeline.py
 ---
 
-# Contrat d'Exécution par Vagues (`wave_plan_v1` & `Porte 1–2`)
+# Contrat d'Exécution par Vagues (`wave_plan_v1` & Garde-Fous)
 
 Interface fail-closed entre planification (`gravity-architect/core/waves.py`) et exécution isolée (`gravity-workflow` / `/swarm`).
 **Hors-périmètre :** guide pas-à-pas du chef de projet ([lifecycle-4-phases.md](../workflows/lifecycle-4-phases.md)).
@@ -31,9 +31,9 @@ flowchart LR
 
 ## Règles fail-closed de validation (`waves.py::validate_waves`)
 
-1. **Traçabilité `Spec -> Task` (`Porte 1`, `TASK-ARCH-01`) :** `Task ID`, `Spec ID`, `Spec source` (fichier existant sous `specs/` avec `Statut: validated`) et `Acceptance Criteria Covered` obligatoires.
+1. **Traçabilité `Spec -> Task` (`TASK-ARCH-01`) :** `Task ID`, `Spec ID`, `Spec source` (fichier existant sous `specs/` avec `Statut: validated`) et `Acceptance Criteria Covered` obligatoires.
 2. **Vague entière `>= 1` & dépôt connu :** `target_project` présent dans `projects.json` ; support optionnel de `Nom de vague` (`wave_name`) ; parsing bilingue FR/EN.
-3. **Unicité dépôt/vague (`Porte 2`) :** au plus **1 task par dépôt et par vague** (zéro collision `git worktree`).
+3. **Unicité dépôt/vague :** au plus **1 task par dépôt et par vague** (zéro collision `git worktree`).
 4. **Disjonction fichiers :** aucun chevauchement de `target_files` intra-vague.
 5. **DAG acyclique :** toutes les `dependencies` existent dans `tasks/` à une vague strictement antérieure (`< wave`).
 6. **Plafond & ancres :** `<= 5` fichiers code (`MAX_CODE_FILES_PER_TASK = 5`, hors `.md`/`.rst`/`.txt`/`docs/`/`tests/`) et ancres hybrides (`::` ou `~L`) requises sur chaque fichier code.

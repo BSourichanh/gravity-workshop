@@ -5,18 +5,18 @@
 
 ---
 
-## 1. Règles Anti-Dérive IA & Checklist des 6 Portes (`Porte 1..6`)
+## 1. Règles Anti-Dérive IA & Checklist des 6 Garde-Fous
 
-Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes mécaniques fail-closed** suivantes (`05 § 2`) :
+Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 garde-fous mécaniques fail-closed** suivants (`05 § 2`) :
 
-| Porte | Intitulé | Contrôle déterministe | Condition de blocage (`FAIL`) |
-|---|---|---|---|
-| **Porte 1** | **Traçabilité `Spec -> Task -> Wave`** | `io_utils.py::parse_artifact_file` + `waves.py::validate_waves` (`SPEC-GOV-02`, `TASK-ARCH-01`) | `Spec ID` ou `Spec source` absent, fichier spec manquant, `Statut != validated`, `Acceptance Criteria Covered` vide, dépendance manquante/cyclique ou `wave(dep) >= wave(task)`. |
-| **Porte 2** | **Périmètre borné (`<= 5` code) & RO code** | `waves.py` + `gravity-workshop/AGENTS.md` + `swarm_wave.py` | `> 5` fichiers code (hors `tests/` et docs `.md`/`.rst`/`.txt`/`docs/`), `> 1` task par dépôt et par vague, chevauchement `target_files`, ancre `::`/`~L` manquante, ou édition directe dans `../gravity*` hors worktree. |
-| **Porte 3** | **Mono-workspace & budgets Hot/Warm** | `AGENTS.md` + `projects.json` v6 + `sync_tracking.py` + `audit_ecosystem.py` | Ouverture multi-root des 5 dépôts ; dépassement `AGENTS.md > 2 500` B, `ECOSYSTEM.md > 6 000` B, `tracking/projects/*.md > 3 500` B, `IMPACT.md > 6 000` B, ou Warm `docs/**/*.md > 4 000` B (hors `conception/`). |
-| **Porte 4** | **Commits `[TASK-*]` & garde `AUD-05-09`** | `atelier_status.py` (`AUD-05-09`) + `audit_checks.py` + archivage M2/M4 | Tâche `ready` périmée (spec archivée/superseded ou ancres déjà appliquées) ; commit sans préfixe `[TASK-<ID>]` ; référence active non-Cold à d'anciens noms retirés. |
-| **Porte 5** | **Revue à froid & audit strict** | Reviewer `/swarm` + `sync_shared.py --check` + `audit_ecosystem.py --verify-parallel --strict --check-installed` | Verdict `BLOCKER`/`MAJOR`, écart SHA-256 `.shared_manifest.json`, monolithe `> 800` L (`WARN --strict`) / `> 1 500` L (`FAIL`), import tiers hors stdlib Python 3.10+, divergence `--check-installed`. |
-| **Porte 6** | **Checkpoints humains bornés** | Phase 2 -> Phase 3 & Phase 4 Release | Lancement de la production sans accord humain explicite ; tout `merge -> main` ou `git tag vX.Y.Z` sans validation humaine explicite. |
+| Garde-fou | Contrôle déterministe | Condition de blocage (`FAIL`) |
+|---|---|---|
+| **Traçabilité `Spec -> Task -> Wave`** | `io_utils.py::parse_artifact_file` + `waves.py::validate_waves` (`SPEC-GOV-02`, `TASK-ARCH-01`) | `Spec ID` ou `Spec source` absent, fichier spec manquant, `Statut != validated`, `Acceptance Criteria Covered` vide, dépendance manquante/cyclique ou `wave(dep) >= wave(task)`. |
+| **Périmètre borné & RO code** | `waves.py` + `gravity-workshop/AGENTS.md` + `swarm_wave.py` | `> 5` fichiers code (hors `tests/` et docs `.md`/`.rst`/`.txt`/`docs/`), `> 1` task par dépôt et par vague, chevauchement `target_files`, ancre `::`/`~L` manquante, ou édition directe dans `../gravity*` hors worktree. |
+| **Mono-workspace & budgets** | `AGENTS.md` + `projects.json` v6 + `sync_tracking.py` + `audit_ecosystem.py` | Ouverture multi-root des 5 dépôts ; dépassement `AGENTS.md > 2 500` B, `ECOSYSTEM.md > 6 000` B, `tracking/projects/*.md > 3 500` B, `IMPACT.md > 6 000` B, ou Warm `docs/**/*.md > 4 000` B (hors `conception/`). |
+| **Commits `[TASK-*]` & hygiène** | `atelier_status.py` (`AUD-05-09`) + `audit_checks.py` + archivage M2/M4 | Tâche `ready` périmée (spec archivée/superseded ou ancres déjà appliquées) ; commit sans préfixe `[TASK-<ID>]` ; référence active non-Cold à d'anciens noms retirés. |
+| **Revue à froid & audit strict** | Reviewer `/swarm` + `sync_shared.py --check` + `audit_ecosystem.py --verify-parallel --strict --check-installed` | Verdict `BLOCKER`/`MAJOR`, écart SHA-256 `.shared_manifest.json`, monolithe `> 800` L (`WARN --strict`) / `> 1 500` L (`FAIL`), import tiers hors stdlib Python 3.10+, divergence `--check-installed`. |
+| **Validation humaine (prod & release)** | Phase 2 -> Phase 3 & Phase 4 Release | Lancement de la production sans accord humain explicite ; tout `merge -> main` ou `git tag vX.Y.Z` sans validation humaine explicite. |
 
 ---
 
@@ -85,6 +85,7 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | `plugin/dashboard/providers/workflow_provider.py` | **Supprimé** | `SPEC-CORE-02` | `TASK-CORE-04` (`W13` *done*) |
 | `scripts/{audit_ecosystem,audit_checks,ecosystem_install}.py` | Rééquilibrés/Portés | `SPEC-CORE-02` | `TASK-CORE-05` (`W14` *done*) |
 | Vérification Python 3.10+ nu, `sync_shared --check`, `audit_ecosystem --strict`, E2E Tiers 1–5 | Validation finale *(done)* | `SPEC-GOV-03` | `TASK-E2E-01` (`W16` *done*), `TASK-E2E-02` (`W17` *done*) |
+| `plugin/dashboard/providers/{live_phases,live_provider,live_progress}.py` | Fenêtre `start_step` & ventilation 4 phases Live | `SPEC-UX-03` | `TASK-UX-10` (`W1` *done*, `4e3653a`) |
 
 ### 4.2 `gravity-architect` (M2/M4 `W6–W9`)
 | Module / Fichier | Action | `SPEC-*` | `TASK-*` (Vague) |
@@ -94,6 +95,7 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | `install.py`, `plugin/scripts/validate.py`, `plugin/hooks/pre_invocation_architect.py`, `plugin/hooks.json`, `plugin/plugin.json` | Slimmés/Portés (`_shared`) | `SPEC-ARCH-01` | `TASK-ARCH-02` (`W7` *done*) |
 | `plugin/core/{waves,git_collector,renderers}.py`, `plugin/scripts/{init_workspace,sync_tracking}.py` | `wave_name`, WIP `ed9e78e`, `_shared` | `SPEC-ARCH-01` | `TASK-ARCH-03a` (`W8` *done*) |
 | `plugin/scripts/dashboard_provider.py`, `plugin/config/module.json` | Créé (`SPI-1`) + `SPI-2` | `SPEC-ARCH-01` | `TASK-ARCH-03b` (`W9` *done*) |
+| `plugin/scripts/sync_tracking.py`, `tests/{test_sync_tracking,test_architect_auto_close_and_phases}.py` | Isolation projet/`tempdir` auto-clôture & `data/history.jsonl` | `SPEC-UX-03` | `TASK-UX-12` (`W1` *done*, `44af068`) |
 
 ### 4.3 `gravity-workflow` (M5 `W6–W12`, `1cb32d6` *done*)
 | Module / Fichier | Action | `SPEC-*` | `TASK-*` (Vague) |
@@ -107,6 +109,7 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | `plugin/hooks/{pre_tool_guard,post_tool_format,session_start_caveman,safety_policy}.py`, `plugin/hooks/policy/evaluator.py` | Migrés (`_shared.hook_runtime`), `SessionStart` `"enabled": false` | `SPEC-WF-01` | `TASK-WF-04b` (`W11` *done*) |
 | `plugin/scripts/dashboard_provider.py`, `plugin/config/module.json`, `plugin/evals/{cases.json,run_suite.py}` | Créé `SPI-1`/Alignés | `SPEC-WF-01` | `TASK-WF-04c` (`W12` *done*) |
 | `plugin/hooks/hook_runtime.py` | **Supprimé** | `SPEC-WF-01` | `TASK-WF-04c` (`W12` *done*) |
+| `plugin/workflows/{context_pack,swarm_wave,patch_apply}.py`, `plugin/scripts/validators/plugin_validator.py` | Créé/Optimisé (`-U6`, Context Pack AST, briefs `<= 700`, `--verify-summary`) | `SPEC-WF-02` | `TASK-WF-05` (`W1` *done*, `437b42e`) |
 
 ### 4.4 `gravity-metrics` (M5 `W6–W12`, `ab17e65` *done*)
 | Module / Fichier | Action | `SPEC-*` | `TASK-*` (Vague) |
@@ -119,6 +122,7 @@ Toute session IA opérant sur les 5 dépôts Gravity est soumise aux **6 portes 
 | `plugin/mcp/{__init__,server,widget_html,ui/__init__,ui/app_js}.py` | **Supprimés** (lot 1) | `SPEC-MET-01` | `TASK-MET-03b` (`W10` *done*) |
 | `plugin/mcp/ui/{charts,markdown_view,styles}.py`, `plugin/mcp_config.json`, `plugin/metrics/bridge_links.py` | **Supprimés** (lot 2) | `SPEC-MET-01` | `TASK-MET-03c` (`W11` *done*) |
 | `plugin/hooks/hook_runtime.py` | **Supprimé** (`147` L dupliqué) | `SPEC-MET-01` | `TASK-MET-03d` (`W12` *done*) |
+| `plugin/hooks/pre_invocation_metrics.py`, `plugin/metrics/{milestone_analyzer,transcript_index}.py` | `pending` Conception RO, `session_meta` démarrage & `has_plan_signal` | `SPEC-UX-03` | `TASK-UX-11` (`W1` *done*, `0e8cc2f`) |
 
 ### 4.5 `gravity-workshop` (M2 + M4 `W15`)
 | Module / Fichier | Action | `SPEC-*` | `TASK-*` (Vague) |
